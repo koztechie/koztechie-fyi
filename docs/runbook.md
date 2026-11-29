@@ -4,7 +4,8 @@
 до рідкісного. Кожна гілка завершується **верифікацією** (розділ «Після будь-якої дії»).
 
 **Джерела:** `docs/deploy.md` (§6 верифікація, §7 відкат, §8 старий сервер),
-`docs/ARCHITECTURE.md` §9 (`netlify.toml`, `_headers`, `_redirects`).
+`docs/ARCHITECTURE.md` §9 та канонічні файли `netlify.toml`,
+`static/root/_headers`, `static/root/_redirects`.
 
 ---
 

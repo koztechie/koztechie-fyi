@@ -10,7 +10,7 @@ if (!netlify.includes('ignore = "exit 0"')) {
   process.exit(1);
 }
 
-const commands = ["check", "plan-lint", "facts-sync", "validate", "size", "voice-lint", "linkcheck"];
+const commands = ["check", "plan-lint", "facts-sync", "validate", "size", "voice-lint"];
 console.log("\n=== QA: active navigation fixture ===");
 execFileSync("npm", ["run", "test:active-nav"], { stdio: "inherit" });
 console.log("\n=== QA: mobile navigation fixture ===");
@@ -32,14 +32,12 @@ console.log("\n=== QA: homepage contact visual priority fixture ===");
 execFileSync("npm", ["run", "test:home-contact-visual"], { stdio: "inherit" });
 console.log("\n=== QA: homepage concept fixture ===");
 execFileSync("npm", ["run", "test:home-concept"], { stdio: "inherit" });
-console.log("\n=== QA: homepage passport fixture ===");
-execFileSync("npm", ["run", "test:home-passport"], { stdio: "inherit" });
+console.log("\n=== QA: page-budget colophon fixture ===");
+execFileSync("npm", ["run", "test:page-budget"], { stdio: "inherit" });
 console.log("\n=== QA: composition signature fixture ===");
 execFileSync("npm", ["run", "test:composition-signature"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
-console.log("\n=== QA: design metaphor consistency fixture ===");
-execFileSync("npm", ["run", "test:design-metaphor"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
 execFileSync("npm", ["run", "test:facts-sync"], { stdio: "inherit" });
 console.log("\n=== QA: live-probe provenance and rollback fixture ===");

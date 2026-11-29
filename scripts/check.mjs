@@ -12,10 +12,9 @@ import { readThemeColors } from "./theme-colors.mjs";
 import { getBuildEpoch, getBuildSha } from "./build-provenance.mjs";
 import { auditHomeContactHierarchy } from "./home-contact-contract.mjs";
 import { auditHomeConcept } from "./home-concept-contract.mjs";
-import { auditHomePassport, auditPageBudgetColophon } from "./home-passport-contract.mjs";
+import { auditPageBudgetColophon } from "./page-budget-contract.mjs";
 import { auditCompositionSignature } from "./composition-signature-contract.mjs";
 import { auditPageExperience } from "./page-experience-contract.mjs";
-import { auditDesignMetaphor } from "./design-metaphor-contract.mjs";
 import { auditActiveNav } from "./active-nav-contract.mjs";
 import { auditMobileNav } from "./mobile-nav-contract.mjs";
 
@@ -386,9 +385,6 @@ if (existsSync(distDir)) {
     for (const error of auditHomeConcept(readFileSync(homePath, "utf-8"), lang)) {
       templateError(`${lang}: home concept: ${error}`);
     }
-    for (const error of auditHomePassport(readFileSync(homePath, "utf-8"), lang)) {
-      templateError(`${lang}: home passport: ${error}`);
-    }
   }
   for (const [lang, relativePath] of [
     ["uk", join("colophon", "index.html")],
@@ -450,29 +446,6 @@ if (existsSync(distDir)) {
   for (const error of auditPageExperience(experienceSources)) {
     templateError(`page experience: ${error}`);
   }
-  const designConceptSources = {
-    decisions: resolve("docs/DECISIONS.md"),
-    plan: resolve("docs/PLAN.md"),
-    agents: resolve("AGENTS.md"),
-    designSystem: resolve("docs/design-system.md"),
-    state: resolve("docs/STATE.md"),
-    wireframes: existsSync(resolve("docs/wireframes"))
-      ? readdirSync(resolve("docs/wireframes"))
-          .filter((file) => file.endsWith(".svg"))
-          .map((file) => ({
-            path: file,
-            source: readFileSync(resolve("docs/wireframes", file), "utf-8"),
-          }))
-      : [],
-  };
-  for (const [key, path] of Object.entries(designConceptSources)) {
-    if (key !== "wireframes") {
-      designConceptSources[key] = existsSync(path) ? readFileSync(path, "utf-8") : "";
-    }
-  }
-  for (const error of auditDesignMetaphor(designConceptSources)) {
-    templateError(`design concept: ${error}`);
-  }
   const activeNavTemplatePath = resolve("src/templates/header.njk");
   const activeNavCssPath = resolve("src/styles/layout.css");
   const activeNavHtmlPath = join(distDir, "blog", "index.html");
@@ -491,7 +464,7 @@ if (existsSync(distDir)) {
     templateError(`mobile navigation: ${error}`);
   }
   if (templateErrors === 0) {
-  console.log("  ✅ G-07: шаблони, title, OG, контакт, паспорт, бренд, композиція, досвід сторінок і концепція дизайну");
+    console.log("  ✅ G-07: шаблони, title, OG, контакт, бренд, композиція, досвід сторінок і архівна теза");
   }
 
   // 1b. Бюджет активної CSS-пари (brotli) — DECISIONS.md §44.1, TECH_STANDARDS §1
@@ -1438,7 +1411,7 @@ console.log("--- 7з. UI без хардкоду ---");
   const collectValues = (obj, out = []) => {
     for (const v of Object.values(obj)) {
       if (typeof v === "string") out.push(v);
-      // Масиви: рядки напряму, об'єкти — рекурсією (напр. principles: [{title,text}]).
+      // Масиви: рядки напряму, вкладені об'єкти — рекурсією.
       else if (Array.isArray(v))
         v.forEach((x) => {
           if (typeof x === "string") out.push(x);

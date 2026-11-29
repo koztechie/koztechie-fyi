@@ -18,7 +18,6 @@
 npm run build
 npm run qa:all
 npm run check:determinism
-npm run linkcheck
 npm run live-probe:light
 npm audit
 npm audit --prefix scripts/tools

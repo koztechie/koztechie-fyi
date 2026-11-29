@@ -322,9 +322,9 @@ form-action 'none'
 
 **JSON-LD:** `Person`, `WebSite`, `BlogPosting`, `VideoGame`. `Person.name` — одне; решта форм в `alternateName`. `sameAs` — лише GitHub.
 
-**IndieWeb:** паспорт автора на головній розмічено як `h-card` з `p-name` і
-`p-nickname`; посилання на профіль GitHub має `rel="me"`. JSON-LD лишається
-машиночитаним канонічним описом особи.
+**IndieWeb:** головна не розмічає автора як `h-card`; JSON-LD лишається
+машиночитаним описом `Person`. Посилання GitHub на сторінці `/now/` має
+`rel="me"`.
 
 **Формат дат:** `Intl` для `uk-UA` додає «р.». Перевір результат і приведи до «16 жовтня 2026» через `formatToParts`.
 
@@ -334,28 +334,23 @@ form-action 'none'
 
 ## 10. ПЕРЕВІРКА
 
-`npm run check` → `scripts/check.mjs` (автономний, без залежностей):
+`npm run check` запускає `scripts/check.mjs`, `typography.mjs` і
+`palette-check.mjs`; ці локальні інструменти не потребують npm-пакетів.
+`npm run size` окремо перевіряє повний бюджет сторінок та ресурсів.
 
-| # | Перевірка |
-|---|-----------|
-| 1 | Бюджети HTML/CSS (brotli), нуль JS |
-| 2 | Пасстру-асети, відсутність завантажуваних шрифтів |
-| 3 | Hex-палітра та сторонні origin |
-| 4 | HTML: `h1`, `alt`, `href`, `lang`, глибина DOM |
-| 5 | RSS, sitemap, канонічні URL, редиректи |
-| 6 | Внутрішні посилання, якорі, мовний перемикач |
-| 7 | Клавіатурний фокус і skip-link |
+`npm run qa:all` — єдиний локальний оркестратор статичних гейтів: fixtures,
+`check`, plan/facts/content validation, бюджети, голос і внутрішні посилання.
+Внутрішній `linkcheck` уже виконується всередині `check`; окремий
+`npm run linkcheck` призначений для точкового повторного запуску.
 
-Зовнішні посилання перевіряються окремо: `npm run linkcheck:external`
-виконує HTTPS-запити до унікальних зовнішніх `href` у `dist/` і завершується
-помилкою на недоступній адресі. Перевірки запускаються в GitHub Actions
-(`.github/workflows/qa.yml`) на push, pull request і щотижневому розкладі;
-production-збірка Netlify також запускає `check`, `size` і зовнішній link checker.
+GitHub Actions (`.github/workflows/qa.yml` і `deploy.yml`) запускають static
+QA та окремі measured-quality gates: Lighthouse desktop/mobile, accessibility
+matrix, Pa11y/axe й HTML validation. Reflow лишається інформаційним звітом.
+Production deploy дозволений лише workflow після проходження обох груп гейтів.
 
-Lighthouse CI, axe-core, html-validate та скриншоти Playwright не входять до
-цього workflow: їхні npm-пакети потребують окремого явного дозволу. Поточні
-перевірки вже контролюють вагу кожної сторінки разом зі спільними CSS/JS,
-внутрішні й зовнішні посилання, палітрові пари, RSS та JSON-LD.
+Зовнішні посилання — окрема мережева перевірка через
+`npm run linkcheck:external`; запланований `live-probe` перевіряє production
+URL та зовнішні переходи. Локальний `qa:all` не виконує мережевих запитів.
 
 ---
 

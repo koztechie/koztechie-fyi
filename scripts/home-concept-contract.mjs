@@ -4,58 +4,37 @@ function textOf(markup = "") {
 
 export function auditHomeConcept(html, lang) {
   const errors = [];
-  const thesisMatch = html.match(/<h1>([\s\S]*?)<\/h1>/);
-  const metaMatch = html.match(/<p class="meta-line">([\s\S]*?)<\/p>/);
-  const conceptMatch = html.match(/<p class="home-concept">([\s\S]*?)<\/p>/);
-  const leadMatch = html.match(/<p class="home-lead">([\s\S]*?)<\/p>/);
+  const home = html.match(/<article class="home">([\s\S]*?)<\/article>/)?.[1] ?? html;
+  const thesisMatch = home.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
   const thesis = textOf(thesisMatch?.[1]);
-  const concept = textOf(conceptMatch?.[1]);
-  const lead = textOf(leadMatch?.[1]);
 
-  const expectedThesis = lang === "en"
-    ? "An archive of projects, decisions, and mistakes."
-    : "Архів проєктів, рішень і помилок.";
-  if (!thesisMatch || thesis !== expectedThesis) {
-    errors.push("головний h1 має коротко називати зміст і відмінність архіву");
-  }
-  if (metaMatch && thesisMatch && html.indexOf(metaMatch[0]) < html.indexOf(thesisMatch[0])) {
-    errors.push("авторські метадані не повинні випереджати тезу архіву");
-  }
-  if (!conceptMatch) errors.push("контекстне пояснення ВУЗОЛ-0 відсутнє");
-  if (!leadMatch) errors.push("пояснення індексної моделі відсутнє");
-
-  const requirements = lang === "en"
-    ? [
-        [/\bVUZOL-0\b/, "кодова назва"],
-        [/internal name/i, "внутрішня назва"],
-        [/digital node/i, "цифровий вузол"],
-        [/records and testimony/i, "записи й свідчення"],
-      ]
-    : [
-        [/ВУЗОЛ-0/, "кодова назва"],
-        [/внутрішня назва/i, "внутрішня назва"],
-        [/цифров(?:ого|ий) вузл/i, "цифровий вузол"],
-        [/записів і свідчень/i, "записи й свідчення"],
-      ];
-  for (const [pattern, label] of requirements) {
-    if (!pattern.test(concept)) errors.push(`у поясненні концепції немає ознаки «${label}»`);
+  const archiveWord = lang === "en" ? /\barchive\b/i : /архів/iu;
+  if (!thesisMatch || !archiveWord.test(thesis)) {
+    errors.push("головний h1 має називати сайт архівом, а не професійною роллю автора");
   }
 
-  const mechanics = lang === "en"
-    ? [
-        [/sections/i, "розділи"],
-        [/numbered indexes/i, "нумеровані індекси"],
-        [/preserv/i, "збереження"],
-        [/keep readers scrolling/i, "відмова від утримання уваги"],
-      ]
-    : [
-        [/розділ/i, "розділи"],
-        [/нумерован(?:і|их) індекс/i, "нумеровані індекси"],
-        [/збереженн/i, "збереження"],
-        [/утриманн[яі] уваги/i, "відмова від утримання уваги"],
-      ];
-  for (const [pattern, label] of mechanics) {
-    if (!pattern.test(lead)) errors.push(`лід не пояснює механіку «${label}»`);
+  const heroStart = home.indexOf('<header class="home-hero">');
+  const heroEnd = home.indexOf("</header>", heroStart);
+  const latestStart = home.indexOf('<section class="home-panel home-panel--latest"');
+  const latestSection = home.match(/<section class="home-panel home-panel--latest"[\s\S]*?<\/section>/)?.[0];
+  const latestCount = latestSection ? [...latestSection.matchAll(/<li\b/g)].length : 0;
+  const sectionsStart = home.indexOf('<section class="home-panel home-panel--sections"');
+  const projectStart = home.indexOf('<section class="home-panel home-panel--nichlyst"');
+  if (heroStart < 0 || heroEnd < 0 || sectionsStart < 0 || projectStart < 0) {
+    errors.push("головна має містити H1, покажчик розділів і NICHLYST");
+  } else {
+    const firstMaterialStart = latestStart < 0 ? sectionsStart : latestStart;
+    if (firstMaterialStart < heroEnd || sectionsStart < firstMaterialStart ||
+        projectStart < sectionsStart || home.slice(heroEnd + "</header>".length, firstMaterialStart).trim()) {
+      errors.push("порядок головної: H1 → останні записи (якщо є) → покажчик розділів → NICHLYST");
+    }
+  }
+  if (latestSection && (latestCount < 1 || latestCount > 3)) {
+    errors.push("секція останніх записів має містити від одного до трьох записів");
+  }
+
+  if (/home-opening|home-hero__aside|home-concept|home-lead|meta-line|home-panel--passport|home-panel--principles/.test(home)) {
+    errors.push("головна не має дублювати пояснення, авторські метадані, паспорт або принципи");
   }
 
   const title = textOf(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]);

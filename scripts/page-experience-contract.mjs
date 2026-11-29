@@ -30,10 +30,14 @@ export function auditPageExperience({
   const mobile = mobileStart < 0 ? "" : layout.slice(mobileStart);
 
   require(
-    has(home, /home-opening[\s\S]*home-panel--passport[\s\S]*home-panel--principles[\s\S]*home-panel--sections[\s\S]*home-panel--latest[\s\S]*home-panel--nichlyst/) &&
+    has(home, /class="home-hero"[\s\S]*home-panel--latest[\s\S]*home-panel--sections[\s\S]*home-panel--nichlyst/) &&
+      has(home, /latest\.length\s*<\s*3/) &&
+      !/home-opening|home-hero__aside|home-concept|home-lead|meta-line|home-panel--passport|home-panel--principles/.test(home) &&
       has(layout, /\.home-hero h1\s*\{/) &&
-      has(layout, /\.home-panel--passport\s*\{/),
-    "головна має зберігати орієнтацію, паспорт та відмінний ритм розділів"
+      has(layout, /\.home-panel--latest\s*\{/) &&
+      has(layout, /\.home-panel--sections\s*\{/) &&
+      has(layout, /\.home-panel--nichlyst\s*\{/),
+    "головна має показувати H1, останні матеріали, покажчик розділів і NICHLYST саме в цьому порядку"
   );
   const homeHeadingRules = [
     ...layout.matchAll(/\.home-hero h1\s*\{([^{}]*)\}/g),

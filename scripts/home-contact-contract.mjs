@@ -5,15 +5,13 @@ export function auditHomeContactHierarchy(html, lang) {
   const hero = html.match(/<header class="home-hero">([\s\S]*?)<\/header>/)?.[1];
   if (!hero) return ["герой головної не знайдено"];
 
-  const lead = hero.match(/<p class="home-lead">[\s\S]*?<\/p>/)?.[0];
-  if (!lead) errors.push("лід героя не знайдено");
+  if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/.test(hero)) errors.push("у герої немає H1 архіву");
   if (/<button\b|role="button"/i.test(hero)) {
     errors.push("у герої є керування з роллю кнопки");
   }
 
-  const heroRemainder = lead ? hero.replace(lead, "") : hero;
-  if (/<a\b|<button\b|role="button"/i.test(heroRemainder)) {
-    errors.push("у герої є окреме посилання/керування поза текстом ліда");
+  if (/<a\b|<button\b|role="button"/i.test(hero)) {
+    errors.push("у герої є окреме посилання або керування");
   }
 
   const heroClasses = [...hero.matchAll(/\bclass="([^"]*)"/g)]

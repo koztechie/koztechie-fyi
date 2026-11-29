@@ -54,10 +54,11 @@ npm run check              # автономний чекліст
 git config core.hooksPath scripts/hooks   # pre-commit: npm run qa:all
 ```
 
-**Збірка на Netlify:** спочатку перевіряється системний ImageMagick, потім
-виконується `npm ci --ignore-scripts && npm run build && npm run qa:all`.
+**Production:** лише `.github/workflows/deploy.yml`; Netlify Git auto-deploy
+вимкнений. Workflow збирає сайт, проходить static і measured-quality gates,
+публікує перевірений артефакт і виконує live smoke. Деталі — `docs/deploy.md`.
 
-Деталі: `docs/ARCHITECTURE.md` (механіка Eleventy), `docs/environment.md`
+Деталі: `docs/ARCHITECTURE.md` (карта реалізації), `docs/environment.md`
 (заміри на цій машині).
 
 ## Як написати пост
@@ -113,13 +114,12 @@ draft: true
 ### 4. Прогони перевірки
 
 ```bash
-node scripts/validate-content.mjs    # поля, дати, slug, consent, entry
-node scripts/voice-lint.mjs content/  # заборонені слова, UTM
-npm run check                        # бюджети, CSS, h1, alt, DOM
-npm run size                         # вага dist/: сторінка, CSS, шрифти, favicon
-npm run palette                      # контраст палітр: AAA ≥ 7:1, ліміт 6 кольорів
-npm run qa:all                       # єдина послідовність усіх gate-перевірок
+npm run build
+npm run qa:all  # статичні гейти, бюджети, контент і регресійні fixtures
 ```
+
+`qa:all` уже запускає `check`, `palette`, `validate`, `voice-lint`, бюджети та
+внутрішній `linkcheck`. Не запускай ці самі команди вдруге перед публікацією.
 
 ### 5. Публікуєш
 

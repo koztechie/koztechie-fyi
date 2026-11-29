@@ -199,19 +199,17 @@ if (args.length === 0) {
       lang: "uk",
       file: resolve("src/_data/strings/uk.json"),
       homeContent: resolve("content/uk/index.md"),
-      canonical: "Архів проєктів, рішень і помилок.",
     },
     {
       lang: "en",
       file: resolve("src/_data/strings/en.json"),
       homeContent: resolve("content/en/index.md"),
-      canonical: "An archive of projects, decisions, and mistakes.",
     },
   ];
   let archiveErrors = 0;
   const homeTemplate = readFileSync(resolve("src/templates/home.njk"), "utf-8");
   if (!homeTemplate.includes("{{ strings.home.thesis }}") || homeTemplate.includes('"jobTitle"')) {
-    console.log("❌ ARCHIVE IDENTITY: h1 має використовувати канонічний архівний текст; Person.jobTitle не повинен задавати професійне позиціювання");
+    console.log("❌ ARCHIVE IDENTITY: h1 має використовувати редагований рядок словника, а Person.jobTitle не повинен задавати професійне позиціювання");
     archiveErrors++;
   }
   for (const item of archiveIdentity) {
@@ -223,34 +221,31 @@ if (args.length === 0) {
       archiveErrors++;
       continue;
     }
-    const canonical = strings.home.thesis;
     const archiveWord = item.lang === "uk" ? "архів" : "archive";
     const surfaces = [
-      ["h1", canonical],
+      ["h1", strings.home.thesis],
       ["site.title", strings.site.title],
       ["site.bio_short", strings.site.bio_short],
       ["home.browser_title", strings.home.browser_title],
     ];
     for (const [surface, value] of surfaces) {
-      const aligned = surface === "h1"
-        ? value === canonical
-        : typeof value === "string" && value.toLowerCase().includes(archiveWord);
+      const aligned = typeof value === "string" && value.toLowerCase().includes(archiveWord);
       if (!aligned) {
-        console.log(`❌ ARCHIVE IDENTITY (${item.lang}): ${surface} не містить канонічне повідомлення про архів`);
+        console.log(`❌ ARCHIVE IDENTITY (${item.lang}): ${surface} не називає сайт архівом`);
         archiveErrors++;
       }
     }
     const homeMarkdown = readFileSync(item.homeContent, "utf-8");
     const summary = homeMarkdown.match(/^summary:\s*["'](.+?)["']\s*$/m)?.[1] || "";
     if (!summary.toLowerCase().includes(archiveWord)) {
-      console.log(`❌ ARCHIVE IDENTITY (${item.lang}): головний summary/OG description не містить канонічне повідомлення про архів`);
+      console.log(`❌ ARCHIVE IDENTITY (${item.lang}): головний summary/OG description не називає сайт архівом`);
       archiveErrors++;
     }
   }
   totalErrors += archiveErrors;
   if (archiveErrors === 0) {
     console.log("=== ARCHIVE IDENTITY ===");
-    console.log("✅ H1, browser title, site title та описи головної узгоджені з архівним каноном (uk/en).");
+    console.log("✅ H1, browser title, site title та описи головної називають сайт архівом (uk/en).");
     console.log("");
   }
 }
