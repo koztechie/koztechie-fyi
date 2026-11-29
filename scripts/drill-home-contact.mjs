@@ -8,13 +8,11 @@ const frame = (hero, contact = '<a href="/contact/">Контакт</a>') => `
     <ul class="home-sections-list"><li>${contact}</li></ul>
   </article>`;
 
-const plainInlineContact = frame(
-  '<p class="home-lead">Запитання — <a href="/contact/">контакт</a>.</p>'
-);
-assert.deepEqual(auditHomeContactHierarchy(plainInlineContact, "uk"), []);
+const archiveHome = frame("<h1>Архів записів.</h1>");
+assert.deepEqual(auditHomeContactHierarchy(archiveHome, "uk"), []);
 
 const standaloneAction = frame(
-  '<p class="home-lead">Архів.</p><p><a href="/contact/">Написати листа</a></p>'
+  '<h1>Архів.</h1><a href="/contact/">Написати листа</a>'
 );
 assert(
   auditHomeContactHierarchy(standaloneAction, "uk")
@@ -22,7 +20,7 @@ assert(
 );
 
 const styledAction = frame(
-  '<p class="home-lead"><a class="letter-cta" href="/contact/">Контакт</a></p>'
+  '<h1>Архів.</h1><span class="letter-cta">Контакт</span>'
 );
 assert(
   auditHomeContactHierarchy(styledAction, "uk")
@@ -30,7 +28,7 @@ assert(
 );
 
 const semanticButton = frame(
-  '<p class="home-lead"><button type="button">Написати</button></p>'
+  '<h1>Архів.</h1><button type="button">Написати</button>'
 );
 assert(
   auditHomeContactHierarchy(semanticButton, "uk")
@@ -38,7 +36,7 @@ assert(
 );
 
 const missingDirectoryLink = frame(
-  '<p class="home-lead">Архів.</p>',
+  '<h1>Архів.</h1>',
   '<a href="/blog/">Блог</a>'
 );
 assert(
@@ -47,9 +45,9 @@ assert(
 );
 
 const englishHome = frame(
-  '<p class="home-lead">An archive.</p>',
+  '<h1>An archive.</h1>',
   '<a href="/en/contact/">Contact</a>'
 );
 assert.deepEqual(auditHomeContactHierarchy(englishHome, "en"), []);
 
-console.log("✅ home-contact drill: заборонений CTA відхилено; inline-контактний лінк і звичайний лінк в індексі дозволені.");
+console.log("✅ home-contact drill: hero лишається H1 без окремих дій; контактний маршрут залишається звичайним пунктом індексу.");

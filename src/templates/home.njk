@@ -1,15 +1,9 @@
-{#- home.njk: лейаут головної.
-    Структура за спеком автора: 2026-11-05 (фінальна редакція, §6).
-    Головна: теза, пояснення архіву, потім авторський мета-рядок → паспорт →
-    Основні принципи (DECISIONS §1.7) → Що тут є → Останні записи →
-    Головний проєкт (NICHLYST). Блок маніфесту прибрано (повтор теми).
-    Дані паспорта: записи — канонічні українські матеріали, дата останнього
-    оновлення архіву — максимум date/updated; бюджет — у колофоні.
-    Модулі — CSS counters.
+{#- home.njk: H1 → останні записи → покажчик розділів → NICHLYST.
+    Принципи — у Маніфесті; на вході одразу показані матеріали.
+    Модулі індексу — CSS counters.
     Тексти — зі словників. Хардкод заборонено (крок 118). -#}
 {% extends "base.njk" %}
 {%- set strings = strings[lang] | default(strings.uk) %}
-{%- set buildDate = collections.publicPages | latestPublicDate %}
 
 {% block title %}<title>{{ strings.home.browser_title }}</title>{% endblock %}
 
@@ -55,48 +49,30 @@
 {%- set homeIsEn = (lang | default("uk")) === "en" -%}
 {%- set pageLang = lang | default("uk") -%}
 <article class="home">
-  {#- Відкриття вузла: позиціонування й паспорт — одна композиція,
-      з незмінною послідовністю читання. -#}
-  <div class="home-opening">
-    <header class="home-hero">
-      <h1>{{ strings.home.thesis }}</h1>
-      <div class="home-hero__aside">
-        <p class="home-concept">{{ strings.home.concept }}</p>
-        <p class="home-lead">{{ strings.home.lead }}</p>
-      </div>
-      <p class="meta-line">
-        {%- for m in strings.home.meta -%}
-        {{ m }}{% if not loop.last %}<span class="sep" aria-hidden="true"> · </span>{% endif %}
-        {%- endfor %}
-      </p>
-    </header>
+  <header class="home-hero">
+    <h1>{{ strings.home.thesis }}</h1>
+  </header>
 
-    <section class="home-panel home-panel--passport" aria-labelledby="home-passport-h">
-      <h2 id="home-passport-h">{{ strings.home.passport_label }}</h2>
-      <div class="passport">
-        <dl>
-          <div class="row"><dt>{{ strings.home.pass_label_entries }}</dt><dd>{{ collections.archiveEntries.length }}</dd></div>
-          {%- if buildDate %}
-          <div class="row"><dt>{{ strings.home.doc_updated }}</dt><dd class="hl">{% if pageLang === "en" %}{{ buildDate | enDate }}{% else %}{{ buildDate | ukDate }}{{ strings.site.date_suffix }}{% endif %}</dd></div>
-          {%- endif %}
-        </dl>
-      </div>
-    </section>
-  </div>
-
-  {#- Основні принципи (DECISIONS §1.7). Нумерація 01–04. -#}
-  <section class="home-panel home-panel--principles" aria-labelledby="home-principles-h">
-    <h2 id="home-principles-h">{{ strings.home.principles_title }}</h2>
-    <ol class="home-principles" role="list">
-      {%- for t in strings.home.principles %}
+  {#- До трьох найновіших записів усіх розділів, спільно за спаданням дати. -#}
+  {%- set latest = [] -%}
+  {%- for post in collections.latestEntries -%}
+    {%- if (post.data.lang | default("uk")) === pageLang and latest.length < 3 %}{% set latest = latest.concat([post]) %}{% endif -%}
+  {%- endfor -%}
+  {%- if latest.length %}
+  <section class="home-panel home-panel--latest" aria-labelledby="home-latest-h">
+    <h2 id="home-latest-h">{{ strings.home.latest_title }}</h2>
+    <ol class="archive-list archive-list--latest">
+      {%- for post in latest %}
+      {%- set mins = post.templateContent | readingTime %}
       <li>
-        <span class="num">{{ "0" + loop.index }}</span>
-        <span class="name">{{ t.title }}</span>
-        <span class="desc">{{ t.text }}</span>
+        <span class="index-entry__number">{{ post.data.entry }}</span>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+        <span class="entry-meta"><time datetime="{{ post.data.date.toISOString().slice(0, 10) }}">{% if pageLang === "en" %}{{ post.data.date | enDate }}{% else %}{{ post.data.date | ukDate }}{{ strings.site.date_suffix }}{% endif %}</time><span class="sep" aria-hidden="true"> · </span>{{ mins }}{{ strings.post.reading_unit }}</span>
       </li>
       {%- endfor %}
     </ol>
   </section>
+  {%- endif %}
 
   {#- Що тут є: карта сайту за sitemap (9 розділів, без Головної).
       Описи — зі словників; лінки мовно-залежні: en-дерево з fallback на uk. -#}
@@ -124,29 +100,6 @@
       {%- endfor %}
     </ul>
   </section>
-
-  {#- Останні записи: до трьох найновіших записів усіх розділів із датою,
-      відсортованих спільно за спаданням дати. Формат мети — як у дописі:
-      дата · приблизний час читання, без крапки. -#}
-  {%- set latest = [] -%}
-  {%- for post in collections.latestEntries -%}
-    {%- if (post.data.lang | default("uk")) === pageLang and latest.length < 3 %}{% set latest = latest.concat([post]) %}{% endif -%}
-  {%- endfor -%}
-  {%- if latest.length %}
-  <section class="home-panel home-panel--latest" aria-labelledby="home-latest-h">
-    <h2 id="home-latest-h">{{ strings.home.latest_title }}</h2>
-    <ol class="archive-list archive-list--latest">
-      {%- for post in latest %}
-      {%- set mins = post.templateContent | readingTime %}
-      <li>
-        <span class="index-entry__number">{{ post.data.entry }}</span>
-        <a href="{{ post.url }}">{{ post.data.title }}</a>
-        <span class="entry-meta"><time datetime="{{ post.data.date.toISOString().slice(0, 10) }}">{% if pageLang === "en" %}{{ post.data.date | enDate }}{% else %}{{ post.data.date | ukDate }}{{ strings.site.date_suffix }}{% endif %}</time><span class="sep" aria-hidden="true"> · </span>{{ mins }}{{ strings.post.reading_unit }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
-  </section>
-  {%- endif %}
 
   {#- Головний проєкт: текст і окремий вихід (спек 2026-11-05, §6).
       Блок «Навіщо цей сайт» прибрано — маніфест є в переліку розділів. -#}

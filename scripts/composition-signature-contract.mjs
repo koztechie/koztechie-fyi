@@ -25,7 +25,6 @@ export function auditCompositionSignature({
     ".poem-record",
     ".page",
     ".index-list > li",
-    ".home-principles li",
     ".home-sections-list li",
     ".archive-list li",
   ]) {
@@ -40,7 +39,6 @@ export function auditCompositionSignature({
     );
   }
   for (const selector of [
-    ".home-principles .num",
     ".home-sections-list li::before",
     ".archive-list .index-entry__number",
     ".index-entry__number",

@@ -71,19 +71,6 @@ export default function (eleventyConfig) {
       .filter((item) => item.data.draft !== true && item.data.date && item.url)
       .sort((a, b) => new Date(b.data.date) - new Date(a.data.date))
   );
-  // Логічні авторські матеріали рахуємо один раз у канонічній українській
-  // версії; index.md — навігаційні сторінки, а переклади не дублюють записи.
-  eleventyConfig.addCollection("archiveEntries", (api) =>
-    api
-      .getFilteredByGlob("content/uk/{blog,practice,cemetery,poetry}/*.md")
-      .filter(
-        (item) =>
-          item.data.draft !== true &&
-          item.url &&
-          !item.inputPath.endsWith("/index.md")
-      )
-  );
-
   // Мовні колекції (крок 117): контент за мовою для sitemap/RSS/hreflang.
   // Спаджений за датою спадно; сторінки без дати — в кінець.
   const byDateDesc = (a, b) => {
@@ -220,16 +207,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("sortByUrl", (items) =>
     [...(items || [])].sort((a, b) => String(a.url || "").localeCompare(String(b.url || "")))
   );
-
-  // Детермінована дата паспорта та RSS: максимум updated/date публічних сторінок.
-  eleventyConfig.addFilter("latestPublicDate", (items) => {
-    const dates = (items || [])
-      .map((item) => item.data?.updated || item.data?.date)
-      .filter(Boolean)
-      .map((value) => new Date(value))
-      .filter((date) => !isNaN(date.getTime()));
-    return dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : null;
-  });
 
   // Конфіг
   return {

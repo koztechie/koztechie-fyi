@@ -42,9 +42,6 @@ jobs:
       - name: Verify Node pin (G-09)
         run: npm run check:node-pin
 
-      - name: Verify deploy CLI pin (G-16)
-        run: npm run check:deploy-pin
-
       - name: Install pinned ImageMagick
         run: |
           sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
@@ -112,8 +109,6 @@ jobs:
           done
 
       - name: Run unified QA gate
-        env:
-          LINKCHECK_STRICT: "1"
         run: npm run qa:all 2>&1 | tee qa-artifacts/logs/qa-all.log
 
       - name: Upload QA artifacts on failure

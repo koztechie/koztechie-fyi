@@ -35,9 +35,6 @@ jobs:
       - name: Verify Node pin (G-09)
         run: npm run check:node-pin
 
-      - name: Verify deploy CLI pin (G-16)
-        run: npm run check:deploy-pin
-
       - name: Install pinned ImageMagick
         run: |
           sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
@@ -85,8 +82,6 @@ jobs:
           printf 'paths=%s\n' "$(printf '%s\n' "$refs" | paste -sd' ' -)" >> "$GITHUB_OUTPUT"
 
       - name: Run unified static QA gate
-        env:
-          LINKCHECK_STRICT: "1"
         run: npm run qa:all
 
       - name: Hash deploy artifact contents

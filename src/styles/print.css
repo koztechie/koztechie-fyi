@@ -77,13 +77,8 @@
     border-bottom-color: var(--ink);
   }
 
-  .home-hero h1,
-  .home-lead {
+  .home-hero h1 {
     color: var(--ink);
-  }
-
-  .home-lead {
-    border-left-color: var(--ink);
   }
 
   article.home .home-panel {
@@ -143,8 +138,7 @@
     border: 1px solid var(--ink);
   }
 
-  li,
-  .passport .row {
+  li {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -155,11 +149,9 @@
     page-break-after: avoid;
   }
 
-  .home-hero .meta-line,
   .entry-line,
   .nichlyst-status,
   .content-warning,
-  .passport .hl,
   .pagination .current,
    article.home .home-panel--nichlyst h2,
    article.home .home-panel--nichlyst p,
@@ -179,7 +171,6 @@
     border-left-color: var(--ink);
   }
 
-  .passport .hl,
   .pagination .current {
     text-decoration: underline;
   }
