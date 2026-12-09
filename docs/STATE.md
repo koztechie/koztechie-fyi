@@ -10,8 +10,8 @@
 
 | Поле | Значення |
 |------|----------|
-| Фаза | C (антикрихкість; вихід не підтверджено; відкриті кроки A/B лишаються окремими блокерами) |
-| Крок | 318 — вихід із Фази C / БРАМА 10 (`⏳`) |
+| Фаза | Нова трансформація: Фаза I (ARCHAEOLOGY, етапи 001–016) не розпочата; брами старого плану A–10 збережені як відкриті зобов'язання до перенесення етапом 011 |
+| Крок | Новий план: 256 етапів, етап 001 не розпочато. Старий план 318 скасовано (див. `DECISIONS.md` §44); невиконані зобов'язання переносяться етапом 011 |
 | Рівень енергії | [ОНОВЛЮВАТИ ВРУЧНУ, 0–10] |
 | Блокери | 155: потрібен експорт Facebook; 166: не підтверджене подання sitemap у GSC; БРАМА 6: анонс не підтверджено; БРАМИ 7–9: лишилися незавершені контентні й тестові кроки; БРАМА 10: D-01…D-10, D-21, G-13 і zero-to-live не підтверджені. Ручний AT-аудит незавершений, але не блокує deploy або вихід із Фази C |
 
@@ -19,7 +19,7 @@
 
 ## 2. Протокол сесії
 
-1. Прочитай цей файл і `PLAN.md`.
+1. Прочитай цей файл і канонічний план `/mnt/data/koztechie.fyi/koztechie-engineering-act-rebellion.md`.
 2. Перевір рівень енергії. ≤ 3/10 — лише тексти, docs. Код заборонено.
 3. Виконай 3–7 кроків. Максимум 90 хвилин.
 4. `git commit` кожні 1–3 кроки.
@@ -264,6 +264,7 @@
 | 2026-11-22 | R3.9 / теза першого екрана | `src/_data/strings/{uk,en}.json`, `src/templates/home.njk`, `src/styles/layout.css`, `scripts/{home-concept-contract,drill-home-concept,voice-lint}.mjs`, `docs/{design-system,DECISIONS}.md` | Історія підтвердила: старий h1 з професійними ролями прибрали в R3.2, але його замінив загальний перелік; ім’я й місто лишилися вище тези, а гейт не перевіряв ні змістову конкретність, ні порядок. Тепер перший h1 — «Архів проєктів, рішень і помилок» / “An archive of projects, decisions, and mistakes”; авторський метарядок іде після пояснення. G-07 та `test:home-concept` перевіряють точний двомовний текст і пріоритет; рольовий h1 і метадані перед тезою відхиляються. Build, check, qa:all, determinism, plan-lint і diff-check пройшли. Production не змінено. |
 | 2026-11-22 | R3.10 / CI release-gate correction | `.github/workflows/{qa,deploy}.yml`, `content/{uk,en}/pages/now.md`, `docs/reference/favicon-64.png`, `docs/reference/og/*.png`, `scripts/design-metaphor-contract.mjs`, `scripts/drill-design-metaphor.mjs` | PR #23 виявив: raster-референси мали стару палітру; G-07 читав авторський `docs/PLAN.md`, заборонений для коміту; CI raster-рендерив OG без Arial-сумісного шрифту й отримував накладений текст. PNG-референси синхронізовано зі збіркою, CI та production build додано `fonts-liberation2`; перевірка дизайн-метафори більше не залежить від PLAN, а `/now/` не подає статус публікації як постійний факт. |
 | 2026-11-22 | R3.10 / deterministic OG raster | `scripts/optimize-og.mjs`, `docs/reference/og/*.png` | CI на ImageMagick 6 отримував накладений SVG-текст попри встановлений сумісний шрифт. Зробити `rsvg-convert` основним renderer, ImageMagick лишити резервом. Оскільки версії librsvg/fontconfig локально й у CI дають різний anti-aliasing, усі 15 reference PNG синхронізовано з перевіреними CI-рендерами; в артефакті тексти та компонування карток коректні, порівняння кожного файла дає AE 0. |
+| 2026-11-27 | NASA Plan64 / етап 1 | `docs/baselines/2026-11-27/` | Зафіксовано HEAD `dfe9858`, незакомічені зміни збережено, підтверджено дизайн-систему R3.6, гейти та production SHA. Створено 57 повнокадрових знімків і 9 pixel-diff; `check`, `qa:all`, determinism і pin-гейти пройшли. 8 OG v2 локально відрізняються на Ubuntu 26.04; потрібне підтвердження на канонічному Ubuntu 24.04. Дизайн не змінювався. |
 | 2026-11-28 | CF-001 | `content/{uk,en}/practice/index.md`, audit CSV | В обох індексах явно зазначено, що кейсів ще не опубліковано; семичастинну модель уточнено як формат майбутніх кейсів. Build, `check` і `qa:all` пройшли; зібраний HTML показує порожній стан обома мовами без кейсів. CSV зберігає `Статус доказу` окремо й фіксує локальне виконання. Production не оновлено: deploy дозволено лише через GitHub Actions із `main`, а безпечний шлях з поточним розходженням історій гілок не підтверджено. |
 | 2026-11-29 | CF-001 / спрощення QA | `.github/workflows/{qa,deploy}.yml`, `scripts/qa-all.mjs`, `README.md`, `docs/{ARCHITECTURE,DECISIONS,STATE,TECH_STANDARDS,design-system,deploy,environment,maintenance,phase3-exit-claims,runbook,testing}.md` | Прибрано повторний внутрішній linkcheck, повторні deploy-pin gates у workflow-ах і зайве передавання `LINKCHECK_STRICT=1` у CI; окремий зовнішній linkcheck зберіг строгий режим для ручного запуску. Повний size-budget і seeded-drills збережено. Архітектурну карту й активні інструкції синхронізовано з чинною збіркою, CI та production-процесом; історичні факти не переписано. Build, check, qa:all, plan-lint, Lighthouse config, YAML і diff-check пройшли. Production не оновлено: чинний шлях — лише захищений workflow з `main`; коміт і push не виконувалися. |
 | 2026-11-29 | R3.11 / семантичний контракт H1 | `scripts/{home-concept-contract,drill-home-concept,voice-lint}.mjs`, `docs/DECISIONS.md` §10, §43.27 | H1 більше не має фіксованого дослівного рядка: G-07 перевіряє, що він називає сайт архівом і передує метаданим; fixture приймає альтернативне формулювання й відхиляє заголовок без слова «архів» та заголовок лише з ролями. Build, qa:all, plan-lint і Lighthouse config пройшли. Публічний вміст і production не змінено. |
