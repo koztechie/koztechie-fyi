@@ -9,6 +9,7 @@
 
 | | |
 |---|---|
+| Позиціонування | AI-assisted розробник · Системний архітектор |
 | Мова | українська (корінь), англійська (`/en/`) |
 | Стек | Eleventy v3.1.8, чистий CSS, 0 байт JavaScript |
 | Хостинг | Netlify (статика) |
@@ -53,10 +54,11 @@ npm run check              # автономний чекліст
 git config core.hooksPath scripts/hooks   # pre-commit: npm run qa:all
 ```
 
-**Збірка на Netlify:** спочатку перевіряється системний ImageMagick, потім
-виконується `npm ci --ignore-scripts && npm run build && npm run qa:all`.
+**Production:** лише `.github/workflows/deploy.yml`; Netlify Git auto-deploy
+вимкнений. Workflow збирає сайт, проходить static і measured-quality gates,
+публікує перевірений артефакт і виконує live smoke. Деталі — `docs/deploy.md`.
 
-Деталі: `docs/ARCHITECTURE.md` (механіка Eleventy), `docs/environment.md`
+Деталі: `docs/ARCHITECTURE.md` (карта реалізації), `docs/environment.md`
 (заміри на цій машині).
 
 ## Як написати пост
@@ -112,13 +114,12 @@ draft: true
 ### 4. Прогони перевірки
 
 ```bash
-node scripts/validate-content.mjs    # поля, дати, slug, consent, entry
-node scripts/voice-lint.mjs content/  # заборонені слова, UTM
-npm run check                        # бюджети, CSS, h1, alt, DOM
-npm run size                         # вага dist/: сторінка, CSS, шрифти, favicon
-npm run palette                      # контраст палітр: AAA ≥ 7:1, ліміт 6 кольорів
-npm run qa:all                       # єдина послідовність усіх gate-перевірок
+npm run build
+npm run qa:all  # статичні гейти, бюджети, контент і регресійні fixtures
 ```
+
+`qa:all` уже запускає `check`, `palette`, `validate`, `voice-lint`, бюджети та
+внутрішній `linkcheck`. Не запускай ці самі команди вдруге перед публікацією.
 
 ### 5. Публікуєш
 
@@ -137,9 +138,14 @@ npm run qa:all                       # єдина послідовність у�
 
 | Документ | Що містить |
 |----------|-----------|
-| `docs/DECISIONS.md` | Канон рішень. 41 розділ |
+| `docs/DECISIONS.md` | Канон рішень. 43 розділи |
 | `docs/PLAN.md` | План: 3 фази, 318 кроків, 11 брам |
 | `docs/STATE.md` | Машина станів. Поточний крок, лог сесій |
+| `docs/editorial-checklist.md` | Редакційна й безпекова перевірка текстів |
+| `docs/testing.md` | Локальні, CI та production-перевірки |
+| `docs/maintenance.md` | Щомісячний, квартальний і річний супровід |
+| `docs/lessons.md` | Однорядкові уроки з підтверджених дефектів |
+| `content/_template-post.md` | Чернетковий шаблон допису |
 | `docs/TECH_STANDARDS.md` | Бюджети, заборони, верифікація |
 | `docs/content-model.md` | 6 контент-типів, схема полів, шаблони |
 | `docs/sitemap.md` | Призначення кожного URL |

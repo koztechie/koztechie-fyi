@@ -1,4 +1,5 @@
 import { readThemeColors } from "./scripts/theme-colors.mjs";
+import { getBuildSha } from "./scripts/build-provenance.mjs";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -42,7 +43,12 @@ export default function (eleventyConfig) {
 
   // Мови фідів (крок 125): два виходи /feed.xml та /en/feed.xml
   eleventyConfig.addGlobalData("feedLangs", ["uk", "en"]);
+  eleventyConfig.addGlobalData("feedTitles", {
+    uk: stringsUk.site.feed_title,
+    en: stringsEn.site.feed_title,
+  });
   eleventyConfig.addGlobalData("themeColors", readThemeColors());
+  eleventyConfig.addGlobalData("buildSha", getBuildSha());
   const epoch = Number(process.env.SOURCE_DATE_EPOCH);
   eleventyConfig.addGlobalData("buildDate", Number.isFinite(epoch) ? new Date(epoch * 1000) : new Date());
 
@@ -65,7 +71,6 @@ export default function (eleventyConfig) {
       .filter((item) => item.data.draft !== true && item.data.date && item.url)
       .sort((a, b) => new Date(b.data.date) - new Date(a.data.date))
   );
-
   // Мовні колекції (крок 117): контент за мовою для sitemap/RSS/hreflang.
   // Спаджений за датою спадно; сторінки без дати — в кінець.
   const byDateDesc = (a, b) => {
@@ -202,16 +207,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("sortByUrl", (items) =>
     [...(items || [])].sort((a, b) => String(a.url || "").localeCompare(String(b.url || "")))
   );
-
-  // Детермінована дата паспорта та RSS: максимум updated/date публічних сторінок.
-  eleventyConfig.addFilter("latestPublicDate", (items) => {
-    const dates = (items || [])
-      .map((item) => item.data?.updated || item.data?.date)
-      .filter(Boolean)
-      .map((value) => new Date(value))
-      .filter((date) => !isNaN(date.getTime()));
-    return dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : null;
-  });
 
   // Конфіг
   return {

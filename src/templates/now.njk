@@ -1,10 +1,10 @@
 {#- now.njk: лейаут сторінки «Стан» (/now/).
-    Крок 127. content-model.md §3.5, DECISIONS.md §27 (раз на місяць).
+    Крок 127. content-model.md §3.5; щомісячний перегляд без обов'язку змін.
     Поля: season, working_on, reading, energy (всі опційні — §2).
     Секція рендериться лише якщо поле заповнене: чесність даних,
     не порожні заголовки.
     Без буквиці та entry-line: службова сторінка (§5.11.1, §7.1.2).
-    Частота оновлення — відповідальність автора (≥1 разу на місяць). -#}
+    Оновлюй лише після підтвердженої зміни поточного стану. -#}
 {% extends "base.njk" %}
 {%- set strings = strings[lang] | default(strings.uk) %}
 
@@ -17,21 +17,28 @@
 {% endblock %}
 
 {% block content %}
-<article class="page">
-  <h1>{{ title }}</h1>
-
-  {%- if season %}
-  <p class="now-season">{{ strings.now.updated }}: {{ season }}</p>
-  {%- endif %}
+<article class="page page--now">
+  <header class="page-header page-header--now">
+    <h1>{{ title }}</h1>
+    {%- if season %}
+    <p class="now-season"><span>{{ strings.now.updated }}:</span><span>{{ season }}</span></p>
+    {%- endif %}
+  </header>
 
   {%- if working_on and working_on.length %}
   <section class="now-section" aria-labelledby="now-working">
       <h2 id="now-working">{{ strings.now.working_on }}</h2>
-    <ul>
+    <ol class="now-work-list">
       {%- for w in working_on %}
-      <li><a href="{{ w.url }}">{{ w.label }}</a> {{ w.detail }}</li>
+      <li>
+        <span class="now-work-list__index" aria-hidden="true">{{ "0" + loop.index }}</span>
+        <div class="now-work-list__body">
+          <a href="{{ w.url }}"{% if w.url and w.url.indexOf("github.com") > -1 %} rel="me"{% endif %}>{{ w.label }}</a>
+          <p>{{ w.detail }}</p>
+        </div>
+      </li>
       {%- endfor %}
-    </ul>
+    </ol>
   </section>
   {%- endif %}
 

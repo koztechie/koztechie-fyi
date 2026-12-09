@@ -29,9 +29,11 @@
 | LCP | < 1.5 с | PLAN.md 170 |
 | CLS | = 0 | PLAN.md 170 |
 | TBT mobile | ≤ 1 с | `.lighthouserc.mobile.json` |
+| HTML `<title>` | 1 непорожній; ≤ 60 символів у кожному `dist/**/*.html` | `scripts/check.mjs` |
+| Meta description | 1 непорожній; ≤ 155 символів у кожному `dist/**/*.html` | `scripts/check.mjs` |
 | Lighthouse desktop | ≥ 95 | PLAN.md 169 |
 | Lighthouse accessibility | = 100; error gate | `.lighthouserc*.json` |
-| Lighthouse SEO | ≥ 95; warning only | `.lighthouserc*.json` |
+| Lighthouse SEO | ≥ 95; error gate | `.lighthouserc*.json` |
 | Lighthouse mobile | composite score — діагностичний warning; LCP/CLS/TBT — error-гейти | `.lighthouserc.mobile.json` |
 
 **Виняток із бюджету зображень:** `/feed.xml` росте необмежено (повний архів, §30 DECISIONS). Ліміт фіда — 500 КБ; перевищення → попередження, не помилка.
@@ -253,8 +255,11 @@ render-blocking запит. `/styles/print.<hash>.css` підключаєтьс�
 **Обов'язкові атрибути:**
 - `width` і `height` (CLS).
 - `alt` (осмислений, відповідною мовою). `alt=""` — для суто декоративних.
-- `loading="lazy"` та `decoding="async"` поза першим екраном.
-- `srcset`/`sizes` для адаптивних зображень.
+- `loading="lazy"` та `decoding="async"` поза першим екраном. LCP-зображення
+  першого екрана завантажується eager, має `fetchpriority="high"` і не отримує
+  `loading="lazy"`.
+- `srcset`/`sizes` для адаптивних зображень. Candidate widths мають покривати
+  розмір слота з урахуванням device pixel ratio цільового Lighthouse-профілю.
 
 **EXIF:** Вирізати GPS, модель камери перед публікацією.
 
@@ -284,13 +289,13 @@ form-action 'none'
 вмісту замість `unsafe-inline`.
 
 **Заголовки:**
-- `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()`
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY` — легасі-дублер для `frame-ancestors 'none'`.
-- HSTS `preload` увімкнено після перевірки HTTPS для `www`; окремий домен
-  `pp.ua` не входить до `includeSubDomains`.
+- HSTS `preload` не використовується; рішення зафіксовано в
+  `DECISIONS.md` §42.5. Окремий домен `pp.ua` не входить до `includeSubDomains`.
 
 **Кешування:**
 - Ассети з хешем (`site.<hash>.css`): `Cache-Control: public, max-age=31536000, immutable`.
@@ -317,9 +322,9 @@ form-action 'none'
 
 **JSON-LD:** `Person`, `WebSite`, `BlogPosting`, `VideoGame`. `Person.name` — одне; решта форм в `alternateName`. `sameAs` — лише GitHub.
 
-**IndieWeb:** паспорт автора на головній розмічено як `h-card` з `p-name` і
-`p-nickname`; посилання на профіль GitHub має `rel="me"`. JSON-LD лишається
-машиночитаним канонічним описом особи.
+**IndieWeb:** головна не розмічає автора як `h-card`; JSON-LD лишається
+машиночитаним описом `Person`. Посилання GitHub на сторінці `/now/` має
+`rel="me"`.
 
 **Формат дат:** `Intl` для `uk-UA` додає «р.». Перевір результат і приведи до «16 жовтня 2026» через `formatToParts`.
 
@@ -329,28 +334,23 @@ form-action 'none'
 
 ## 10. ПЕРЕВІРКА
 
-`npm run check` → `scripts/check.mjs` (автономний, без залежностей):
+`npm run check` запускає `scripts/check.mjs`, `typography.mjs` і
+`palette-check.mjs`; ці локальні інструменти не потребують npm-пакетів.
+`npm run size` окремо перевіряє повний бюджет сторінок та ресурсів.
 
-| # | Перевірка |
-|---|-----------|
-| 1 | Бюджети HTML/CSS (brotli), нуль JS |
-| 2 | Пасстру-асети, відсутність завантажуваних шрифтів |
-| 3 | Hex-палітра та сторонні origin |
-| 4 | HTML: `h1`, `alt`, `href`, `lang`, глибина DOM |
-| 5 | RSS, sitemap, канонічні URL, редиректи |
-| 6 | Внутрішні посилання, якорі, мовний перемикач |
-| 7 | Клавіатурний фокус і skip-link |
+`npm run qa:all` — єдиний локальний оркестратор статичних гейтів: fixtures,
+`check`, plan/facts/content validation, бюджети, голос і внутрішні посилання.
+Внутрішній `linkcheck` уже виконується всередині `check`; окремий
+`npm run linkcheck` призначений для точкового повторного запуску.
 
-Зовнішні посилання перевіряються окремо: `npm run linkcheck:external`
-виконує HTTPS-запити до унікальних зовнішніх `href` у `dist/` і завершується
-помилкою на недоступній адресі. Перевірки запускаються в GitHub Actions
-(`.github/workflows/qa.yml`) на push, pull request і щотижневому розкладі;
-production-збірка Netlify також запускає `check`, `size` і зовнішній link checker.
+GitHub Actions (`.github/workflows/qa.yml` і `deploy.yml`) запускають static
+QA та окремі measured-quality gates: Lighthouse desktop/mobile, accessibility
+matrix, Pa11y/axe й HTML validation. Reflow лишається інформаційним звітом.
+Production deploy дозволений лише workflow після проходження обох груп гейтів.
 
-Lighthouse CI, axe-core, html-validate та скриншоти Playwright не входять до
-цього workflow: їхні npm-пакети потребують окремого явного дозволу. Поточні
-перевірки вже контролюють вагу кожної сторінки разом зі спільними CSS/JS,
-внутрішні й зовнішні посилання, палітрові пари, RSS та JSON-LD.
+Зовнішні посилання — окрема мережева перевірка через
+`npm run linkcheck:external`; запланований `live-probe` перевіряє production
+URL та зовнішні переходи. Локальний `qa:all` не виконує мережевих запитів.
 
 ---
 

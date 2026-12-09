@@ -22,9 +22,11 @@ npm ci --ignore-scripts && npm run build && npm run check && npm run validate
    repository* → `koztechie/koztechie-fyi`, `main` — тоді push = автозбірка).
 2. **Домени:** `koztechie.fyi` — primary; `koztechie.pp.ua` — alias 301
    (`static/root/_redirects`; видалити після індексації `.fyi`).
-3. **DNS-провайдер:** Netlify DNS (NS1), зона `koztechie.fyi`. Перед будь-якою
-   зміною **експортувати всю зону** з Netlify DNS і зберегти архів поза git із
-   датою; якщо експорту немає — зберегти повний список записів.
+3. **DNS-провайдер:** Netlify DNS (NS1), зони `koztechie.fyi` і
+   `koztechie.pp.ua`. Перед будь-якою зміною **експортувати саме всю змінювану
+   зону** з Netlify DNS і зберегти архів поза git із датою; якщо експорту немає
+   — зберегти повний список записів. Для `.pp.ua` очікувані NS —
+   `dns1.p04.nsone.net`–`dns4.p04.nsone.net`.
 4. Перевірити авторитетні NS:
 
    ```bash
@@ -44,9 +46,16 @@ dig NS koztechie.fyi +noall +answer
 dig SOA koztechie.fyi +noall +answer
 dig A koztechie.fyi +noall +answer          # IP не хардкодити: зафіксувати відповідь під час відновлення
 dig A www.koztechie.fyi +noall +answer      # www зараз має тип A; перевіряти заново
+IP="$(dig +short A koztechie.fyi | head -n1)"
+curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -1 # DNS-незалежний HTTP
 curl -sI https://koztechie.fyi/ | head -1   # → HTTP/2 200
 curl -s https://koztechie.fyi/ | grep -o '<h1[^>]*>[^<]*</h1>'
 ```
+
+`curl --resolve` під'єднується напряму до A-IP, але зберігає hostname/SNI та
+перевірку сертифіката. A-відповіді залежать від географії; еталон — делегування
+на Netlify DNS (`dns*.p07.nsone.net`), чинна Netlify-ціль apex-запису та HTTP 200,
+не незмінний список IP.
 
 **G-13 — щоквартальний дрил відновлення:** перед перевіркою DNS експортувати
 зону, виконати `dig NS` і `dig SOA`, а потім звірити провайдера: NS мають

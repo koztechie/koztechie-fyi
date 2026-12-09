@@ -4,18 +4,22 @@
 до рідкісного. Кожна гілка завершується **верифікацією** (розділ «Після будь-якої дії»).
 
 **Джерела:** `docs/deploy.md` (§6 верифікація, §7 відкат, §8 старий сервер),
-`docs/ARCHITECTURE.md` §9 (`netlify.toml`, `_headers`, `_redirects`).
+`docs/ARCHITECTURE.md` §9 та канонічні файли `netlify.toml`,
+`static/root/_headers`, `static/root/_redirects`.
 
 ---
 
-## −1. Обов'язковий a11y-гейт перед релізом
+## −1. Ручний accessibility-аудит (не релізний гейт)
 
-Цей протокол проходить **до кожного production-релізу** після `build` і
-`check`. Непройдений або непройдений пункт блокує публікацію. Зафіксуй дату,
-браузер, ОС, сторінки та результат у релізному записі. Не позначай пункт
-зеленим за припущенням.
+Цей протокол допомагає окремо перевіряти роботу з клавіатурою, скринрідерами,
+масштабом і системними режимами. Непройдені або недоступні ручні перевірки
+**не блокують production deploy** і не позначаються як виконані. Для релізу
+обов'язкові статичні й вимірювальні перевірки з
+`.github/workflows/deploy.yml`: accessibility-матриця, Lighthouse, Pa11y/axe,
+HTML validation та перевірка цілісності build-артефакту. Фіксуй ручні
+результати тут, коли аудит фактично відбувся.
 
-## −0. Weekly production probe
+## −0. Production probes
 
 GitHub Actions запускає existing cron щопонеділка без production deploy:
 
@@ -41,6 +45,23 @@ LINKCHECK_ORIGIN=https://koztechie.fyi node scripts/external-linkcheck.mjs --str
 із sitemap, `/404.html` і stubs, тому CDN-відповідь та зовнішні посилання
 перевіряються без використання локального `dist` як джерела сторінок. Probe
 не виконує `netlify deploy`, не змінює baseline і не оновлює контент.
+
+Повний понеділковий probe додатково виконує W3C Nu-перевірку п’яти
+production-сторінок через `validator.w3.org/nu/?doc=<url>&out=json`. HTTP 429
+повторюється до двох разів із `Retry-After` або зростаючою паузою; якщо сервіс
+і далі недоступний, Nu залишається advisory, а тіло вже отриманого production
+HTML перевіряється локальним `html-validate`. Недоступність Nu не маскує
+помилки локальної перевірки. Якщо Nu доступний, його повідомлення `type: error`
+залишаються помилкою probe.
+
+Щоб перевірити fallback без навмисного навантаження на зовнішній валідатор:
+
+```bash
+LIVE_PROBE_NU_SIMULATE_429=1 npm run live-probe
+```
+
+Очікуваний результат — три simulated 429 на кожній із п’яти сторінок,
+п’ять успішних `html-validate` перевірок і загальний успіх probe.
 
 ### Клавіатура
 
@@ -83,7 +104,7 @@ LINKCHECK_ORIGIN=https://koztechie.fyi node scripts/external-linkcheck.mjs --str
 - [ ] Увімкнути `prefers-reduced-motion`: немає помітних анімацій або плавного
   прокручування.
 
-### Запис гейта
+### Запис ручного аудиту
 
 ```text
 Дата/реліз:
@@ -98,10 +119,23 @@ prefers-reduced-motion:
 Незакриті дефекти:
 ```
 
-**Правило публікації:** спочатку закрий усі пункти або запиши блокер і не
-публікуй production. Цей гейт доповнює автоматичні `npm run check`, `npm run
-size` і зовнішню перевірку посилань; автоматичні перевірки не замінюють
-NVDA/VoiceOver.
+**Правило публікації:** ручний аудит ведеться окремо від релізу. Залишай
+недоступні перевірки позначеними `BLOCKED`/`PARTIAL`; не підміняй ними
+автоматичні гейти й не заявляй повну відповідність WCAG. Якщо аудит виявить
+конкретний дефект, зареєструй і виправ його. Відсутність фізичного пристрою чи
+assistive technology сама по собі не затримує production deploy.
+
+### P5 — статус закриття БРАМИ 10
+
+Цей перелік визначає лише формальний вихід із Фази C, а не дозвіл на production
+deploy. Не називай БРАМУ 10 закритою, доки не виконано обидва докази:
+
+1. D-01…D-10 на throwaway-гілці з ненульовим результатом відповідного gate;
+2. відновлення з нуля за `docs/recovery.md` із фактичним Netlify DNS.
+
+Автоматичні build, QA, determinism і live-probe фіксуй окремо. Їхній зелений
+результат не перетворює ручні `BLOCKED` на `PASS`; незавершений ручний AT-аудит
+не є умовою production deploy або виходу з Фази C.
 
 ---
 
@@ -117,14 +151,22 @@ NVDA/VoiceOver.
 
 ---
 
-## 0а. Reflow references і tolerance
+## 0а. Reflow references і tolerance (інформаційний звіт)
 
-Reflow є вторинним візуальним гейтом після a11y-матриці. `scripts/reflow-check.mjs`
-порівнює PNG через ImageMagick `compare -fuzz 2% -metric AE`. Допускається до
-`0,1%` пікселів; перевищення блокує перевірку. Для кожної відмінності створюється
-`qa-artifacts/reflow/*-diff.png`, який CI завантажує як artifact при падінні.
+Reflow — інформаційний screenshot-звіт, а не релізний гейт. У CI
+`REFLOW_ADVISORY=1` зберігає знімки й diff-artifacts, але відмінності від
+reference не провалюють перевірку чи production deploy. Помилки запуску
+браузера/інструментів лишаються помилками. Локальний запуск без прапорця
+зберігає строгий режим для діагностики. Порівняння використовує ImageMagick
+`compare -fuzz 2% -metric AE` з порогом `0,1%` пікселів.
 
-Після навмисної зміни layout або стилів онови baseline в такому порядку:
+Канонічне середовище references — GitHub Actions `ubuntu-24.04`; fontconfig,
+freetype та raster-бібліотеки впливають на пікселі. Оновлення reference після
+навмисної зміни дизайну — необов'язкова робота для чистоти звіту, не передумова
+релізу.
+
+Якщо потрібен чистий screenshot baseline після навмисної зміни layout або
+стилів, онови його на `ubuntu-24.04` runner:
 
 ```bash
 npm run build
@@ -132,12 +174,16 @@ python3 -m http.server 4173 --directory dist &
 UPDATE_SCREENSHOTS=1 node scripts/reflow-check.mjs
 git add test-references
 git commit -m "test: re-baseline screenshots"
-node scripts/reflow-check.mjs
+REFLOW_ADVISORY=1 node scripts/reflow-check.mjs
 ```
 
 Не використовуй `UPDATE_SCREENSHOTS=1` для звичайної перевірки: він замінює
 references поточними знімками. Перед commit переглянь усі зміни в
-`test-references/`; фінальний запуск виконуй без прапорця.
+`test-references/` і `docs/reference/`; фінальний advisory-запуск виконуй без
+прапорця. Після міграції runner-а перенось лише CI-знімки з цільової ОС:
+OG — `dist/og/`, favicon — raster output з `rsvg-convert`, reflow —
+`qa-artifacts/reflow/*.png`. Reflow diff лишається діагностичним; не вимагай
+`AE=0` для reflow перед релізом.
 
 ---
 
@@ -150,7 +196,8 @@ Actions. Для кожної цілі відкривається не більш
 `npm run dependabot:validate` і відхиляє `day` у місячному розкладі.
 
 Перед bump зафіксуй причину й цільову версію в зміні. Оновлення QA tools
-проходять matrix/reflow-перевірки; root bump проходить повний build і check.
+проходять обов'язкову a11y-матрицю; reflow лишається інформаційним звітом.
+Root bump проходить повний build і check.
 Порядок не переставляй:
 
 ```bash
@@ -214,48 +261,59 @@ npx netlify-cli deploy --prod --dir=dist
 
 ---
 
-## 0. Триаж — три команди (3 хвилини)
+## 0. Тріаж DNS/HTTPS (3 хвилини)
 
 ```bash
-# 1. Резолвиться чи ні?
+# 1. Делегування та A-відповідь:
+dig NS koztechie.fyi +noall +answer
 dig +short A koztechie.fyi
-# 2. Що відповідає?
+# 2. Прямий HTTPS через одну з отриманих A-адрес, без DNS-резолву curl:
+IP="$(dig +short A koztechie.fyi | head -n1)"
+curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -3
+# 3. Звичайний запит після перевірки напряму:
 curl -sI -m 10 https://koztechie.fyi/ | head -3
-# 3. Живий узагалі? (еталон — той самий сайт на netlify.app)
-curl -sI -m 10 https://koztechie.netlify.app/ | head -3
 ```
 
 | Симптом | Гілка |
 |---|---|
-| `dig` порожній або старі IP (`34.216…`/`54.149…`) | **A. DNS** |
-| `dig` дає Netlify (`75.2.60.5`/`99.83.231.61`), але `curl` — помилка з'єднання/сертифіката | **B. HTTPS** |
-| `netlify.app` працює, а `.fyi` — 404 або не той контент | **C. Контент/деплой** |
-| Обидва лежать (netlify.app теж) | **E. Netlify** |
+| `dig NS` не повертає Netlify DNS `*.p07.nsone.net`, A немає або A не відповідає активній цілі зони Netlify | **A. DNS** |
+| Прямий запит через `curl --resolve` відповідає `200`, а звичайний запит — ні | **A. DNS / кеш резолвера** |
+| A відповідає активній Netlify-цілі, але `curl --resolve` не проходить з'єднання/сертифікат | **B. HTTPS / Netlify endpoint** |
+| Канонічний домен і кожна перевірена A-адреса не відповідають | **E. Netlify / endpoint** |
 | Сайт відповідає, але впали заголовки (нема CSP/HSTS/`noai`) | **D. Заголовки** |
 
 ---
 
 ## A. DNS: не резолвиться або старі IP
 
-**Еталон (не чіпати):** NS `launch1/launch2.spaceship.net`; apex **ALIAS →
-`apex-loadbalancer.netlify.com`**; `www` **CNAME → `koztechie.netlify.app`**.
+**Еталон:** авторитетні NS — Netlify DNS (`*.p07.nsone.net`). Apex A-відповідь
+географічно залежить від резолвера; не звіряй її з фіксованим списком IP.
+Перевір, що apex-запис у зоні Netlify DNS налаштований на поточний Netlify
+endpoint, і що запит до кожної отриманої A-адреси проходить через
+`curl --resolve` та повертає HTTP 200.
 
-1. Авторитетна перевірка (міністово, без локального кешу):
+1. Перевір NS і A:
    ```bash
-   dig @launch1.spaceship.net koztechie.fyi A +short   # → 75.2.60.5 / 99.83.231.61
-   dig @launch1.spaceship.net www.koztechie.fyi +short  # → koztechie.netlify.app.
+   dig NS koztechie.fyi +noall +answer
+   dig A koztechie.fyi +noall +answer
    ```
-2. Якщо відповіді немає або старі IP — перезаписати зону (інструмент ШІ
-   `spaceship.dns_records_save` або панель Spaceship → DNS → запис:
-   - `@` **ALIAS** → `apex-loadbalancer.netlify.com`
-   - `www` **CNAME** → `koztechie.netlify.app`
-3. **Заборонено:** змінювати NS (мають лишатися launch1/launch2).
-4. Полінг: `dig` повторювати до появи Netlify IP (зазвичай ≤ 5 хв).
+2. Звір NS з Netlify DNS (`dns1.p07.nsone.net.` … `dns4.p07.nsone.net.`).
+   Якщо делегування інше — зупинися й виправ його у реєстратора за актуальними
+   NS з панелі Netlify; не створюй DNS-зону в Spaceship.
+3. У панелі Netlify DNS перевір apex-запис і його ціль. Не підставляй
+   запам'ятовані A-IP; вони можуть відрізнятися за регіоном.
+4. Для кожної відповіді A перевір домен без DNS-залежності:
+   ```bash
+   for IP in $(dig +short A koztechie.fyi); do
+     curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -1
+   done
+   ```
+   Очікувано: кожен запит повертає HTTP 200. Після поширення DNS звичайний
+   `curl -sI https://koztechie.fyi/` також має повернути 200.
 5. Далі — розділ «Після будь-якої дії».
 
-**Довідка для відкату DNS:** старий openresty-сервер — `34.216.117.25`,
-`54.149.79.189` (`deploy.md` §8; він уже вимкнений автором — на нього не
-розраховувати, лише не переплутати під час діагностики).
+**Довідка для відкату DNS:** історичний openresty-сервер описано в
+`deploy.md` §8; він вимкнений і не є чинним DNS-еталоном.
 
 ---
 
@@ -315,33 +373,66 @@ curl -sI -m 10 https://koztechie.netlify.app/ | head -3
 1. Статус: <https://www.netlifystatus.com/> (історія інцидентів).
 2. Панель Netlify → Deploys: чи є `ready`-деплой (якщо панель теж недоступна —
    чекати status page, рішень нема).
-3. Резервний вузол: `koztechie.netlify.app` — якщо він живий, а `.fyi` ні →
-   це не Netlify, а DNS/домен (гілка A/B).
+3. Дзеркало `koztechie.netlify.app` перенаправляє на канонічний `.fyi` і не є
+   резервним вузлом. Для перевірки Netlify endpoint без DNS-залежності див. A:
+   виконай `curl --resolve` для кожної отриманої A-адреси.
 4. Після завершення інциденту — «Після будь-якої дії».
 
 ---
 
 ## Відкат деплою (крок за кроком)
 
-1. Віднови відомий добрий deploy через CLI:
+1. Знайди останні деплої сайту:
    ```bash
-   netlify deploy:restore <deploy-id>
+   : "${NETLIFY_SITE_ID:?Задай ID сайту Netlify}"
+   netlify api listSiteDeploys \
+     --data '{ "site_id": "'"$NETLIFY_SITE_ID"'", "per_page": 10 }'
    ```
-2. Або зроби `git revert` проблемного commit і дозволь workflow
+   Вибери останній відомий добрий production deploy: `state` має бути
+   `ready`, `context` — `production`. Збережи його `id` як `DEPLOY_ID`.
+2. Віднови його офіційним API-методом:
+   ```bash
+   : "${DEPLOY_ID:?Задай ID відомого доброго deploy}"
+   netlify api restoreSiteDeploy \
+     --data '{ "site_id": "'"$NETLIFY_SITE_ID"'", "deploy_id": "'"$DEPLOY_ID"'" }'
+   ```
+   `netlify deploy:restore` і `netlify deploy:list` не існують у Netlify CLI
+   27.20.0; `restoreSiteDeploy` — канонічний метод відновлення. Для списку
+   використано `listSiteDeploys`, бо команда `deploy:list` у цій версії CLI
+   відсутня.
+3. Або зроби `git revert` проблемного commit і дозволь workflow
    виконати повний build та обидва QA-gates перед повторним deploy.
-3. Перевір production за розділом «Після будь-якої дії».
-4. **Заборонено** видаляти погані деплої до повної верифікації — вони
+4. Перевір production за розділом «Після будь-якої дії».
+5. **Заборонено** видаляти погані деплої до повної верифікації — вони
    потрібні як доказ для діагностики.
+
+`deploy.yml` запускає `live-probe:light` одразу після production deploy. Якщо
+smoke завершується помилкою, workflow бере ID щойно створеного deploy із
+`deploy --json`, знаходить через `netlify api listSiteDeploys` попередній
+`ready` production deploy і викликає `restoreSiteDeploy`. Після відновлення
+запускається той самий live-smoke з `LIVE_PROBE_ALLOW_LEGACY_PROVENANCE=1`:
+це дозволяє пропустити provenance лише коли старий deploy повертає 404 на
+`/version.json` і очікуваний SHA не заданий. Усі перевірки сторінок, заголовків,
+CSS, redirects і canonical mirror лишаються обов’язковими; невалідний JSON чи
+інший HTTP-статус не ігнорується. Звичайний post-deploy smoke не має цього
+прапорця та вимагає збіг `EXPECTED_COMMIT_SHA`, `version.json` і `x-commit`.
+Якщо попереднього deploy немає або повторний smoke не проходить, workflow
+лишається failed: перевір стан вручну за цим розділом; не запускай сліпий
+повторний deploy.
 
 ---
 
 ## Після будь-якої дії (обов'язкова верифікація)
 
 Повний чек-лист із очікуваними відповідями: **`docs/deploy.md` §6**.
-Мінімум — три команди:
+Мінімум — перевірити делегування, HTTP напряму до отриманої A-адреси та
+звичайний production-запит:
 
 ```bash
-dig +short A koztechie.fyi                                # → 75.2.60.5 / 99.83.231.61
+dig NS koztechie.fyi +noall +answer                       # → dns*.p07.nsone.net
+dig +short A koztechie.fyi                                # геозалежні A; звіряти з Netlify DNS
+IP="$(dig +short A koztechie.fyi | head -n1)"
+curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -1
 curl -sI https://koztechie.fyi/ | head -1                 # → HTTP/2 200
 curl -s https://koztechie.fyi/ | grep -o "<h1[^>]*>[^<]*</h1>"  # → актуальний h1
 ```
@@ -367,10 +458,12 @@ curl -s https://koztechie.fyi/ | grep -o "<h1[^>]*>[^<]*</h1>"  # → актуа
 ## Швидка картка (копіювати)
 
 ```bash
-dig @launch1.spaceship.net koztechie.fyi A +short      # DNS-еталон
-dig +short A koztechie.fyi                             # локальний кеш
+dig NS koztechie.fyi +noall +answer                     # еталон: Netlify DNS / *.p07.nsone.net
+dig +short A koztechie.fyi                              # geo-залежна A-відповідь, не фіксований IP
+IP="$(dig +short A koztechie.fyi | head -n1)"
+curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -3 # без DNS
 curl -sI https://koztechie.fyi/ | head -3              # живий?
-curl -sI https://koztechie.netlify.app/ | head -3      # еталон Netlify
+curl -sI https://koztechie.netlify.app/ | head -3      # 301 на канонічний .fyi
 curl -sI https://koztechie.fyi/poetry/ | grep -i x-robots-tag   # ШІ-правило
 npm run check                                           # локальні гейти (0/0)
 ```

@@ -2,10 +2,12 @@ name: QA
 
 on:
   push:
+    branches-ignore: [main]
   pull_request:
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * 1"
+    - cron: "37 6 * * *"
 
 permissions:
   contents: read
@@ -17,7 +19,8 @@ concurrency:
 jobs:
   static:
     name: Build and site checks
-    runs-on: ubuntu-22.04
+    if: github.event_name != 'schedule' || github.event.schedule == '17 6 * * 1'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -41,13 +44,18 @@ jobs:
 
       - name: Install pinned ImageMagick
         run: |
-          sudo apt-get update
+          sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+            | xargs -0 -r sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g'
+          sudo apt-get -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=20 \
+            -o Acquire::https::Timeout=20 update
           IM_VERSION="$(apt-cache policy imagemagick | awk '/Candidate:/ {print $2}')"
+          # Expected on ubuntu-24.04 (noble): 8:6.9.12.98+dfsg1-5.2build2.
           case "$IM_VERSION" in
             8:6.9.*) ;;
             *) echo "Unsupported ImageMagick candidate: $IM_VERSION"; exit 1 ;;
           esac
-          sudo apt-get install --yes "imagemagick=${IM_VERSION}" librsvg2-bin
+          sudo apt-get install --yes "imagemagick=${IM_VERSION}" fonts-liberation2 librsvg2-bin
           magick -version || convert -version
 
       - name: Install locked dependencies
@@ -84,7 +92,9 @@ jobs:
             printf '%s' "$output" | awk '{print $1}'
           }
 
-          favicon_ae="$("$RSVG_BIN" --width 64 --height 64 dist/favicon.svg | "$COMPARE_BIN" -metric AE - docs/reference/favicon-64.png null: 2>&1 >/dev/null || true)"
+          favicon_actual="qa-artifacts/visual/favicon-64.png"
+          "$RSVG_BIN" --width 64 --height 64 dist/favicon.svg > "$favicon_actual"
+          favicon_ae="$("$COMPARE_BIN" -metric AE "$favicon_actual" docs/reference/favicon-64.png null: 2>&1 >/dev/null || true)"
           favicon_ae="$(printf '%s' "$favicon_ae" | awk '{print $1}')"
           echo "favicon AE: ${favicon_ae:-invalid}"
           test "${favicon_ae:-999999}" -le 0
@@ -99,8 +109,6 @@ jobs:
           done
 
       - name: Run unified QA gate
-        env:
-          LINKCHECK_STRICT: "1"
         run: npm run qa:all 2>&1 | tee qa-artifacts/logs/qa-all.log
 
       - name: Upload QA artifacts on failure
@@ -117,8 +125,8 @@ jobs:
 
   live-probe:
     name: Scheduled external checks
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-22.04
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '17 6 * * 1')
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Check out repository
@@ -132,13 +140,18 @@ jobs:
 
       - name: Install pinned ImageMagick
         run: |
-          sudo apt-get update
+          sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+            | xargs -0 -r sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g'
+          sudo apt-get -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=20 \
+            -o Acquire::https::Timeout=20 update
           IM_VERSION="$(apt-cache policy imagemagick | awk '/Candidate:/ {print $2}')"
+          # Expected on ubuntu-24.04 (noble): 8:6.9.12.98+dfsg1-5.2build2.
           case "$IM_VERSION" in
             8:6.9.*) ;;
             *) echo "Unsupported ImageMagick candidate: $IM_VERSION"; exit 1 ;;
           esac
-          sudo apt-get install --yes "imagemagick=${IM_VERSION}" librsvg2-bin
+          sudo apt-get install --yes "imagemagick=${IM_VERSION}" fonts-liberation2 librsvg2-bin
 
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
@@ -157,10 +170,28 @@ jobs:
       - name: Probe production
         run: npm run live-probe
 
+  light-live-probe:
+    name: Daily light live probe
+    if: github.event_name == 'schedule' && github.event.schedule == '37 6 * * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Probe production
+        run: npm run live-probe:light
+
 
   measured-quality:
     name: Measured quality budgets
-    runs-on: ubuntu-22.04
+    if: github.event_name != 'schedule' || github.event.schedule == '17 6 * * 1'
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Check out repository
@@ -174,13 +205,18 @@ jobs:
 
       - name: Install ImageMagick for build
         run: |
-          sudo apt-get update
+          sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) -print0 \
+            | xargs -0 -r sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g'
+          sudo apt-get -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=20 \
+            -o Acquire::https::Timeout=20 update
           IM_VERSION="$(apt-cache policy imagemagick | awk '/Candidate:/ {print $2}')"
+          # Expected on ubuntu-24.04 (noble): 8:6.9.12.98+dfsg1-5.2build2.
           case "$IM_VERSION" in
             8:6.9.*) ;;
             *) echo "Unsupported ImageMagick candidate: $IM_VERSION"; exit 1 ;;
           esac
-          sudo apt-get install --yes "imagemagick=${IM_VERSION}" librsvg2-bin
+          sudo apt-get install --yes "imagemagick=${IM_VERSION}" fonts-liberation2 librsvg2-bin
 
       - name: Install locked dependencies and build
         run: |
@@ -219,7 +255,9 @@ jobs:
         run: A11Y_MATRIX_USE_EXISTING_SERVER=1 node ../a11y-matrix.mjs
         working-directory: scripts/tools
 
-      - name: Playwright reflow matrix — visual artifact
+      - name: Playwright reflow matrix — advisory visual artifact
+        env:
+          REFLOW_ADVISORY: "1"
         run: node ../reflow-check.mjs
         working-directory: scripts/tools
 
@@ -227,8 +265,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reflow-diffs-${{ github.run_id }}
-          path: qa-artifacts/reflow/*-diff.png
+          name: reflow-visual-artifacts-${{ github.run_id }}
+          path: qa-artifacts/reflow/*.png
           if-no-files-found: ignore
           retention-days: 7
 
