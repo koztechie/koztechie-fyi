@@ -3196,14 +3196,14 @@ updated”. Воно позначає стан архіву, а не дату р
 
 **Корінь:** старий план формально не завершений (відкриті брами A–10), але
 автор затвердив новий генеральний план
-`/mnt/data/koztechie.fyi/koztechie-engineering-act-rebellion.md`
+`/mnt/data/koztechie_fyi/koztechie-engineering-act-rebellion.md`
 (редакція 1.0 від 2026-12-09) як єдине джерело виконання. Чинний `AGENTS.md`,
 `qa-all` і `plan-lint` усе ще посилалися на видалений `docs/PLAN.md`.
 
 **Рішення:** єдиний план виконання — зовнішній файл
 `koztechie-engineering-act-rebellion.md` (256 етапів, 16 фаз, 16 брам).
 `docs/PLAN.md` і `docs/PLAN64-NASA-GRAPHICS.md` видалено з репозиторію;
-копії збережено поза репозиторієм у `/mnt/data/koztechie.fyi/archive/`
+копії збережено поза репозиторієм у `/mnt/data/koztechie_fyi/archive/`
 (SHA-256 зафіксовано). Прибрано скрипти `plan-lint.mjs` і
 `drill-plan-lint.mjs`, npm-скрипти `plan-lint`/`test:plan-lint` та їхні
 виклики в `qa-all.mjs`. Статуси етапів агент фіксує в `docs/STATE.md`;
