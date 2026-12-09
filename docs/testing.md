@@ -13,7 +13,7 @@
    композиційну сигнатуру відкритого реєстру перевіряють
    `npm run test:composition-signature` і G-07; різні режими сторінок та їхні
    негативні мутації — `npm run test:page-experience` і той самий G-07.
-    Узгодженість концепції між `DECISIONS.md`, `PLAN.md`, `AGENTS.md`,
+    Узгодженість концепції між `DECISIONS.md`, `AGENTS.md`,
     дизайн-системою та позначеними історичними wireframe-ами захищає
     `npm run test:design-metaphor` і G-07. Активний пункт навігації перевіряють
     `npm run test:active-nav` і G-07: семантичне позначення, контрастне тло,
