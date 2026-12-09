@@ -19,7 +19,7 @@
 
 ## 2. Протокол сесії
 
-1. Прочитай цей файл і канонічний план `/mnt/data/koztechie.fyi/koztechie-engineering-act-rebellion.md`.
+1. Прочитай цей файл і канонічний план `/mnt/data/koztechie_fyi/koztechie-engineering-act-rebellion.md`.
 2. Перевір рівень енергії. ≤ 3/10 — лише тексти, docs. Код заборонено.
 3. Виконай 3–7 кроків. Максимум 90 хвилин.
 4. `git commit` кожні 1–3 кроки.
