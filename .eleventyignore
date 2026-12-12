@@ -1,5 +1,6 @@
 docs/
 scripts/
+editorial/
 dist/
 node_modules/
 test-references/

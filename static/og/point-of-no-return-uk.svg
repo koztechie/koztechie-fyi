@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="{{THEME_RULE_SOFT_NIGHT}}" stroke-width="1"/>
+    </pattern>
+    <clipPath id="fragments">
+      <polygon points="684,134 796,134 792,256 684,252"/>
+      <polygon points="802,134 936,134 940,254 798,256"/>
+      <polygon points="944,134 1028,134 1024,252 940,254"/>
+      <polygon points="1034,134 1116,134 1116,250 1030,252"/>
+      <polygon points="684,262 766,258 770,384 684,388"/>
+      <polygon points="774,258 896,254 892,386 770,384"/>
+      <polygon points="902,254 1006,252 1010,386 896,386"/>
+      <polygon points="1014,252 1116,250 1116,388 1010,386"/>
+      <polygon points="684,396 810,394 806,506 684,506"/>
+      <polygon points="816,394 950,392 954,506 810,506"/>
+      <polygon points="958,392 1116,390 1116,506 954,506"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="{{THEME_NIGHT}}"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.45"/>
+
+  <rect width="1200" height="8" fill="{{THEME_ACCENT}}"/>
+  <text x="72" y="73" fill="{{THEME_TEXT_NIGHT}}" font-family="Arial, sans-serif" font-size="32" font-weight="700">koztechie</text>
+  <text x="1128" y="72" fill="{{THEME_ACCENT_NIGHT}}" font-family="monospace" font-size="18" letter-spacing="2" text-anchor="end">СЕРІЯ / ПУБЛІКАЦІЯ 01</text>
+  <path d="M72 110h1056" stroke="{{THEME_RULE_SOFT_NIGHT}}" stroke-width="2"/>
+
+  <text x="72" y="285" fill="{{THEME_TEXT_NIGHT}}" font-family="Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">THE POINT</text>
+  <text x="72" y="370" fill="{{THEME_TEXT_NIGHT}}" font-family="Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">OF NO</text>
+  <text x="72" y="455" fill="{{THEME_TEXT_NIGHT}}" font-family="Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">RETURN.</text>
+
+  <g clip-path="url(#fragments)">
+    <rect x="680" y="130" width="440" height="380" fill="{{THEME_PAPER}}"/>
+    <rect x="680" y="130" width="440" height="34" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="696" y="140" width="70" height="14" fill="{{THEME_PAPER}}"/>
+    <rect x="790" y="141" width="44" height="12" fill="{{THEME_PAPER}}"/>
+    <rect x="850" y="141" width="44" height="12" fill="{{THEME_PAPER}}"/>
+    <rect x="910" y="141" width="44" height="12" fill="{{THEME_PAPER}}"/>
+    <rect x="700" y="190" width="240" height="22" fill="{{THEME_INK_DIM}}"/>
+    <rect x="700" y="224" width="360" height="8" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="700" y="240" width="330" height="8" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="700" y="280" width="170" height="90" fill="{{THEME_RULE_SOFT}}"/>
+    <rect x="890" y="280" width="210" height="90" fill="{{THEME_RULE_SOFT}}"/>
+    <rect x="700" y="392" width="400" height="8" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="700" y="410" width="360" height="8" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="700" y="428" width="380" height="8" fill="{{THEME_RULE_STRONG}}"/>
+    <rect x="700" y="460" width="140" height="30" fill="{{THEME_INK_DIM}}"/>
+  </g>
+
+  <polyline points="1112,142 1010,252 938,232 828,372 758,352 698,502" fill="none" stroke="{{THEME_ACCENT}}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <text x="72" y="575" fill="{{THEME_TEXT_DIM}}" font-family="monospace" font-size="20" letter-spacing="1">DISMANTLE. REBUILD. RECLAIM.</text>
+  <text x="1128" y="575" fill="{{THEME_ACCENT_NIGHT}}" font-family="monospace" font-size="20" letter-spacing="1" text-anchor="end">016 / 256</text>
+</svg>
