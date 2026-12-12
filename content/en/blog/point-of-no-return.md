@@ -5,7 +5,7 @@ slug: point-of-no-return
 entry: 6
 date: 2026-12-12
 updated: 2026-12-12
-summary: "Why the archive is becoming an independent territory: the 256-stage experiment, its principles, risks and completion criteria — with no promised results."
+summary: "Why I decided to dismantle a perfectly functional website, what I intend to build in its place, and when I will consider the experiment a failure."
 og_image: "/og/point-of-no-return-en-v2.png"
 og_image_alt: "koztechie — the dark The Point of No Return composition with a fractured rectangle and a red crack."
 translation_status: complete
@@ -14,80 +14,142 @@ draft: false
 layout: post.njk
 ---
 
-This site went live on November 7. It works: the build is clean, the budgets
-hold, zero bytes of executable client-side JavaScript, an open repository, green
-gates. And that is exactly why it is time to dismantle it. Not to break it — to
-dismantle it: in a controlled way, piece by piece, recording every step.
+![The Point of No Return composition: a rectangle fractured into fragments with a red crack, on a dark grid background.](/og/point-of-no-return-en.svg)
 
-## Why the archive no longer fits
+On November 7, I launched this website. A little over a month later, I decided to dismantle it.
 
-The previous plan had 318 steps and eleven gates. A lot of what got done there
-was honest work. But the archive concept I was building slowly turned into a
-showcase: “who I am” instead of “what I claim and how to check it”. A personal
-brand in the marketing sense is a way of selling dependence on your own
-appearance in someone’s feed. That is not for me.
+What's wrong with it? Technically, nothing. The build is clean, the performance budgets are met, not a single byte of executable JavaScript, open source code, every check passed.
 
-The amount of work already invested is not an argument for keeping the wrong
-direction. The site is not broken — it simply no longer matches what I believe.
-That is the point of no return: when you realize you are heading the wrong way,
-stopping and rebuilding is cheaper than proving a wrong route all the way to
-the end.
+So why the fuck am I dismantling it?
 
-## What replaces the showcase
+Because you can do a damn good job implementing a fundamentally flawed concept. And no number of passing checks will change that.
 
-An independent authorial territory. Not a personal brand, not a cult, not a
-SaaS landing page with a punk wrapper. A place where engineering, critical
-thinking, creativity and plain human existence sit next to each other without
-an obligation to be productive.
+## I Was Building the Wrong Thing
 
-A short direction I have committed to: **build freedom, destroy dependency,
-question everything**. It sounds like a slogan — and that is exactly why every
-word in it has to be backed by code rather than by a promise.
+The previous development plan for this website consisted of 318 steps and 11 checkpoints. It took a considerable amount of time and effort. And I don't consider that time wasted.
 
-## 256 stages: an experiment, not an intentions manifesto
+But at some point, I began to realize that instead of building an independent personal archive, I was building another showcase of myself. Here's who I am. Here's what I can do. Here's what I've done. Here's why you should pay attention to me.
 
-Next comes a plan of 256 stages, grouped into 16 phases and 16 control gates.
-It is not another list of dreams. The rules are simple:
+A fucking personal brand.
 
-- **Principles.** User freedom. Intellectual autonomy. Claims backed by
-  evidence. Open source and reproducible instructions. No monetization of
-  vulnerability. The author has a right to earn — the reader has a right to pay
-  nothing. The right to leave: offline copies, open formats. Every confirmed
-  failure improves the system. Not everything has to be useful.
-- **Risks.** Time that goes into this instead of other pursuits. Public
-  failures as part of the process, not an exception. The danger of turning a
-  personal site into an over-engineered system that eats a life. The risk of
-  feeling progress from the mere list of checked boxes.
-- **Completion criteria.** The contract already reads: zero bytes of executable
-  client-side JavaScript; zero third-party requests while reading; a page budget
-  of up to 50 KB of compressed text; WCAG 2.2 AA as the accessibility target;
-  both languages; a reproducible build; recovery independent of the current
-  host; fork rights without permission. And the main criterion: once the site
-  does its job, rewriting stops. Energy moves to products, research, creativity
-  and life.
+I'm increasingly disgusted by the very idea of turning a human being into a product. The necessity of constantly reminding others of your existence so that you don't disappear from their feeds. The necessity of evaluating your thoughts, creativity, and even personal experiences in terms of their potential conversion rates.
 
-## Where I stand today
+And here I am, someone who increasingly talks about intellectual autonomy and independence, actively reproducing part of the very system I criticize.
 
-Honestly: 16 out of 256. The first phase — archaeology — is closed. The
-baseline revision is recorded, a control tag is set, an autonomous bundle of the
-entire history exists, the exact production bytes are preserved, a registry of
-all 88 routes is compiled, the texts are inventoried, a visual baseline is
-captured, the technical state is measured, dependency, claims and licensing
-audits are done, a threat model is built. The “nothing lost” gate passed.
+Absurd, isn't it?
 
-That is not a result. It is a starting point, documented well enough to be
-challenged.
+I could continue implementing the previous plan, justifying it by the amount of time I've already invested. But if I've realized I'm heading in the wrong direction, why the fuck would I keep going?
 
-## Don’t announce intentions. Publish evidence.
+Waste even more time to justify the time already spent?
 
-This is the first exception to my own editorial rule: a declaration about the
-start of an experiment, where intentions are explicitly labeled as intentions.
-From here on — only materials: what got done, what broke, what turned out to be
-useless.
+## What Do I Actually Want to Build?
 
-Everything can be checked: the repository is open, the code is ISC-licensed, the
-colophon page holds the technical passport, the manifesto holds the principles,
-the now page holds the current state. If I turn out to be wrong, the correction
-will appear here — not in a deleted post.
+An independent territory of my own.
 
-Dismantling. Rebuilding. Keeping the right to leave.
+Not a portfolio. Not a personal brand. Not a cult of personality. Not another corporate landing page dressed up in black backgrounds, red typography, and punk aesthetics.
+
+I want my own little piece of the internet where I can engineer things, conduct research, experiment, criticize, create, make mistakes, reconsider my beliefs, and occasionally just exist.
+
+Without having to turn every manifestation of my existence into something productive, useful, or commercially attractive.
+
+Because, for fuck's sake, there's still a life to live.
+
+I've tried to summarize the entire direction of this website's future development in three sentences:
+
+**BUILD FREEDOM. DESTROY DEPENDENCY. QUESTION EVERYTHING.**
+
+But I'm perfectly aware of how easy it is to write three grandiose sentences and how difficult it is to build something that actually lives up to them.
+
+Those principles must be embedded in the architecture of the website, not its visual identity.
+
+Otherwise, it's just another pile of marketing bullshit. With a different aesthetic.
+
+## 256 Stages
+
+I've developed a new plan. 256 stages, 16 phases, 16 checkpoints.
+
+No, having this plan is not an achievement in itself. I could write 4,096 steps, and that alone wouldn't make the website any better.
+
+This is an experiment. And I have no idea how successful it will be.
+
+### Principles
+
+- User freedom must be an architectural property of the system, not a marketing promise.
+- Intellectual autonomy matters more than loyalty to the author. I don't want people to believe me. I want them to be able to verify, challenge, and disprove my claims.
+- Open source code. Reproducible instructions. The ability to verify how everything works without having to take my word for it.
+- No monetization of human vulnerability. I have nothing against making money. I have a lot against exploiting people to make money.
+- I have the right to earn money from my work. The reader has the right not to pay me a single cent.
+- The right to leave. Download the materials, keep them locally, use open formats, fork the repository, and never come back.
+- Every discovered and confirmed failure should become a reason to improve the system, not a reason to conceal the failure.
+- Not everything has to be useful. Not everything has to solve a problem. Not everything has to justify its own existence.
+
+That last point is no less important to me than any of the others.
+
+### What Could Go Wrong?
+
+A whole fucking lot.
+
+I could spend time on this website that would be better spent developing other products. I could fail publicly. I could build a system so unnecessarily complex that maintaining it would take more time than creating the things it was supposed to exist for.
+
+I could start deriving satisfaction from ticking boxes, mistaking it for actual progress.
+
+And there's a certain irony in the possibility that, while trying to build a territory of my own freedom, I might end up building myself another prison. Complete with documentation, tests, audits, and flawless CI.
+
+I don't rule out any of these scenarios.
+
+### When Do I Stop?
+
+I need specific, measurable criteria for completing this experiment:
+
+- 0 bytes of executable client-side JavaScript.
+- 0 external requests while reading.
+- No more than 50 KiB of compressed textual content per page.
+- WCAG 2.2 AA as the accessibility target.
+- Full support for both Ukrainian and English.
+- Reproducible builds.
+- The ability to restore the website independently of its current hosting provider.
+- The ability to fork the repository without asking my permission.
+
+But there's another criterion that is probably more important than all the technical ones combined.
+
+At some point, I have to stop developing the website and start using it.
+
+If I spend my time endlessly improving a tool for doing things instead of actually doing those things, I will consider the experiment a failure. Regardless of how technically impressive the result might be.
+
+## What's Been Done So Far?
+
+16 out of 256 stages.
+
+The first phase, which I called archaeology, is complete.
+
+I've recorded the baseline revision, created a checkpoint tag and a self-contained bundle of the entire repository history, preserved the exact bytes of the current production website, compiled a registry of all 88 routes, inventoried the written content, captured a visual baseline, measured the website's technical characteristics, audited its dependencies, claims, and licenses, and developed a threat model.
+
+The first checkpoint — "Nothing Lost" — has been passed.
+
+In other words, I haven't built anything fundamentally new yet. I've merely documented what I'm about to dismantle.
+
+It's important not only to be able to restore the previous state of the system, but also to be able to determine whether I've actually improved it. Because there's a perfectly reasonable chance that I'll make some things worse than they were before I got involved.
+
+And I'd like to be able to prove that even when I'm personally convinced otherwise.
+
+## Don't Announce Intentions. Publish Evidence.
+
+This article is a deliberate exception to the editorial rule I intend to follow from now on.
+
+Because everything I've written here about the future of this website is nothing more than intentions. And I don't want anyone, myself included, to mistake them for achievements.
+
+From here on, I want to publish material about what I've actually done. What worked. What didn't. Where I fucked up. Which of my beliefs failed to survive contact with reality. Which of the solutions I developed turned out to be completely unnecessary.
+
+The repository is open. The source code is distributed under the ISC license. The colophon contains the website's technical specifications, the manifesto contains its principles, and the Now page documents its current state.
+
+If I contradict my own principles, it should be possible to prove it.
+
+If I change my beliefs, I want to document why I changed them rather than erase the evidence that I once thought differently.
+
+I don't want to build a monument to my own righteousness.
+
+I want to build a system that allows me to be wrong, recognize that I'm wrong, and move on.
+
+And if this website itself ever becomes an obstacle to my freedom, I want to be able to dismantle it, too.
+
+Again.
