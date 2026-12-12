@@ -259,7 +259,7 @@ CI/CD, міграція, відновлення
 
 16\. **БРАМА I — нічого не втрачено.** Перевір, що попередню версію можна відновити з резервної копії, вихідний стан задокументовано, всі старі URL відомі, а незавершені зобов'язання не замовчано. ✅ 2026-12-12
 
-> **Примітка (контент-план):** після проходження Брами I опублікуй PUBLICATION 01 — THE POINT OF NO RETURN / «Я демонтовую власний вебсайт». Платформи: koztechie.fyi, Facebook, X, Mastodon. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 01.
+> **Примітка (контент-план):** після проходження Брами I опублікуй PUBLICATION 01 — THE POINT OF NO RETURN / «Я демонтовую власний вебсайт». Платформи: koztechie.fyi, Facebook, X, Mastodon. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 01. ✅ 2026-12-12 — опубліковано на koztechie.fyi (`/blog/point-of-no-return/`, uk+en, OG + квадрат1080); Facebook/X/Mastodon — тексти підготовлено в `editorial/publications/01-point-of-no-return/`, публікує автор.
 
 # **ФАЗА II. CONSTITUTION**
 
