@@ -2,28 +2,50 @@
 
 Canonical source: `https://koztechie.fyi/blog/point-of-no-return/`
 Platforms: X / Twitter (thread), Mastodon.
-No social-network domains and no calls to action in the texts (`voice-lint`
-rules). The author posts these from his own accounts.
+No social-network domains and no calls to action in the texts (`voice-lint` rules). The author posts these from his own accounts.
 
-## X / Twitter — thread (4 messages)
+### **X / Twitter — thread (4 messages)**
 
-1/ I am dismantling my own website. It works: clean build, green budgets, zero
-bytes of client-side JS, open repo. That is exactly why it goes.
+1/ I launched my website on November 7. A little over a month later, I decided to dismantle it.
 
-2/ The old plan had 318 steps and 11 gates. Honest work. But the archive became
-a showcase: “who I am” instead of “what I claim and how to check it”. Not for me.
+What's wrong with it? Technically, nothing. Clean build, zero bytes of executable client-side JavaScript, open source, every check passed.
 
-3/ Replacing it: an independent authorial territory + a 256-stage experiment
-across 16 phases with control gates. Today: 16/256, phase one closed, the
-“nothing lost” gate passed. Not a result — a documented starting point.
+So why the fuck am I dismantling it?
 
-4/ Rules: build freedom, destroy dependency, question everything. Don’t announce
-intentions. Publish evidence. Full text on the site.
+2/ Because somewhere along those 318 steps, I stopped building an independent archive and started building a fucking personal brand.
 
-## Mastodon (1 post)
+I talk about intellectual autonomy while reproducing the very system I criticize.
 
-I am dismantling my own website — not because it is broken, but because it no
-longer matches what I believe. Replacing a personal-brand showcase with an
-independent authorial territory, run as a 256-stage experiment with control
-gates. Status today: 16/256, first phase closed. Intentions labeled as
-intentions; from here on, only evidence. Full text on the site.
+Wasting more time won't justify the time already spent.
+
+3/ I want my own piece of the internet where I can build, research, create, fuck up, and occasionally just exist.
+
+New experiment: 256 stages, 16 phases, 16 checkpoints. Currently at 16/256.
+
+Nothing fundamentally new yet. I've documented what I'm about to dismantle.
+
+4/ BUILD FREEDOM.\
+DESTROY DEPENDENCY.\
+QUESTION EVERYTHING.
+
+Sounds grandiose as fuck. Now it has to become architecture, not aesthetics.
+
+Otherwise, it's just another pile of marketing bullshit.
+
+No more announcing intentions. Evidence instead.
+
+Full text on my website.
+
+### **Mastodon — single post**
+
+I'm dismantling my own website. Not because it's broken, but because somewhere along the way I started building a fucking personal brand.
+
+I want my own piece of the internet where I can build, research, create, fuck up, and simply exist.
+
+256 stages. 16 completed.
+
+The irony? In trying to build a territory of my own freedom, I might end up building myself another prison. Open source, well documented, with flawless CI.
+
+We'll see.
+
+Full text on my website.
