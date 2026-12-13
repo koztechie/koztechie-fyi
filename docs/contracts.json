@@ -1,0 +1,225 @@
+{
+  "name": "koztechie.fyi — реєстр машиноперевірюваних обіцянок",
+  "version": "1.0",
+  "created": "2026-12-13",
+  "source": "біблія §5 (REBELLION CONTRACT), docs/TECH_STANDARDS.md, docs/DECISIONS.md §45–53",
+  "note": "Кожне технічне зобов'язання сайту: ідентифікатор, правило, метод перевірки, поріг, винятки, відповідальний тест. Статуси перевіряються щозбірки (npm run check / npm run qa:all) та в CI; повний фактичний прогін — docs/baseline/technical-baseline.md (етап 009). Зміни зобов'язань — через docs/DECISIONS.md (етап 029: цінності ≠ гарантії).",
+  "contracts": [
+    {
+      "id": "JS-ZERO",
+      "rule": "Нуль байт виконуваного клієнтського JavaScript у публічних сторінках",
+      "method": "Статичний скан dist: відсутність виконуваних <script>, inline-хендлерів і .js-файлів",
+      "threshold": "0",
+      "exceptions": "Декларативний JSON-LD (дані, не виконуваний код); службові редиректи хостингу",
+      "test": "scripts/check.mjs — гейт «7а. Нуль JS»"
+    },
+    {
+      "id": "NO-THIRD-PARTY-ORIGINS",
+      "rule": "Жодних запитів до сторонніх origin під час читання (трекери, CDN, реклама)",
+      "method": "Скан усіх HTML на сторонні origin (шрифти, CSS, зображення, iframe, скрипти, preconnect)",
+      "threshold": "0",
+      "exceptions": "Власні канонічні absolute-URL (koztechie.fyi) не є сторонніми",
+      "test": "scripts/check.mjs — гейт «4. Сторонні origin у dist/»"
+    },
+    {
+      "id": "PAGE-BUDGET",
+      "rule": "Сторінка (HTML + активна пара CSS) у межах бюджету після Brotli",
+      "method": "size-budget: HTML кожного файлу + fingerprinted CSS, стиснення Brotli q11",
+      "threshold": "≤ 50 KiB",
+      "exceptions": "JS відсутній за замовчуванням; зображення й RSS — окремі бюджети",
+      "test": "scripts/size-budget.mjs — «1. Сторінка»"
+    },
+    {
+      "id": "CSS-BUDGET",
+      "rule": "Активна пара CSS (site + print) у межах бюджету",
+      "method": "Сума розмірів активних fingerprinted CSS-файлів",
+      "threshold": "≤ 15 KiB",
+      "exceptions": "Невикористані застарілі fingerprint-файли не рахуються як активні",
+      "test": "scripts/size-budget.mjs — «2. Активна пара CSS»; G-07 у scripts/check.mjs"
+    },
+    {
+      "id": "IMAGE-BUDGET",
+      "rule": "Кожне зображення в межах бюджету",
+      "method": "size-budget: розмір файлу кожного зображення",
+      "threshold": "≤ 80 KiB",
+      "exceptions": "Немає",
+      "test": "scripts/size-budget.mjs — «4. Зображення»"
+    },
+    {
+      "id": "SITE-BUDGET",
+      "rule": "Загальний розмір сайту без зображень і feed.xml",
+      "method": "size-budget: сума файлів dist",
+      "threshold": "≤ 2 MiB",
+      "exceptions": "Зображення і RSS — окремі бюджети",
+      "test": "scripts/size-budget.mjs — «7. Сайт»"
+    },
+    {
+      "id": "FEED-BUDGET",
+      "rule": "Основний RSS-фід у межах бюджету",
+      "method": "size-budget: розмір feed.xml",
+      "threshold": "≤ 500 KiB (попередження)",
+      "exceptions": "EN-фід — аналогічно за змістом",
+      "test": "scripts/size-budget.mjs — «8. /feed.xml»"
+    },
+    {
+      "id": "CONTRAST-AAA",
+      "rule": "Контраст звичайного тексту не нижче AAA",
+      "method": "palette-check: обчислення співвідношення токенів теми",
+      "threshold": "≥ 7:1 (фактично ink/paper 14.43:1, ink-dim/paper 8.04:1)",
+      "exceptions": "UI-елементи — AA ≥4.5:1; неекранований контент — ні",
+      "test": "scripts/palette-check.mjs (входить у npm run check)"
+    },
+    {
+      "id": "A11Y-WCAG22-AA",
+      "rule": "Відповідність WCAG2.2 AA всіма доступними способами",
+      "method": "axe-core аудит кожної публічної сторінки в усіх режимах (десктоп/мобільний, light/dark, forced-colors, zoom)",
+      "threshold": "0 порушень;0 комбінацій з помилкою",
+      "exceptions": "Немає; недоступні для автоматизації випадки — ручний AT-аудит (етап 020 фази XIII)",
+      "test": "scripts/a11y-matrix.mjs (A11Y_MATRIX_USE_EXISTING_SERVER=1)"
+    },
+    {
+      "id": "HTML-VALID",
+      "rule": "Зібраний HTML валідний",
+      "method": "html-validate за конфігом .htmlvalidate.json для dist/**/*.html",
+      "threshold": "0 помилок",
+      "exceptions": "Немає",
+      "test": "npx --prefix scripts/tools html-validate (CI, етап 009)"
+    },
+    {
+      "id": "INTERNAL-LINKS",
+      "rule": "Жодних битих внутрішніх посилань і якорів",
+      "method": "linkcheck: усі внутрішні href проти dist + якорі + sitemap + RSS",
+      "threshold": "0 битих",
+      "exceptions": "Зовнішні URL перевіряє окремий live-probe, не linkcheck",
+      "test": "scripts/linkcheck.mjs (npm run linkcheck)"
+    },
+    {
+      "id": "RSS-VALID",
+      "rule": "RSS-фіди uk/en валідні й повні",
+      "method": "Перевірка структури, self-link, MIME, кодування, дат, відсутності чернеток",
+      "threshold": "0 помилок",
+      "exceptions": "Чернетки (draft: true) не потрапляють у фід за замовчуванням",
+      "test": "scripts/check.mjs — гейт «7і. RSS фіди»"
+    },
+    {
+      "id": "SITEMAP-HREFLANG",
+      "rule": "Sitemap містить лише канонічні індексовані сторінки; hreflang-пари узгоджені з HTML",
+      "method": "Звірка публічних сторінок ↔ sitemap ↔ hreflang ↔ robots-meta",
+      "threshold": "повний збіг;0 зайвих записів",
+      "exceptions": "Стабіви noindex,404 і чернетки — поза sitemap",
+      "test": "scripts/check.mjs — гейти «7т. hreflang у sitemap», «7и. noindex-парність»"
+    },
+    {
+      "id": "REDIRECTS-301",
+      "rule": "Усі правила _redirects — саме 301 (і локалізована 404), без циклів і ланцюжків",
+      "method": "Скан static/root/_redirects і згенованих правил",
+      "threshold": "0 правил з іншим статусом, окрім передбачених 404-fallback",
+      "exceptions": "Локалізована /en/* → /en/404.html404 — передбачений fallback",
+      "test": "scripts/check.mjs — гейт «7р. Редиректи: саме 301»"
+    },
+    {
+      "id": "BUILD-DETERMINISM",
+      "rule": "Той самий вихідний стан дає ідентичну збірку",
+      "method": "Два послідовні npm run build порівнюють хеші dist (за SOURCE_DATE_EPOCH)",
+      "threshold": "ідентичний dist-дерево",
+      "exceptions": "version.json залежить від HEAD — порівнюється без нього; epoch фіксується",
+      "test": "npm run check:determinism"
+    },
+    {
+      "id": "NODE-PIN",
+      "rule": "Версія Node узгоджена в усіх конфігураціях",
+      "method": "Звірка .nvmrc ↔ netlify.toml NODE_VERSION ↔ package.json engines",
+      "threshold": "повний збіг (22.22.2)",
+      "exceptions": "Немає; зміна — лише окремим рішенням",
+      "test": "npm run check:node-pin (G-09)"
+    },
+    {
+      "id": "DEPLOY-PIN",
+      "rule": "Закріплена версія інструмента деплою відповідає lockfile",
+      "method": "Звірка версії netlify-cli у deploy.yml ↔ scripts/tools/package-lock.json",
+      "threshold": "точний збіг",
+      "exceptions": "Оновлення — лише з перевіреним джерелом (етап 217)",
+      "test": "npm run check:deploy-pin (G-16)"
+    },
+    {
+      "id": "MOBILE-PERF-GATES",
+      "rule": "Мобільні метрики в межах error-гейтів",
+      "method": "Lighthouse mobile (симуляція) на ключових сторінках",
+      "threshold": "LCP ≤1500 мс; CLS = 0; TBT ≤1000 мс; SEO ≥0.95",
+      "exceptions": "Performance-бали нижче0.95 — warning, не error (зафіксовано в конфігурації)",
+      "test": "npm run check:lighthouse-mobile (G-10)"
+    },
+    {
+      "id": "DESKTOP-LIGHTHOUSE",
+      "rule": "Десктопні аудити Lighthouse у межах асертів",
+      "method": "LHCI autorun з .lighthouserc.json на dist",
+      "threshold": "усі асертні категорії пройдено (фактично: perf0.91–1.0, a11y/SEO/BP =1)",
+      "exceptions": "Збій мережі/самого Lighthouse — перезапуск, не послаблення",
+      "test": "npx @lhci/cli autorun --config=.lighthouserc.json (CI)"
+    },
+    {
+      "id": "A11Y-STATEMENT-FRESH",
+      "rule": "Заява доступності не застаріла",
+      "method": "Звірка дати заяви відносно дати збірки",
+      "threshold": "≤ 90 днів",
+      "exceptions": "Немає",
+      "test": "scripts/check.mjs — G-14"
+    },
+    {
+      "id": "NICHLYST-LCP-IMAGES",
+      "rule": "Перший кадр NICHLYST завантажується пріоритетно, решта — lazy",
+      "method": "Перевірка атрибутів img у зібраному HTML сторінки гри",
+      "threshold": "eager + fetchpriority=high; srcset450w/700w; розміри13–18 КіБ; без style=; решта lazy",
+      "exceptions": "Немає",
+      "test": "scripts/check.mjs — G-19"
+    },
+    {
+      "id": "TRANSLATION-PARITY",
+      "rule": "Словники інтерфейсу uk/en парні; стабіви коректні",
+      "method": "Звірка ключів uk ↔ en і noindex-маркування стабів",
+      "threshold": "повна парність ключів (фактично105/105);0 порожніх значень",
+      "exceptions": "Контентні записи без перекладу — стабі з noindex, не порожність",
+      "test": "scripts/check.mjs — «7з. UI без хардкоду» (парність), «7л-а. Заглушки»"
+    },
+    {
+      "id": "HOMEPAGE-NO-CTA",
+      "rule": "На головній немає головної дії/CTA-кнопки (анті-воронка)",
+      "method": "Структурний і візуальний контракт головної (порядок H1 → записи → покажчик → NICHLYST, контакт — звичайний пункт)",
+      "threshold": "0 CTA-елементів;0 порушень порядку",
+      "exceptions": "Немає (§45, §47: свобода > монетизація)",
+      "test": "npm run test:home-contact, npm run test:home-concept (G-07)"
+    },
+    {
+      "id": "VOICE-CLEAN",
+      "rule": "Заборонена лексика й заклики до дій відсутні в контенті та шаблонах",
+      "method": "voice-lint: заборонені корені, соцмережні домени, CTA-патерни",
+      "threshold": "0 збігів",
+      "exceptions": "Спеціальні винятки, позначені в самому скрипті (skipQuoted)",
+      "test": "npm run voice-lint (входить у qa:all)"
+    },
+    {
+      "id": "EMAIL-DNS",
+      "rule": "Поштова інфраструктура задокументована й дійсна",
+      "method": "Перевірка DNS TXT/MX: SPF, DKIM, DMARC, security.txt Contact",
+      "threshold": "усі записи наявні й відповідають політиці",
+      "exceptions": "Політика DMARC — за окремим рішенням автора",
+      "test": "npm run email-dns-gate (G-01, входить у deploy.yml)"
+    },
+    {
+      "id": "DEPLOY-PROVENANCE",
+      "rule": "Опублікований dist відповідає перевіреній ревізії",
+      "method": "version.json.sha ↔ HEAD; x-commit meta у всіх HTML; verify artifact = measured input",
+      "threshold": "повний збіг; розбіжність = блокування деплою",
+      "exceptions": "Локальний розробницький контекст — не production",
+      "test": "scripts/check.mjs — «DEPLOY PROVENANCE»; deploy.yml «Verify deploy artifact matches measured input»"
+    },
+    {
+      "id": "POST-DEPLOY-SMOKE",
+      "rule": "Після деплою production відповідає очікуваній ревізії та контрактам",
+      "method": "live-probe:light: редиректи,404, MIME фідів, canonical-домен, попередні CSS-контракти",
+      "threshold": "усі проби зелені; інакше авто-відкат",
+      "exceptions": "Таймаути поширення edge — rerun (див. docs/lessons.md,2026-12-12); кандидат: ретраї (етапи226/250)",
+      "test": "deploy.yml — «Post-deploy live smoke»"
+    }
+  ]
+}
