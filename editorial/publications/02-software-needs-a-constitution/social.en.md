@@ -1,51 +1,73 @@
-# Social adaptations (EN) — PUBLICATION 02 (for the author to post)
+# Social adaptations (EN) — PUBLICATION 02
 
-Canonical source: `https://koztechie.fyi/blog/software-needs-a-constitution/`
-Platforms: X / Twitter (thread), Mastodon.
-No social-network domains and no calls to action in the texts (`voice-lint` rules). The author posts these from his own accounts.
+**Canonical source:** `https://koztechie.fyi/blog/software-needs-a-constitution/`
+**Platforms:** X / Twitter (thread), Mastodon
+**Publication:** The author posts from his own accounts.
+**Restrictions:** No links to social-network domains and no calls to action (`voice-lint`).
 
-### **X / Twitter — thread (5 messages)**
+### X / Twitter — thread (5 posts)
 
-1/ Every company has a values page. Transparency. Integrity. Respect.
+**1/5**
 
-Not once has anyone shown me a case where one of those words was violated in a way I could verify.
+Every company has a page about its values. Transparency. Integrity. Respect.
 
-That's the trick: a declaration is built so it cannot fail. No threshold, no test, no failure state. Not true, not false — noise.
+But I've yet to see anyone explain how to verify that these values are actually being upheld — or what happens when they're not.
 
-2/ So I asked: what would it take for my own principles to be falsifiable?
+That's the trick: declarations are usually written so they can't fail. No threshold, no test, no failure state. Neither true nor false. Just noise.
 
-Three documents:
-— CONSTITUTION.md: six rights, each with a verification mechanism
-— ANTI-ROADMAP.md: the refusals, written so future-me can't quietly redefine the project
-— contracts.json: 27 promises, each with a rule, a threshold and a test
+**2/5**
 
-3/ Rights that are enforced, not declared:
+So I asked myself a different question: how do I make my own principles falsifiable?
 
-· zero bytes of JavaScript, scanned every build
-· no third-party origins — build fails on one foreign domain
-· pages under 50 KiB after compression
-· contrast computed at 7:1, not eyeballed
-· zero broken links
-· no accounts, no analytics
+I ended up with three documents:
 
-4/ The honest part: I cannot guarantee I'll never betray these principles. No test verifies a person's future character.
+— `CONSTITUTION.md`: six rights, each with a way to verify whether it's upheld
+— `ANTI-ROADMAP.md`: a list of things the project refuses to become, so future-me can't quietly redefine it
+— `contracts.json`: 27 promises, each with a rule, a threshold and a test
 
-What I can guarantee: a betrayal can't be silent. Changing a principle requires a documented decision — what changed, why, what it affects. Old records are never edited retroactively. The git history remembers every position I've held.
+**3/5**
 
-5/ Tests verify today's state. Process makes tomorrow's dishonesty expensive.
+Rights aren't much use if they're only written down. These are enforced:
 
-That's Ideology as Code: ideology you can run. When a promise breaks, the build goes red before any reader has to notice.
+· Zero bytes of client-side JavaScript, checked on every build
+· No third-party origins — one external domain is enough to fail the build
+· Pages under 50 KiB after compression
+· Contrast calculated at 7:1, not judged by eye
+· Zero broken links
+· No accounts or analytics
 
-Full text on my website.
+**4/5**
 
-### **Mastodon — single post**
+Here's the part I can't promise: that I'll never betray my own principles. No test can verify someone's future character.
+
+What I can do is make sure it doesn't happen silently.
+
+Changing a principle requires a documented decision: what changed, why, and what it affects. Old records aren't rewritten retroactively. Git history keeps track of every position I've taken.
+
+**5/5**
+
+Tests verify the state of the project today. The process makes dishonesty tomorrow more expensive.
+
+That's what I mean by *Ideology as Code*: principles written in a form that can actually be tested. When a promise is broken, the build fails before a reader has to find out.
+
+**Free software. Not free labour.**
+
+### Mastodon — single post
 
 Software needs a constitution, not another roadmap.
 
-Every values page I've ever read was built so it couldn't fail: no threshold, no test, no failure state.
+Every corporate values page I've read seems designed to be impossible to fail: no thresholds, no tests, no defined failure states.
 
-So mine can fail. Six rights with verification mechanisms, a list of refusals, and 27 contracts — each with a rule, a threshold and a test. Break one, the build goes red.
+I wanted something different for my own project.
 
-The part I can't guarantee: that I'll never betray my own principles. The part I can: that the betrayal won't be silent. Any change needs a documented decision, and the git history never forgets.
+Three documents: six rights with verification mechanisms, a list of explicit refusals, and 27 machine-verifiable contracts. Each contract has a rule, a threshold and a test. Break one, and the build fails.
 
-Ideology as code. Full text on my website.
+There's one thing I can't guarantee: that I'll never betray my own principles. No test can guarantee that.
+
+What I can make sure of is that any such change won't happen silently. It requires a documented decision. Previous records stay intact. Git history preserves the positions I've taken.
+
+Tests verify today's state. The process makes tomorrow's dishonesty more expensive.
+
+That's *Ideology as Code*.
+
+**Free software. Not free labour.**
