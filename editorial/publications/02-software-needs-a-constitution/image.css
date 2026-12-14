@@ -1,0 +1,232 @@
+/* PUBLICATION 02 — THE CONSTITUTION MACHINE, 1200×630 (+1000×420).
+   Палітра серії (контент-план §5.2); файл поза збіркою сайту. */
+:root {
+  --ink: #101010;
+  --bone: #f0eee8;
+  --revolt: #e64158;
+  --ash: #777777;
+  --steel: #b8b8b8;
+  --grid: #3d3d3d;
+  --font-display: "Arial Black", "Liberation Sans", Arial, sans-serif;
+  --font-mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; background: var(--ink); }
+.canvas {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-display);
+  padding: 44px 56px;
+  isolation: isolate;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+  z-index: -1;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 6px solid var(--revolt);
+  padding-top: 18px;
+}
+.logo { font-size: 30px; font-weight: 900; }
+.series { font-family: var(--font-mono); font-size: 16px; letter-spacing: 3px; color: var(--steel); }
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 46px;
+  position: relative;
+}
+
+/* Ліва частина: три ціннісні модулі 285×84 */
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.module {
+  width: 285px;
+  height: 84px;
+  border: 2px solid var(--steel);
+  display: flex;
+  align-items: center;
+  padding-left: 22px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 4px;
+  color: var(--bone);
+  background: var(--ink);
+  position: relative;
+}
+/* гілки від кожного модуля до спільної вертикалі */
+.module::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 46px;
+  height: 2px;
+  background: var(--steel);
+}
+.inputs::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 46px);
+  top: 42px;
+  bottom: 42px;
+  width: 2px;
+  background: var(--steel);
+}
+
+/* Стовбур: від вертикалі (body x=331) до лівого краю gate (body x=434) */
+.bus {
+  position: absolute;
+  left: 331px;
+  top: 50%;
+  width: 103px;
+  height: 2px;
+  background: var(--steel);
+  z-index: 0;
+}
+
+/* Центр: BUILD GATE 270×205 */
+.gate {
+  width: 270px;
+  height: 205px;
+  background: var(--bone);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.gate-title { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; }
+.gate-sub { font-family: var(--font-mono); font-size: 17px; color: #444; }
+.gate-count {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 2px;
+  background: var(--ink);
+  color: var(--bone);
+  padding: 5px 12px;
+}
+.gate-rule { font-family: var(--font-mono); font-size: 13px; color: #777; }
+
+/* Права частина: два результати */
+.outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  position: relative;
+  z-index: 1;
+}
+/* горизонталь від gate (760) до стовбура посередині (835) */
+.outputs::before {
+  content: "";
+  position: absolute;
+  left: -149px;
+  top: 50%;
+  width: 75px;
+  height: 2px;
+  background: var(--steel);
+}
+/* вертикальний стовбур між PASS і FAIL (центри: 42 і 152) */
+.outputs::after {
+  content: "";
+  position: absolute;
+  left: -74px;
+  top: 42px;
+  bottom: 42px;
+  width: 2px;
+  background: var(--steel);
+}
+.result {
+  width: 235px;
+  height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 5px;
+  position: relative;
+}
+/* гілки від стовбура до кожного результату */
+.pass::before, .fail::before {
+  content: "";
+  position: absolute;
+  left: -74px;
+  top: 50%;
+  width: 74px;
+  height: 2px;
+  background: var(--steel);
+}
+.pass { border: 2px solid var(--steel); color: var(--bone); }
+.fail {
+  background: var(--revolt);
+  color: var(--bone);
+  font-size: 24px;
+}
+.fail em { font-style: normal; font-size: 12px; letter-spacing: 2px; margin-top: 6px; }
+
+.foot {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 2px solid var(--ash);
+  padding-top: 18px;
+}
+.motto { font-size: 54px; font-weight: 900; letter-spacing: -0.03em; }
+.count { font-family: var(--font-mono); font-size: 22px; color: var(--revolt); }
+
+/* Другий формат контент-плану: 1000×420 */
+@media (max-width: 1000px) {
+  html, body { width: 1000px; height: 420px; }
+  .canvas { width: 1000px; height: 420px; padding: 32px 44px; }
+  .head { padding-top: 12px; border-top-width: 5px; }
+  .logo { font-size: 24px; }
+  .series { font-size: 13px; letter-spacing: 2px; }
+  .body { margin-top: 24px; }
+  .module { width: 230px; height: 64px; font-size: 19px; letter-spacing: 3px; padding-left: 16px; }
+  .inputs { gap: 12px; }
+  .inputs::after { top: 32px; bottom: 32px; left: calc(100% + 34px); }
+  .module::after { width: 34px; }
+  .bus { left: 264px; width: 94px; }
+  .gate { width: 230px; height: 170px; gap: 9px; }
+  .gate-title { font-size: 26px; }
+  .gate-sub { font-size: 14px; }
+  .gate-count { font-size: 13px; }
+  .gate-rule { font-size: 11px; }
+  .outputs::before { left: -128px; width: 65px; }
+  .outputs::after { left: -64px; top: 32px; bottom: 32px; }
+  .pass::before, .fail::before { left: -64px; width: 64px; }
+  .result { width: 195px; height: 64px; font-size: 21px; letter-spacing: 4px; }
+  .fail { font-size: 20px; }
+  .fail em { font-size: 10px; }
+  .foot { left: 44px; right: 44px; bottom: 26px; padding-top: 12px; }
+  .motto { font-size: 42px; }
+  .count { font-size: 18px; }
+}

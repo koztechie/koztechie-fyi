@@ -299,7 +299,7 @@ CI/CD, міграція, відновлення
 
 32\. **БРАМА II — ідеологія стала інженерним контрактом.** Конституція, антидорожня карта та правила агента узгоджені; кожна технічна обіцянка має спосіб перевірки; жодна декларація не підміняє фактичну реалізацію. ✅ 2026-12-13
 
-> **Примітка (контент-план):** після проходження Брами II опублікуй PUBLICATION 02 — SOFTWARE NEEDS A CONSTITUTION. Платформи: koztechie.fyi, DEV, Facebook, X, Mastodon. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 02.
+> **Примітка (контент-план):** після проходження Брами II опублікуй PUBLICATION 02 — SOFTWARE NEEDS A CONSTITUTION. Платформи: koztechie.fyi, DEV, Facebook, X, Mastodon. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 02. ✅ 2026-12-14 — опубліковано на koztechie.fyi (`/blog/software-needs-a-constitution/`, uk+en, entry10, OG «THE CONSTITUTION MACHINE» 1200×630 + 1000×420); DEV/Facebook/X/Mastodon — тексти підготовлено в `editorial/publications/02-software-needs-a-constitution/` (dev.en.md, social.uk.md, social.en.md), публікує автор.
 
 # **ФАЗА III. IDENTITY**
 

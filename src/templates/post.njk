@@ -3,7 +3,7 @@
 {%- set strings = strings[lang] | default(strings.uk) %}
 {%- set defaultPostImage = "/og/home-en-v2.png" if lang === "en" else "/og/home-v2.png" %}
 
-{% block title %}<title>{{ title }} — {{ strings.site.name }}</title>{% endblock %}
+{% block title %}<title>{{ browser_title if browser_title else title }} — {{ strings.site.name }}</title>{% endblock %}
 
 {% block og_type %}article{% endblock %}
 
