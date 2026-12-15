@@ -3,6 +3,12 @@
 Platform: DEV (author's account). Canonical source: `https://koztechie.fyi/blog/software-needs-a-constitution/`
 Accent required by the content plan: **Ideology as Code**. No social-network domains, no calls to action.
 
+**Title (for the DEV title field):** Ideology as Code: How I Turned My Principles Into Things CI Can Fail
+
+**Tags (DEV allows up to 4):** `#showdev` `#webdev` `#opensource` `#privacy`
+
+**Canonical URL (paste into the DEV field):** `https://koztechie.fyi/blog/software-needs-a-constitution/`
+
 ---
 
 ## Ideology as Code: How I Turned My Principles Into Things CI Can Fail
