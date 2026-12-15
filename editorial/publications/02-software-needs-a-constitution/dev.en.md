@@ -1,29 +1,50 @@
-# DEV.to adaptation — PUBLICATION 02 (for the author to post)
+# DEV.to adaptation — PUBLICATION 02
 
-Platform: DEV (author's account). Canonical source: `https://koztechie.fyi/blog/software-needs-a-constitution/`
-Accent required by the content plan: **Ideology as Code**. No social-network domains, no calls to action.
+**Platform:** DEV (author's account)
+**Canonical source:** `https://koztechie.fyi/blog/software-needs-a-constitution/`
+**Required concept:** **Ideology as Code**
+**Restrictions:** No social-network domains, no calls to action.
 
-**Title (for the DEV title field):** Ideology as Code: How I Turned My Principles Into Things CI Can Fail
+**Title (DEV title field):** Ideology as Code: Making My Principles Testable in CI
 
-**Tags (DEV allows up to 4):** `#showdev` `#webdev` `#opensource` `#privacy`
+**Tags:** `showdev` `webdev` `opensource` `privacy`
 
-**Canonical URL (paste into the DEV field):** `https://koztechie.fyi/blog/software-needs-a-constitution/`
+**Canonical URL:** `https://koztechie.fyi/blog/software-needs-a-constitution/`
 
 ---
 
-## Ideology as Code: How I Turned My Principles Into Things CI Can Fail
+## Ideology as Code: Making My Principles Testable in CI
 
-Every company has a values page. Nobody has ever shown me a case where one of those words was violated *in a way I could verify*.
+Every company seems to have a page about its values. Transparency. Integrity. Respect. Privacy.
 
-A declaration has no threshold, no test, and no failure state. It isn't true or false — it's noise. So when I rebuilt my personal site around a principle I call **Ideology as Code**, the first question was: what would it take for my own values to be falsifiable?
+I've yet to see one that explains what would count as a violation, how to detect it, and what happens when it occurs.
 
-### Three documents, zero vibes
+That's the problem with declarations: they usually have no threshold, no test and no defined failure state. There's no way to establish whether they're true or false. They're just words.
 
-**`CONSTITUTION.md`** — six rights (intellectual autonomy, privacy, independent verification, right to refuse a product, preservation of my own data, right to be wrong and to exist without producing anything useful). Each right ships with a *mechanism of verification*, not a sentiment. The document also states what it does **not** guarantee: the domain, hosting journals, immutability. A constitution that claims to be eternal is just another values page.
+When I rebuilt my personal site around an idea I call **Ideology as Code**, I started with a different question: how do I make my own principles falsifiable?
 
-**`ANTI-ROADMAP.md`** — the refusals. What this site will never do regardless of fashion: no trackers, no dark patterns, no engagement metrics, no content quotas. It exists so that future-me can't quietly redefine the project into something it promised not to become.
+### Three documents. No promises without tests.
 
-**`docs/contracts.json`** — the registry of machine-verifiable promises. 27 contracts, each with six fields. No test, no contract:
+**`CONSTITUTION.md`** defines six rights:
+
+- Intellectual autonomy.
+- Privacy.
+- Independent verification.
+- The right to refuse a product.
+- The preservation of my own data and materials.
+- The right to be wrong and to exist without being useful.
+
+Each right has a verification mechanism. This isn't a list of things I happen to believe in; it's an attempt to define what can actually be checked.
+
+The document also spells out what it does **not** guarantee: that the domain will exist forever, that the hosting provider keeps no logs, or that the constitution itself is immutable. A document that claims to guarantee its own permanence is just another values page.
+
+**`ANTI-ROADMAP.md`** records the things this site will not do: trackers, dark patterns, engagement metrics, content quotas and other things that could gradually turn it into something else.
+
+The point is to make those refusals explicit, so future-me can't quietly redefine the project and pretend nothing changed.
+
+**`docs/contracts.json`** is the registry of machine-verifiable promises. It currently contains 27 contracts. Each has six fields: an identifier, a rule, a verification method, a threshold, exceptions and an enforcing test.
+
+Here's one of them:
 
 ```json
 {
@@ -36,37 +57,51 @@ A declaration has no threshold, no test, and no failure state. It isn't true or 
 }
 ```
 
-If a promise can't name its test, it doesn't enter the registry. It stays a wish — and I'm not in the wish business.
+If a promise can't name its test, it doesn't belong in the registry. It remains a wish. I'm trying to keep those two things separate.
 
-### What CI actually enforces today
+### What CI checks today
 
-- **0 bytes of executable client-side JS** — scanned in the built HTML
-- **0 third-party origins** — one foreign domain fails the build
-- **Budgets**: page ≤ 50 KiB Brotli, CSS ≤ 15 KiB, image ≤ 80 KiB, site ≤ 2 MiB
-- **Contrast ≥ 7:1** (AAA) — computed from theme tokens by `palette-check`
-- **Accessibility matrix** — axe-core on every public page × modes (light/dark, desktop/mobile, forced-colors, zoom)
-- **0 broken internal links**, valid feeds, sitemap/hreflang parity, redirects exactly 301
-- **Build determinism** (two builds → identical tree), pinned Node and deploy toolchain
-- **Deploy provenance**: published bytes ↔ git SHA; a mismatch blocks deploy
-- **Post-deploy smoke probe** against production, with auto-rollback
+The current checks cover:
 
-And the honest gaps, written into the contract instead of hidden: a manual screen-reader audit (automation can't cover AT behaviour — scheduled, not pretended) and retries for smoke timeouts (a known exception, recorded *in* the contract).
+- **Zero bytes of executable client-side JavaScript** — scanned in the built HTML.
+- **Zero third-party origins** — one foreign origin is enough to fail the build.
+- **Size budgets:** each page ≤ 50 KiB Brotli, CSS ≤ 15 KiB, each image ≤ 80 KiB, the entire site ≤ 2 MiB.
+- **Contrast ≥ 7:1 (WCAG AAA)** — calculated from theme tokens using `palette-check`.
+- **Accessibility matrix** — axe-core runs against every public page across modes: light/dark, desktop/mobile, forced-colors and zoom.
+- **Zero broken internal links**, valid feeds, sitemap/hreflang parity and redirects returning exactly 301.
+- **Build determinism** — two builds must produce identical output trees. Node and deployment toolchain versions are pinned.
+- **Deployment provenance** — published files are checked against the Git SHA. A mismatch blocks deployment.
+- **Post-deploy smoke probe** against production, with automatic rollback.
 
-### The part no pipeline can verify
+There are also gaps. I don't hide them.
 
-I cannot guarantee I'll never betray these principles. No test verifies a person's future character.
+A manual screen-reader audit is still needed. Automated accessibility checks cannot establish how every assistive technology behaves. The audit is scheduled; I'm not going to pretend automation covers it.
 
-What I can guarantee is narrower: **a betrayal can't be silent.** Changing a principle requires a documented decision — what changed, why, what it affects — and old records are never edited retroactively. Git history keeps every previous position.
+Automatic retries for smoke-probe timeouts aren't implemented either. The timeout is a known exception, recorded in the contract rather than quietly ignored.
 
-The tests verify today's state. The process makes tomorrow's dishonesty expensive. That's the actual contract.
+That's an important distinction: a check that doesn't exist isn't a check that passed.
 
-### Run it yourself
+### What no pipeline can verify
+
+I can't guarantee that I'll never betray my own principles. No test can verify a person's future character.
+
+What I can guarantee is narrower: **a change of principles won't be silent.**
+
+Changing a principle requires a documented decision: what changed, why, and what it affects. Previous records aren't edited retroactively. Git history preserves the positions I've held, including the ones I might later disagree with.
+
+The tests verify the state of the project today. The process makes dishonesty tomorrow more expensive.
+
+That's the actual point of *Ideology as Code*. Not to pretend that principles can be automated completely, but to make the parts that can be checked difficult to quietly ignore.
+
+### Running the checks
+
+The repository is public, and the checks can be run locally:
 
 ```sh
 git clone https://github.com/koztechie/koztechie-fyi
 cd koztechie-fyi && npm ci && npm run build && npm run check
 ```
 
-`npm run check` runs the registry against a fresh build. If I ever break a promise, this command is what turns red — before any reader has to notice.
+`npm run check` runs the contract checks against a fresh build. If one of the enforced promises is broken, this is where the build should fail — before a reader has to notice.
 
-*Written with AI assistance during preparation. The checks are real; the constitution is mine to sign.*
+*Written with AI assistance during preparation. The checks are real. The constitution is mine to sign.*
