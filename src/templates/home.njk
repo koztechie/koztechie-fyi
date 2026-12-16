@@ -28,6 +28,7 @@
       "@id": {{ (schema.siteUrl + "#person") | json | safe }},
       "name": {{ schema.person.name | json | safe }},
       "alternateName": {{ schema.person.alternateName | json | safe }},
+      "description": "Eugene Kozlovsky (koztechie) — independent developer from Kyiv, building tools since 2013. Open source, privacy, accessibility, reader freedom.",
       "sameAs": {{ schema.person.sameAs | json | safe }},
       "url": {{ schema.siteUrl | json | safe }},
       "image": {{ (schema.siteUrl + "og/home-v2.png") | json | safe }}
