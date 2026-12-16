@@ -263,12 +263,6 @@ a:hover {
   margin-top: var(--s3);
 }
 
-.footer-slogan {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-style: italic;
-}
-
 .site-footer :focus-visible {
   outline-color: var(--focus);
 }

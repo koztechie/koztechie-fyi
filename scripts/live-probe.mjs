@@ -226,7 +226,7 @@ async function checkProductionParity() {
         lang: "uk",
         name: "koztechie",
         short_name: "koztechie",
-        description: "Текст без прикрас. Архівний вузол Євгенія Козловського.",
+        description: "Архівний вузол Євгенія Козловського.",
         theme_color: themeColors.paper,
         background_color: themeColors.paper,
       };
