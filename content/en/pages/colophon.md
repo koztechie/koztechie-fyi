@@ -24,6 +24,7 @@ All fonts are system fonts; no font files are downloaded.
 - **Node.js 22** — build environment runtime.
 - **Vanilla CSS** — hand-written styles without frameworks or preprocessors.
 - **Git** — version control.
+- **AI assistants** — their role in preparing this site is not hidden: `AGENTS.md` is open and posts carry AI disclosures. Approval, editing, and responsibility for the texts and decisions remain with the author.
 
 ## Palette and contrast
 
