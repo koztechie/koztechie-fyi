@@ -22,18 +22,11 @@ draft: false
 
 ## Спосіб переказу: криптовалюта
 
-Без посередників, без облікових записів і без збору даних. Дві мережі:
-
-**Tether USD (USDT) — мережа TRC-20 (Tron):**
+Без посередників, без облікових записів і без збору даних. Дві мережі — дві адреси:
 
 ```text
-TGJCz15tbJr3aR9iTNucNGS4uTdW1iFgvW
-```
-
-**Bitcoin (BTC):**
-
-```text
-bc1q6ejwdxh9wgw5v8wn5c68sx84dy4dch9n6hvxew
+USDT (Tron, мережа TRC-20):  TGJCz15tbJr3aR9iTNucNGS4uTdW1iFgvW
+BTC:                          bc1q6ejwdxh9wgw5v8wn5c68sx84dy4dch9n6hvxew
 ```
 
 - **Оновлено:** 17 грудня 2026.

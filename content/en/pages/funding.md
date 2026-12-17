@@ -22,18 +22,11 @@ This is the single source of information about supporting this site: principles 
 
 ## Way to send: cryptocurrency
 
-No intermediaries, no accounts, no data collection. Two networks:
-
-**Tether USD (USDT) — TRC-20 network (Tron):**
+No intermediaries, no accounts, no data collection. Two networks, two addresses:
 
 ```text
-TGJCz15tbJr3aR9iTNucNGS4uTdW1iFgvW
-```
-
-**Bitcoin (BTC):**
-
-```text
-bc1q6ejwdxh9wgw5v8wn5c68sx84dy4dch9n6hvxew
+USDT (Tron, TRC-20 network):  TGJCz15tbJr3aR9iTNucNGS4uTdW1iFgvW
+BTC:                           bc1q6ejwdxh9wgw5v8wn5c68sx84dy4dch9n6hvxew
 ```
 
 - **Updated:** 17 December 2026.
