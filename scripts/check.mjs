@@ -2800,6 +2800,82 @@ if (!existsSync(redirectsPath)) {
 }
 console.log("");
 
+// 7р-б. Реєстр редиректів — DECISIONS §79 (етап 061).
+// docs/redirects.md ↔ static/root/_redirects: однакові множини path-правил;
+// без циклів і ланцюжків; без «видалена сторінка → головна» (єдиний виняток —
+// канонізація /index.html); кінцеві URL існують у dist.
+console.log("--- 7р-б. Реєстр редиректів ---");
+{
+  const registryPath = join(resolve("."), "docs", "redirects.md");
+  let regErrors = 0;
+  const fail = (msg) => {
+    console.log(`  ❌ ${msg}`);
+    regErrors++;
+    totalErrors++;
+  };
+  if (!existsSync(registryPath)) {
+    fail("docs/redirects.md не існує (§79: реєстр обов'язковий)");
+  } else if (!existsSync(redirectsPath)) {
+    console.log("  ⚠️  static/root/_redirects не існує. Пропущено.");
+    totalWarnings++;
+  } else {
+    // Path-правила _redirects: без '*', без доменів, без коментарів.
+    const fileRules = readFileSync(redirectsPath, "utf-8")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#") && line.startsWith("/") && !line.includes("*"))
+      .map((line) => {
+        const [from, to, status] = line.split(/\s+/);
+        return { from, to, status };
+      });
+    // Рядки таблиці реєстру: | ` /src/ ` | ` /dst/ ` | ` 301[!] ` | причина | дата |
+    const regRules = readFileSync(registryPath, "utf-8")
+      .split("\n")
+      .map((line) => line.trim())
+      .map((line) => line.match(/^\|\s*`?(\/[^`\s|]*)`?\s*\|\s*`?(\/[^`\s|]*)`?\s*\|\s*`?(301!?)`?\s*\|/))
+      .filter(Boolean)
+      .map((m) => ({ from: m[1], to: m[2], status: m[3] }));
+
+    const key = (rule) => `${rule.from} ${rule.to} ${rule.status}`;
+    const fileKeys = new Set(fileRules.map(key));
+    const regKeys = new Set(regRules.map(key));
+    for (const k of fileKeys) {
+      if (!regKeys.has(k)) fail(`правило «${k}» відсутнє в docs/redirects.md (§79)`);
+    }
+    for (const k of regKeys) {
+      if (!fileKeys.has(k)) fail(`рядок реєстру «${k}» не має правила в static/root/_redirects (§79)`);
+    }
+    // Цикли та довгі ланцюжки: кінцевий URL не може бути маршрутом-джерелом.
+    const sources = new Set(fileRules.map((rule) => rule.from));
+    for (const rule of fileRules) {
+      if (sources.has(rule.to)) {
+        fail(`ланцюжок/цикл: «${rule.from}» → «${rule.to}» є джерелом іншого правила (§79)`);
+      }
+    }
+    // Видалені сторінки не ведуть на головну (виняток — канонізація індексу).
+    for (const rule of fileRules) {
+      if (rule.to === "/" && rule.from !== "/index.html") {
+        fail(`«${rule.from}» → головна: перенаправлення видалених сторінок на головну заборонене (§79)`);
+      }
+    }
+    // Кінцевий URL має існувати у dist.
+    const targetExists = (to) => {
+      if (to === "/") return existsSync(join(distDir, "index.html"));
+      const rel = to.replace(/^\//, "");
+      return to.endsWith("/")
+        ? existsSync(join(distDir, rel, "index.html"))
+        : existsSync(join(distDir, rel));
+    };
+    for (const rule of fileRules) {
+      if (!targetExists(rule.to)) fail(`кінцевий URL «${rule.to}» не існує у dist (§79)`);
+    }
+    if (regErrors === 0) {
+      console.log(`  ✅ Реєстр: ${fileRules.length} правил ↔ docs/redirects.md; циклів/ланцюжків немає; кінцеві URL існують`);
+    }
+  }
+}
+console.log("");
+
 // 7с. Open Graph і X Cards: доступність, зображення та article metadata.
 console.log("--- 7с. Open Graph і X Cards ---");
 {
