@@ -2,7 +2,8 @@
     Крок 109. docs/design-system.md §4–5.
     Порядок (§9.7.3): навігація → копірайт · RSS · email → місце.
     Навігація перша: підвал починається з корисного, не з копірайту.
-     6 лінків: 4 орієнтаційні, Практика й Доступність.
+     7 лінків: 5 орієнтаційних (Маніфест, Про автора, Зараз, Колофон,
+     Контакт), Практика й Доступність.
     Тексти — зі словників (кроки 117, 118). Хардкод заборонено. -#}
 {%- set strings = strings[lang] | default(strings.uk) -%}
 {#- Мовна навігація (крок 131): en-дерево з fallback на uk. -#}
@@ -16,6 +17,7 @@
     <nav class="footer-nav" aria-label="{{ strings.nav.footer_sections_label }}">
     {%- set nav = [
       { href: "/manifest/", key: "manifest" },
+      { href: "/about/", key: "about" },
       { href: "/now/", key: "now" },
       { href: "/practice/", key: "practice" },
       { href: "/colophon/", key: "colophon" },
