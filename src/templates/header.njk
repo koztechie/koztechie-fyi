@@ -23,10 +23,10 @@
   <a class="site-logo" href="{{ navPrefix }}/" aria-label="{{ strings.site.name }} — {{ strings.nav.home }}"{% if cur === "/" %} aria-current="page"{% endif %}><img class="site-logo__mark" src="/favicon.svg" width="36" height="36" alt=""><span>{{ strings.site.name }}</span></a>
   <nav class="site-nav" aria-label="{{ strings.nav.sections_label }}">
     {%- set nav = [
-      { href: "/nichlyst/", key: "nichlyst" },
+      { href: "/projects/", key: "projects" },
+      { href: "/practice/", key: "practice" },
       { href: "/blog/", key: "blog" },
-      { href: "/cemetery/", key: "cemetery" },
-      { href: "/poetry/", key: "poetry" }
+      { href: "/manifest/", key: "manifest" }
     ] -%}
     {%- for item in nav %}
     {%- set itemHref = item.href -%}
