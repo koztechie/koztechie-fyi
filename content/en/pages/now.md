@@ -2,8 +2,8 @@
 title: "Now"
 lang: en
 layout: now.njk
-updated: 2026-12-09
-summary: "What I'm working on: wrapping up my entry for the Relate by Neo4j hackathon, this website, and my narrative game NICHLYST."
+updated: 2026-12-17
+summary: "What I'm working on: wrapping up the Relate by Neo4j hackathon, this website, and my narrative game NICHLYST."
 og_description: "My /now page. A quick update on what I'm working on right now."
 translation_status: complete
 draft: false
@@ -11,7 +11,7 @@ season: "December 2026"
 working_on:
   - label: "Relate by Neo4j Hackathon"
     url: "https://github.com/koztechie/cascade"
-    detail: "— submitted my entry for the hackathon (deadline 11 December): a change-impact graph for e-commerce catalogs, designed around an e-commerce catalog manager reviewing a planned change. I added a narrow two-CSV import into a separate local store, with source provenance and structural context coverage, plus a CLI to compare two proposals and export Markdown/JSON reviews. A controlled 20-case synthetic benchmark matched all expected findings and plans across three methods; external practitioner review remains pending. The sample's price-floor case and relationship context are synthetic; there are no live integrations or automatic catalog updates, and the demo store remains separate. The submission, video and dev.to article are public; I'm making final corrections before the deadline. After submitting I ran a second audit: the gates now re-read numbers nobody had checked before (the store sha, the input CSV's SHA-256, the benchmark summary against its raw JSON), and the mutation registry records 23 injected defects — 22 rejected by a gate, one shown to be behaviour-preserving, control run green. Added a viewer at a direct URL with no sign-up: GitHub Pages publishes exactly two files."
+    detail: "— a change-impact graph for e-commerce catalogs (reviewing a planned change before it ships). The hackathon results were announced on 17 December: the project did not place among the 3 winners, 18 honorable mentions and 5 Community Choice (2,000 participants, 700+ entries). The submission, repository, dev.to article, video and viewer stay in my portfolio permanently; I wrote the `LESSONS.md` post-mortem — what worked, what didn't, what I would cut. Next: one decision about the next project by 31 December."
   - label: "koztechie.fyi"
     url: "/en/"
     detail: "— released R3.10 to production through GitHub Actions: static and measured gates, post-deploy smoke, and G-01 passed. Closed a design-system gap: defined the attention hierarchy for page types, added regression gates, and expanded reflow review to 19 routes at three viewport widths. The manual AT audit remains separate and unfinished. I adopted a new master transformation plan (256 stages, 16 phases): the old 318-step plan is removed from the repository, and its unfinished obligations will be transferred by the first phase — archaeology and baseline capture."
