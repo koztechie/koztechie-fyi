@@ -1,10 +1,10 @@
 ---
-title: "Blog"
+title: "Writings"
 lang: en
-updated: 2026-11-07
-summary: "My personal blog: thoughts, observations, and quick notes."
-og_description: "My personal blog: thoughts, observations, and quick notes."
-intro: "This is where I share my writing, observations, and quick notes."
+updated: 2026-12-17
+summary: "An archive of thought: essays, research, observations, and notes — without schedules or feed logic."
+og_description: "An archive of thought: essays, research, observations, and notes."
+intro: "My writings live here: essays, research, observations, and short notes. Published when there is something to say, not on a schedule."
 count_label: "Total"
 count_unit: ["post", "posts"]
 draft: false
