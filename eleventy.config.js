@@ -86,8 +86,10 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addCollection("missingMirrors", (api) => {
     const enUrls = new Set(api.getFilteredByGlob("content/en/**/*.md").map((item) => item.url));
+    // Весь uk-контент, не лише чотири секції (§78): перемикач мови ніколи
+    // не веде на головну без позначення — відсутність перекладу = заглушка.
     return api
-      .getFilteredByGlob("content/uk/{blog,practice,poetry,cemetery}/*.md")
+      .getFilteredByGlob("content/uk/**/*.md")
       .filter((item) => item.data.draft !== true && item.url && !enUrls.has("/en" + item.url))
       .map((item) => ({
         data: item.data,

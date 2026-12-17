@@ -3,6 +3,10 @@ pagination:
   data: collections.missingMirrors
   size: 1
   alias: item
+  # Без цього Eleventy додає до колекцій лише першу сторінку пагінації —
+  # перемикач мови двох інших записів вів на головну (§78). noindex-гарди
+  # в sitemap/feed/hreflang лишаються чинними.
+  addAllPagesToCollections: true
 permalink: "{{ item.stubUrl }}"
 layout: stub.njk
 lang: en

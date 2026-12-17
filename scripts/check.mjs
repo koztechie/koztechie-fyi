@@ -2055,6 +2055,11 @@ console.log("--- 7л. Перемикач мов ---");
         if (text.trim() !== expectText) fail(rel, `текст лінка «${text.trim()}» ≠ «${expectText}»`);
         if (!href.startsWith("/")) fail(rel, `лінк іншої мови не внутрішній: «${href}»`);
         else if (!resolveInternal(distDir, href)) fail(rel, `лінк іншої мови веде в нікуди: «${href}» (дзеркало або заглушка /en/, §19.5)`);
+        // §78: поза головною лінк ніколи не веде мовчазно на головну іншої мови —
+        // відсутність перекладу позначається заглушкою на еквівалентному URL.
+        const isHomeRel = rel === "index.html" || rel === "en/index.html";
+        if (!isHomeRel && pageLang !== "en" && href === "/en/") fail(rel, "лінк ENG веде на головну /en/ замість еквівалента (§78)");
+        if (!isHomeRel && pageLang === "en" && href === "/") fail(rel, "лінк УКР веде на головну / замість еквівалента (§78)");
       }
 
       // Розділювач прихований від скрінрідерів
@@ -2076,8 +2081,10 @@ console.log("--- 7л. Перемикач мов ---");
 }
 console.log("");
 
-// 7л-а. Автоматичні заглушки неперекладених записів — DECISIONS §35.2.
-// Кожен опублікований uk-запис без en-файла має /en/.../index.html з noindex.
+// 7л-а. Автоматичні заглушки неперекладеного контенту — DECISIONS §35.2, §78.
+// Кожен опублікований uk-файл (запис чи сторінка) без en-файла має
+// /en/.../index.html з noindex — перемикач мови веде на еквівалент, а не на
+// головну (§78).
 console.log("--- 7л-а. Заглушки перекладів ---");
 {
   const contentRoot = resolve("content");
@@ -2087,7 +2094,7 @@ console.log("--- 7л-а. Заглушки перекладів ---");
   const ukFiles = existsSync(ukRoot)
     ? walkDir(ukRoot).filter((file) => {
         const rel = file.slice(ukRoot.length + 1).split("/");
-        return file.endsWith(".md") && rel.length === 2 && sections.has(rel[0]);
+        return file.endsWith(".md") && rel.length === 2;
       })
     : [];
   const enFiles = new Set(
@@ -2136,7 +2143,16 @@ console.log("--- 7л-а. Заглушки перекладів ---");
     const section = rel.split("/")[0];
     const slug = rel.slice(section.length + 1, -3);
     if (enFiles.has(rel)) continue;
-    const stubUrl = `/en/${section}/${slug}/`;
+    // URL визначається так само, як у 11tydata (першість permalink у front
+    // matter, потім /{slug}/ для pages або /{section}/{slug}/ для секцій).
+    let ukUrl;
+    if (section === "pages") {
+      const pl = (frontmatter?.[1].match(/^permalink:\s*(\S+)\s*$/m) || [])[1];
+      ukUrl = pl || (slug === "index" ? "/" : `/${slug}/`);
+    } else {
+      ukUrl = slug === "index" ? `/${section}/` : `/${section}/${slug}/`;
+    }
+    const stubUrl = `/en${ukUrl}`;
     checkStub(stubUrl, readFrontmatterField(ukFile, "title"));
   }
 

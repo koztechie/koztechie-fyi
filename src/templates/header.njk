@@ -10,11 +10,13 @@
 {%- set raw = page.url if page.url else "/" -%}
 {%- set isEn = raw.indexOf("/en/") === 0 -%}
 {%- if isEn %}{% set cur = raw.slice(3) %}{% set mirror = raw.slice(3) %}{% else %}{% set cur = raw %}{% set mirror = "/en" + raw %}{% endif -%}
-{#- Дзеркало або заглушка (§8.1.1, §19.5): лінк веде на дзеркало, якщо воно
-    існує в збірці; інакше — на заглушку /en/. Від en до uk — завжди дзеркало
-    (оригінал існує за визначенням). -#}
+{#- Дзеркало або заглушка (§8.1.1, §19.5, §78): лінк веде на еквівалент
+    поточної сторінки — дзеркало або заглушку «Not translated» на тому самому
+    URL; ніколи — мовчазно на головну. 404 поза колекціями, тому його пара —
+    окремий випадок. Від en до uk — завжди дзеркало (оригінал існує за
+    визначенням). -#}
 {%- set mirrorPage = collections.all | findByUrl(mirror) -%}
-{%- if mirrorPage %}{% set otherHref = mirror %}{% elif isEn %}{% set otherHref = "/" %}{% else %}{% set otherHref = "/en/" %}{% endif -%}
+{%- if raw === "/404.html" %}{% set otherHref = "/en/404.html" %}{% elif raw === "/en/404.html" %}{% set otherHref = "/404.html" %}{% elif mirrorPage %}{% set otherHref = mirror %}{% elif isEn %}{% set otherHref = "/" %}{% else %}{% set otherHref = "/en/" %}{% endif -%}
 {#- Мовна навігація (крок 131): на en-сторінці лінки ведуть по /en/-дереву,
     якщо дзеркало існує; інакше — на uk-оригінал. Логотип — на головну
     поточної мови. -#}
