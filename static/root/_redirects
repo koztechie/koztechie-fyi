@@ -4,11 +4,21 @@
 # Канонічний host: https://koztechie.fyi/; www.fyi та всі pp.ua ведуть на нього.
 # `!` (force): без нього правило не спрацює на / — існує index.html (shadowing).
 # http-правила — підстраховка на випадок вимкнення Force HTTPS.
+#
+# ВІДОКРЕМЛЕННЯ (етап 063, §80): цей файл — Netlify-специфічний СИНТАКСИС.
+# Універсальна семантика маршрутів (класи, вимоги до хоста, перенесення на
+# nginx/Apache/файловий сервер) — docs/routes.md. Реєстр змінених маршрутів —
+# docs/redirects.md (§79). Порядок правил чутливий: перше збігання виграє.
 
+# === УНІВЕРСАЛЬНА СЕМАНТИКА: канонізація хоста (routes.md, вимога H3) ===
+# Специфічне для Netlify тут лише синтаксис `*`/`:splat`/`!` і домен
+# koztechie.netlify.app (deploy-URL платформи).
 https://koztechie.netlify.app/* https://koztechie.fyi/:splat 301!
 https://www.koztechie.fyi/* https://koztechie.fyi/:splat 301!
 http://www.koztechie.fyi/* https://koztechie.fyi/:splat 301!
 
+# === УНІВЕРСАЛЬНА СЕМАНТИКА: канонізація індексу + змінені маршрути ===
+# Реєстр причин і дат — docs/redirects.md (§79); вимоги — routes.md (H5, H6).
 /index.html / 301!
 /poetry/koleso-sansary/ /poetry/vnutrishnya-monholiya/ 301
 /poetry/vnutrishnia-mongoliia/ /poetry/vnutrishnya-monholiya/ 301
@@ -18,10 +28,23 @@ http://www.koztechie.fyi/* https://koztechie.fyi/:splat 301!
 # введення. Правило ДО catch-all /en/* (перше збігання виграє).
 /manifesto/ /manifest/ 301
 /en/manifesto/ /en/manifest/ 301
+
+# === УНІВЕРСАЛЬНА СЕМАНТИКА: локалізована 404 (routes.md, вимога H2) ===
+# Неіснуючі /en/* → /en/404.html зі статусом 404 (не 200). Після усіх
+# конкретних /en/-правил (manifesto — вище).
 /en/* /en/404.html 404
 
+# === УНІВЕРСАЛЬНА СЕМАНТИКА: тимчасова канонізація старих доменів ===
+# Видалити після індексації .fyi (див. шапку файлу).
 https://koztechie.pp.ua/* https://koztechie.fyi/:splat 301!
 http://koztechie.pp.ua/* https://koztechie.fyi/:splat 301!
 https://www.koztechie.pp.ua/* https://koztechie.fyi/:splat 301!
 http://www.koztechie.pp.ua/* https://koztechie.fyi/:splat 301!
 http://koztechie.fyi/* https://koztechie.fyi/:splat 301!
+
+# === NETLIFY-СПЕЦИФІЧНЕ (не переноситься дослівно на інші хости) ===
+# - формат файлу `_redirects` у корені `dist/` (контракт платформи);
+# - `!` (force) — знімає shadowing від наявного index.html;
+# - `:splat` — шаблон підстановки захопленого `*`;
+# - домен `koztechie.netlify.app` — канонізація deploy-URL Netlify.
+# Повний перелік того, що потрібно відтворити на іншому хості, — routes.md.
