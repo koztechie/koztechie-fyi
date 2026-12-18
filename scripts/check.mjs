@@ -990,7 +990,11 @@ console.log("");
 console.log("--- 6. Дублі entry ---");
 const contentDir = resolve("content");
 if (existsSync(contentDir)) {
-  const mdFiles = walkDir(contentDir).filter((f) => f.endsWith(".md"));
+  // `_`-файли (content/_template-*.md) — шаблони з плейсхолдерами, не контент:
+  // їхні однакові `entry: 0` не є дублікатом (етап 068).
+  const mdFiles = walkDir(contentDir)
+    .filter((f) => f.endsWith(".md"))
+    .filter((f) => !f.slice(contentDir.length + 1).startsWith("_"));
   const entries = new Map();
   let entryErrors = 0;
   for (const file of mdFiles) {
