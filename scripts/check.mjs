@@ -1033,6 +1033,46 @@ if (existsSync(contentDir)) {
 }
 console.log("");
 
+// 6б. Парність ідентифікаторів перекладів (content-model §4, §6; етап 071).
+// Стабільний ідентифікатор матеріалу: entry (незмінний) і slug (однаковий для
+// uk/en) — незалежні від мови та URL. Парний файл = той самий rel у content/en/.
+console.log("--- 6б. Парність slug/entry перекладів ---");
+{
+  const ukRoot = join(contentDir, "uk");
+  let slugErrors = 0;
+  let checked = 0;
+  const slugOf = (f) => (readFileSync(f, "utf-8").match(/^slug:\s*["']?([^"'\s]+)/m) || [])[1];
+  const entryOf = (f) => (readFileSync(f, "utf-8").match(/^entry:\s*(\d+)/m) || [])[1];
+  if (existsSync(ukRoot)) {
+    for (const ukFile of walkDir(ukRoot).filter((f) => f.endsWith(".md"))) {
+      const rel = ukFile.slice(ukRoot.length + 1);
+      if (rel.split("/").some((p) => p.startsWith("_"))) continue;
+      const enFile = join(contentDir, "en", rel);
+      if (!existsSync(enFile)) continue;
+      checked++;
+      const su = slugOf(ukFile);
+      const se = slugOf(enFile);
+      const eu = entryOf(ukFile);
+      const ee = entryOf(enFile);
+      if (su && se && su !== se) {
+        console.log(`  ❌ slug перекладу не збігається (${rel}): uk «${su}» ≠ en «${se}» (§4/§6)`);
+        slugErrors++;
+      }
+      if (eu && ee && eu !== ee) {
+        console.log(`  ❌ entry перекладу не збігається (${rel}): uk ${eu} ≠ en ${ee} (§4)`);
+        slugErrors++;
+      }
+    }
+  }
+  totalErrors += slugErrors;
+  if (slugErrors === 0 && checked > 0) {
+    console.log(`  ✅ ${checked} пар uk/en: slug і entry збігаються (§4/§6)`);
+  } else if (checked === 0) {
+    console.log("  ⚠️  Пар uk/en не знайдено. Пропущено.");
+  }
+}
+console.log("");
+
 // 7. Глибина DOM
 console.log("--- 7. Глибина DOM ---");
 if (existsSync(distDir)) {
