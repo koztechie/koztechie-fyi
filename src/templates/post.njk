@@ -84,6 +84,10 @@
 
   <div class="entry-body">
     {{ content | safe }}
+    {%- if signoff %}
+    {#- Серійний підпис — зі словників (signoffs), не з контенту (етап 072). -#}
+    <p><strong>{{ strings.post.signoffs[signoff] or signoff }}</strong></p>
+    {%- endif %}
   </div>
   <nav class="pagination entry-navigation" aria-label="{{ strings.post.navigation_label }}">
     <a href="{{ archiveHref }}"><span aria-hidden="true">← </span>{{ strings.post.archive_project if isProject else strings.post.archive_blog }}</a>

@@ -11,6 +11,7 @@ og_image: "/img/software-needs-a-constitution.png"
 og_image_alt: "Темна схема з підписом IDEOLOGY AS CODE: три модулі PRIVACY, FREEDOM і AUTONOMY з'єднані зі світлим блоком BUILD GATE (contracts.json, 27 CHECKS), який видає PASS або червоний FAIL із підписом CONTRACT BREACHED."
 translation_status: complete
 tags: ["маніфест", "трансформація"]
+signoff: "free_software"
 draft: false
 layout: post.njk
 ---
@@ -150,4 +151,3 @@ layout: post.njk
 
 *Текст підготовлено за участі ШІ. Перевірки — реальні. Відповідальність за конституцію — моя.*
 
-**Free software. Not free labour.**

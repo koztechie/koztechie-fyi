@@ -10,6 +10,7 @@ og_image: "/img/thinking-is-not-a-service.png"
 og_image_alt: "The doubtbrick. C01 card with the headline “Thinking is not a service.” on a dark background: a wall of bricks, accent color, the doubtbrick. wordmark."
 translation_status: complete
 tags: ["doubtbrick"]
+signoff: "a_tool"
 draft: false
 layout: post.njk
 ---
@@ -134,4 +135,3 @@ Because I don't want to spend a considerable portion of my life developing a too
 
 **Free software, not free labour.**
 
-**A tool. Not a master.**

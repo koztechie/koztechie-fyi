@@ -63,7 +63,11 @@
       "смерть": "текст містить опис смерті",
       "залежність": "текст містить опис залежності"
     },
-    "reading_unit": " хв читання"
+    "reading_unit": " хв читання",
+    "signoffs": {
+      "free_software": "Free software. Not free labour.",
+      "a_tool": "A tool. Not a master."
+    }
   },
   "case_sections": [
     "Роль",
@@ -146,5 +150,13 @@
     "working_on": "Над чим працюю",
     "reading": "Що читаю",
     "energy": "Енергія"
+  },
+  "product_statuses": {
+    "concept": "задум",
+    "experimental": "експериментальний",
+    "active": "активний",
+    "maintenance": "на підтримці",
+    "archived": "завершений",
+    "abandoned": "покинутий"
   }
 }

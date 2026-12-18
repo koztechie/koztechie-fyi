@@ -10,6 +10,7 @@ og_image: "/img/what-already-exists.png"
 og_image_alt: "The C02 matrix on a light background: the headline «What already exists — and what doesn't.» with the subtitle «Five checked products. Four properties. None of them is ours — ours is not built yet.» A table of five products (augur, SilverDecisions, Calibrate, Decision Journal AI, Decision Log) against four properties (offline, export, calibration, exit); four status symbols are used and a legend below explains each. doubtbrick. is not in the matrix: the product does not exist yet. Dates 2026-12-13 and 2027-06-13 in the footer."
 translation_status: complete
 tags: ["doubtbrick"]
+signoff: "a_tool"
 draft: false
 layout: post.njk
 ---
@@ -66,4 +67,3 @@ I'm not asking anyone to take my word for it. I'd rather have someone disprove a
 
 **Free software, not free labour.**
 
-**A tool. Not a master.**

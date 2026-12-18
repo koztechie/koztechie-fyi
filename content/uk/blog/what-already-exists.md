@@ -10,6 +10,7 @@ og_image: "/img/what-already-exists.png"
 og_image_alt: "Матриця C02 на світлому тлі: заголовок «What already exists — and what doesn't.» і підзаголовок «Five checked products. Four properties. None of them is ours — ours is not built yet.» Таблиця з п'ятьма продуктами (augur, SilverDecisions, Calibrate, Decision Journal AI, Decision Log) і чотирма властивостями (offline, export, calibration, exit); статуси позначені чотирма символами, легенда під таблицею пояснює кожен. doubtbrick. у матриці немає: продукту ще немає. У підвалі — дати 2026-12-13 та 2027-06-13."
 translation_status: complete
 tags: ["doubtbrick"]
+signoff: "a_tool"
 draft: false
 layout: post.njk
 ---
@@ -182,4 +183,3 @@ Decision Journal AI додатково пропонує ШІ-тренера. П�
 
 **Free software, not free labour.**
 
-**A tool. Not a master.**

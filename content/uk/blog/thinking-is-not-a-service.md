@@ -10,6 +10,7 @@ og_image: "/img/thinking-is-not-a-service.png"
 og_image_alt: "Картка doubtbrick. C01 із заголовком «Thinking is not a service.» на темному тлі: стіна з цеглин, акцентний колір, логотип doubtbrick."
 translation_status: complete
 tags: ["doubtbrick"]
+signoff: "a_tool"
 draft: false
 layout: post.njk
 ---
@@ -132,4 +133,3 @@ doubtbrick. не генеруватиме порад, не намагатиме�
 
 **Free software, not free labour.**
 
-**A tool. Not a master.**

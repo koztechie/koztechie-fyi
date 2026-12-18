@@ -11,6 +11,7 @@ og_image: "/img/kill-the-personal-brand.png"
 og_image_alt: "Light composition HUMAN, NOT PRODUCT: a silhouette of a human head and shoulders filled with vertical black barcode stripes that break into fragments on the right; a red diagonal line cuts through the barcode."
 translation_status: complete
 tags: ["manifest", "transformation"]
+signoff: "free_software"
 draft: false
 layout: post.njk
 ---
@@ -76,4 +77,3 @@ The site exists as long as it works. Its structure makes sense as long as it ref
 
 *Prepared with AI assistance. The site structure is real. The decision to refuse is mine.*
 
-**Free software. Not free labour.**
