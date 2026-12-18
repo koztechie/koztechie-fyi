@@ -115,7 +115,7 @@ w3.org
 
 ## **MASTER PLAN / 256**
 
-65/256
+66/256
 
 **01. Археологія**
 
@@ -409,7 +409,7 @@ CI/CD, міграція, відновлення
 
 65\. **Переглянь&#x20;**`docs/content-model.md`**.** Збережи наявні типи записів і додай лише необхідні нові: продукт, експеримент, виправлення та фінансовий звіт. ✅ 2026-12-18
 
-66\. **Створи схему картки продукту.** Передбач `name`, `status`, `license`, `repository`, `release`, `documentation`, `limitations`, `last_verified` та локалізовані описи.
+66\. **Створи схему картки продукту.** Передбач `name`, `status`, `license`, `repository`, `release`, `documentation`, `limitations`, `last_verified` та локалізовані описи. ✅ 2026-12-18
 
 67\. **Визнач життєві статуси проєктів.** Наприклад: `concept`, `experimental`, `active`, `maintenance`, `archived`, `abandoned`. Не називай концепцію готовим продуктом.
 

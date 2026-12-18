@@ -100,4 +100,12 @@
 **Підсумок:** виконано65/256. Блокерів (`⏳`) немає. **Фаза V
 (EDITORIAL SYSTEM):065–080.** Наступний етап —066: «створи схему
 картки продукту» — `name`, `status`, `license`, `repository`, `release`,
-`documentation`, `limitations`, `last_verified` та локалізовані описи.
+`documentation`, `limitations`, `last_verified` та локалізовані описи. |
+| 066 | 2026-12-18 | ✅ | **Схема картки продукту** — `src/_data/products.json` (новий, реєстр5 карток) + `docs/content-model.md` §3.6 (уточнено під JSON-схему). **Поля схеми (усі8 + локалізація):** `name` (безперекладна назва), `status` (enum: concept/experimental/active/maintenance/archived/abandoned — фіналізація067), `license`, `repository`, `release`, `documentation`, `limitations` (не порожнє — продукт без обмежень = підозра), `last_verified` (ISO, лише після реальної перевірки) + **`descriptions.{uk,en}`** (паритет мов —073). **Дані:**5 наявних продуктів реєстру `/projects/` перенесено фактично: koztechie.fyi (active, ISC), NICHLYST (active, без коду), cascade (experimental, MIT), doubtbrick. (concept — «продукту не існує»), Svitlogics (archived, епітафія); порожній рядок = «немає» (не вигадувати); `last_verified: 2026-12-16` (дата фактичного оновлення сторінки). **Правила §3.6:** порожній рядок = немає; вигадані релізи/ліцензії заборонені; сторінка `/projects/` лишається чинною до майбутнього переходу на дані (§50). **Верифікація:** скрипт структури —5 карток ×9 полів ✓ (enum, описи обидві мови, ISO-дати, без зайвих полів); debug-шаблон Eleventy — `products` доступний шаблонам (COUNT:5) ✓, видалено; `check`=0, validate-content чисто, voice-lint=0. Нових сторінок немає. Знімок синхронізовано (69✅,66/256) |
+
+---
+
+**Підсумок:** виконано66/256. Блокерів (`⏳`) немає. **Фаза V
+(EDITORIAL SYSTEM):065–080.** Наступний етап —067: «визнач життєві
+статуси проєктів» — `concept`, `experimental`, `active`, `maintenance`,
+`archived`, `abandoned`; не називай концепцію готовим продуктом.
