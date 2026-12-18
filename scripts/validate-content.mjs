@@ -378,7 +378,7 @@ function getRequiredFields(type) {
       // content-model §2 (Розділ): title, lang, updated. translation_status — «—».
       return ["title", "lang", "updated"];
     case "home":
-      // Головна: тип поза таблицею (§1: шість типів). Мінімум — title + lang.
+      // Головна: тип поза таблицею (§1: десять типів). Мінімум — title + lang.
       return ["title", "lang"];
     default:
       return base;
