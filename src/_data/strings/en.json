@@ -91,6 +91,12 @@
     "Lessons",
     "Subsequent changes"
   ],
+  "correction_sections": [
+    "Previous claim",
+    "What is correct now",
+    "Why it changed",
+    "Source"
+  ],
   "nav": {
     "home": "Home",
     "manifest": "Manifesto",
