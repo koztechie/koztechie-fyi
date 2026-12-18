@@ -8,6 +8,7 @@ test-references/
 README.md
 AGENTS.md
 content/_template-post.md
+content/_template-experiment.md
 LICENSE
 /*.md
 package.json

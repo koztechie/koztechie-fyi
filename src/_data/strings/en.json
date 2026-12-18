@@ -73,6 +73,15 @@
     "What I'd do differently",
     "Takeaways"
   ],
+  "experiment_sections": [
+    "Hypothesis",
+    "Environment",
+    "Method",
+    "Expected result",
+    "Actual result",
+    "Limitations",
+    "Reproduction"
+  ],
   "nav": {
     "home": "Home",
     "manifest": "Manifesto",

@@ -263,10 +263,12 @@ for (const file of files) {
   const fmMatch = content.match(/^---\n([\s\S]*?)\n---\n/);
   if (!fmMatch) continue;
   const fm = parseYaml(fmMatch[1]);
-  if (fm.entry !== undefined) {
+  if (fm.entry !== undefined && !basename(file).startsWith("_")) {
     const relPath = file.replace(absDir + "/", "");
     // Переклад зберігає той самий entry (design-system §7.1.1): uk/blog/x.md
     // і en/blog/x.md — не дублікат. Нормалізація прибирає мовний префікс.
+    // `_`-файли (content/_template-*.md) — шаблони з плейсхолдерами, не контент:
+    // їхні однакові `entry: 0` не є дублікатом (етап 068).
     const normalized = relPath.replace(/^(uk|en)\//, "");
     if (entries.has(fm.entry)) {
       const prev = entries.get(fm.entry);
