@@ -10,6 +10,7 @@ summary: "Corporate values pages are impossible to falsify. I wrote a constituti
 og_image: "/img/software-needs-a-constitution.png"
 og_image_alt: "Dark diagram titled IDEOLOGY AS CODE: three outlined modules PRIVACY, FREEDOM and AUTONOMY connect to a light BUILD GATE box labeled contracts.json and 27 CHECKS, which outputs a bordered PASS and a red FAIL marked CONTRACT BREACHED."
 translation_status: complete
+translation_reviewed: true
 tags: ["manifesto", "transformation"]
 signoff: "free_software"
 draft: false

@@ -9,6 +9,7 @@ summary: "Why I decided to dismantle a perfectly functional website, what I inte
 og_image: "/og/point-of-no-return-en-v2.png"
 og_image_alt: "koztechie — the dark The Point of No Return composition with a fractured rectangle and a red crack."
 translation_status: complete
+translation_reviewed: true
 tags: ["manifesto", "transformation"]
 draft: false
 layout: post.njk

@@ -7,6 +7,7 @@ updated: 2026-11-15
 summary: "Technical data processed by NICHLYST and its third-party SDKs, purchases, and how to exercise your rights."
 og_description: "Privacy policy for the NICHLYST Android game."
 translation_status: complete
+translation_reviewed: true
 draft: false
 ---
 

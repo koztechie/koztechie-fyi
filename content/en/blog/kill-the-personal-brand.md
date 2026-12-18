@@ -10,6 +10,7 @@ summary: "Why I refuse to turn myself into a marketing asset, how my site is str
 og_image: "/img/kill-the-personal-brand.png"
 og_image_alt: "Light composition HUMAN, NOT PRODUCT: a silhouette of a human head and shoulders filled with vertical black barcode stripes that break into fragments on the right; a red diagonal line cuts through the barcode."
 translation_status: complete
+translation_reviewed: true
 tags: ["manifest", "transformation"]
 signoff: "free_software"
 draft: false
