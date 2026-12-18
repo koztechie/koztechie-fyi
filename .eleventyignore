@@ -9,6 +9,7 @@ README.md
 AGENTS.md
 content/_template-post.md
 content/_template-experiment.md
+content/_template-postmortem.md
 LICENSE
 /*.md
 package.json

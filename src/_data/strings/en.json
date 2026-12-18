@@ -82,6 +82,15 @@
     "Limitations",
     "Reproduction"
   ],
+  "postmortem_sections": [
+    "Context",
+    "Initial assumptions",
+    "Causes of failure",
+    "Confirmed facts",
+    "Accountability",
+    "Lessons",
+    "Subsequent changes"
+  ],
   "nav": {
     "home": "Home",
     "manifest": "Manifesto",
