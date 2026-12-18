@@ -62,7 +62,11 @@
       "смерть": "the text contains descriptions of death",
       "залежність": "the text contains descriptions of addiction"
     },
-    "reading_unit": " min read"
+    "reading_unit": " min read",
+    "signoffs": {
+      "free_software": "Free software. Not free labour.",
+      "a_tool": "A tool. Not a master."
+    }
   },
   "case_sections": [
     "Role",
@@ -145,5 +149,13 @@
     "working_on": "What I'm doing right now",
     "reading": "Reading",
     "energy": "Energy"
+  },
+  "product_statuses": {
+    "concept": "Concept",
+    "experimental": "Experimental",
+    "active": "Active",
+    "maintenance": "In maintenance",
+    "archived": "Archived",
+    "abandoned": "Abandoned"
   }
 }

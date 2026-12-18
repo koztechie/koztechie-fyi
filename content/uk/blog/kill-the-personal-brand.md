@@ -11,6 +11,7 @@ og_image: "/img/kill-the-personal-brand.png"
 og_image_alt: "Світла композиція HUMAN, NOT PRODUCT: силует людської голови й плечей, заповнений вертикальними чорними смугами штрихкоду, які праворуч розпадаються на фрагменти; червона діагональ перекреслює штрихкод."
 translation_status: complete
 tags: ["маніфест", "трансформація"]
+signoff: "free_software"
 draft: false
 layout: post.njk
 ---
@@ -80,4 +81,3 @@ layout: post.njk
 
 *Текст підготовлено за участі ШІ. Структура сайту — реальна. За цю відмову відповідаю я.*
 
-**Free software. Not free labour.**
