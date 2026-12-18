@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "node scripts/sync-palette-ratios.mjs && eleventy && node scripts/typography.mjs --fix && node scripts/optimize-og.mjs && node scripts/bundle-styles.mjs && node scripts/postbuild.mjs",
+    "build": "node scripts/validate-strings.mjs && node scripts/sync-palette-ratios.mjs && eleventy && node scripts/typography.mjs --fix && node scripts/optimize-og.mjs && node scripts/bundle-styles.mjs && node scripts/postbuild.mjs",
     "check": "node scripts/check.mjs && node scripts/typography.mjs && node scripts/palette-check.mjs",
     "check:determinism": "node scripts/check-determinism.mjs",
     "check:node-pin": "node scripts/check-node-pin.mjs",
