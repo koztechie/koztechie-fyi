@@ -399,7 +399,7 @@ CI/CD, міграція, відновлення
 
 64\. **БРАМА IV — жодного цифрового лабіринту.** Усі наявні URL збережені або мають обґрунтовану долю; немає сторінок без призначення; ключові матеріали доступні за кілька зрозумілих переходів. ✅ 2026-12-18
 
-> **Примітка (контент-план):** після проходження Брами IV опублікуй PUBLICATION 03 — KILL THE PERSONAL BRAND. Платформи: koztechie.fyi, Facebook, LinkedIn, X. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 03.
+> **Примітка (контент-план):** після проходження Брами IV опублікуй PUBLICATION 03 — KILL THE PERSONAL BRAND. Платформи: koztechie.fyi, Facebook, LinkedIn, X. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 03. ✅ 2026-12-18 — опубліковано на koztechie.fyi (`/blog/kill-the-personal-brand/`, uk+en, entry11, OG «HUMAN, NOT PRODUCT» 1200×630 + квадрат1080×1080); Facebook/LinkedIn/X — тексти в `editorial/publications/03-kill-the-personal-brand/` (social.uk.md, social.en.md), публікує автор.
 
 # **ФАЗА V. EDITORIAL SYSTEM**
 
