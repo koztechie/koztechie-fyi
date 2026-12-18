@@ -2869,8 +2869,21 @@ console.log("--- 7р-б. Реєстр редиректів ---");
     for (const rule of fileRules) {
       if (!targetExists(rule.to)) fail(`кінцевий URL «${rule.to}» не існує у dist (§79)`);
     }
+    // routes.md (§80): універсальна карта маршрутів має існувати й
+    // посилатися на реєстр, джерело правил та альтернативні хости.
+    const routesPath = join(resolve("."), "docs", "routes.md");
+    if (!existsSync(routesPath)) {
+      fail("docs/routes.md не існує (§80: універсальна карта маршрутів обов'язкова)");
+    } else {
+      const routesText = readFileSync(routesPath, "utf-8");
+      for (const needle of ["docs/redirects.md", "static/root/_redirects", "nginx", "Apache"]) {
+        if (!routesText.includes(needle)) {
+          fail(`docs/routes.md: відсутня згадка «${needle}» (§80)`);
+        }
+      }
+    }
     if (regErrors === 0) {
-      console.log(`  ✅ Реєстр: ${fileRules.length} правил ↔ docs/redirects.md; циклів/ланцюжків немає; кінцеві URL існують`);
+      console.log(`  ✅ Реєстр: ${fileRules.length} правил ↔ docs/redirects.md; циклів/ланцюжків немає; кінцеві URL існують; routes.md на місці`);
     }
   }
 }
