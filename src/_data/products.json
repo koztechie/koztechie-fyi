@@ -1,0 +1,72 @@
+[
+  {
+    "name": "koztechie.fyi",
+    "status": "active",
+    "license": "ISC",
+    "repository": "https://github.com/koztechie/koztechie-fyi",
+    "release": "",
+    "documentation": "README і docs/ у репозиторії",
+    "limitations": "Статичний сайт без JavaScript, аналітики та облікових записів; працює на старому залізі й повільному інтернеті.",
+    "last_verified": "2026-12-16",
+    "descriptions": {
+      "uk": "Архівний вузол — свідчення, тексти й мертвий код.",
+      "en": "An archive node — testimony, writings and dead code."
+    }
+  },
+  {
+    "name": "NICHLYST",
+    "status": "active",
+    "license": "",
+    "repository": "",
+    "release": "",
+    "documentation": "",
+    "limitations": "Усі локації, країни та персонажі вигадані; є попередження про війну й травму; прогрес зберігається локально на пристрої.",
+    "last_verified": "2026-12-16",
+    "descriptions": {
+      "uk": "Сюжетна гра для Android про збирання та збереження людських свідчень.",
+      "en": "A narrative Android game about collecting and preserving human testimony."
+    }
+  },
+  {
+    "name": "cascade",
+    "status": "experimental",
+    "license": "MIT",
+    "repository": "https://github.com/koztechie/cascade",
+    "release": "",
+    "documentation": "",
+    "limitations": "Контрольований синтетичний бенчмарк на 20 сценаріях; без live-інтеграцій і автоматичного оновлення каталогу; демо-сховище окреме.",
+    "last_verified": "2026-12-16",
+    "descriptions": {
+      "uk": "Граф впливу змін для e-commerce-каталогів: показує шлях пошкодження до того, як зміна щось зламає.",
+      "en": "A change-impact graph for e-commerce catalogs: it shows the damage path before a change breaks something."
+    }
+  },
+  {
+    "name": "doubtbrick.",
+    "status": "concept",
+    "license": "",
+    "repository": "",
+    "release": "",
+    "documentation": "",
+    "limitations": "Продукту не існує. Функції, описані в дописах, — гіпотези, а не функції; жодна з них не реалізована.",
+    "last_verified": "2026-12-16",
+    "descriptions": {
+      "uk": "Інструмент, що має допомагати людині ухвалювати власні рішення, не формуючи залежності від самого інструмента.",
+      "en": "A tool meant to help people make their own decisions without creating dependence on the tool itself."
+    }
+  },
+  {
+    "name": "Svitlogics",
+    "status": "archived",
+    "license": "",
+    "repository": "https://github.com/koztechie/svitlogics",
+    "release": "",
+    "documentation": "",
+    "limitations": "Причина зупинки зафіксована в епітафії; нові функції не додаються.",
+    "last_verified": "2026-12-16",
+    "descriptions": {
+      "uk": "Незалежний інструмент аналізу дезінформації та маніпуляцій; створений для хакатону.",
+      "en": "An independent tool for analysing disinformation and manipulation; built for a hackathon."
+    }
+  }
+]
