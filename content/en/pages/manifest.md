@@ -7,6 +7,7 @@ summary: "Site manifesto: why this independent personal space exists and what yo
 og_description: "Site manifesto: core principles, independent web philosophy, and why this space exists."
 og_title: "Manifesto — koztechie"
 translation_status: complete
+translation_reviewed: true
 draft: false
 ---
 

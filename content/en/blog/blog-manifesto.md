@@ -9,6 +9,7 @@ summary: "The rules and principles of this blog: no clickbait, no strict schedul
 og_image: "/og/blog-manifesto-en-v2.png"
 og_image_alt: "koztechie — an open Blog Manifesto layout with a dark header and a terracotta line."
 translation_status: complete
+translation_reviewed: true
 tags: ["manifesto"]
 draft: false
 layout: post.njk

@@ -6,6 +6,7 @@ updated: 2026-11-20
 summary: "Privacy policy. A quick breakdown of why this site doesn't track you and how the NICHLYST game handles data."
 og_description: "Privacy policy. Long story short: this website doesn't collect any of your personal data."
 translation_status: complete
+translation_reviewed: true
 draft: false
 ---
 

@@ -147,6 +147,30 @@ for (const file of files) {
     }
   }
 
+  // 4б. Заборона автоматичної публікації неперевірених перекладів (етап 074).
+  // Чутливі матеріали: маніфести (теги manifest/manifesto), правові умови
+  // (privacy), поезія. en-версія з translation_status: complete вимагає
+  // translation_reviewed: true — інакше публікація заборонена
+  // (validate входить у qa:all: pre-commit і CI).
+  const SENSITIVE_TAGS = ["manifest", "manifesto"];
+  const isSensitive =
+    /^en\/pages\/(manifest|privacy|nichlyst-privacy)\.md$/.test(relPath) ||
+    relPath.startsWith("en/poetry/") ||
+    (Array.isArray(fm.tags) && fm.tags.some((t) => SENSITIVE_TAGS.includes(t)));
+  if (
+    fm.lang === "en" &&
+    fm.translation_status === "complete" &&
+    isSensitive &&
+    fm.translation_reviewed !== true
+  ) {
+    errors.push(
+      "неперевірений переклад чутливого матеріалу: потрібно translation_reviewed: true (маніфести, правові умови, поезія — етап 074)"
+    );
+  }
+  if (fm.translation_reviewed !== undefined && fm.translation_reviewed !== true) {
+    errors.push(`translation_reviewed: має бути true або відсутнє, отримано «${fm.translation_reviewed}»`);
+  }
+
   // 5. content_warning
   if (fm.content_warning !== undefined) {
     const contentWarnings = Array.isArray(fm.content_warning)

@@ -50,6 +50,7 @@
 | `og_image_alt` | O | O | O | O | O | O | O | O | O | O |
 | `content_warning` | O | O | O | O | — | — | — | O | — | — |
 | `translation_status` | R | R | R | R | R | — | R | R | R | R |
+| `translation_reviewed` | O | O | O | O | O | — | O | O | O | O |
 | `tags` | O | O | — | — | — | — | O | O | — | — |
 | `consent` | — | R | — | — | — | — | — | — | — | — |
 | `first_published` | O | O | O | O | — | — | O | O | — | — |
@@ -352,6 +353,29 @@ content/en/blog/slug.md    → lang: "en" → /en/blog/slug/
    самий `entry` і `slug`.
 
 **Валідація:** `translation_status: complete` без en-файлу — помилка.
+
+### 4.2. Заборона автоматичної публікації неперевірених перекладів (етап 074)
+
+Чутливі en-версії з `translation_status: complete` публікуються лише після
+ручної перевірки — позначка **`translation_reviewed: true`** у frontmatter
+en-файлу. Без позначки збірка/коміт провалюється
+(`validate-content.mjs`, секція 4б; входить у `qa:all`: pre-commit і CI).
+
+**Чутливі категорії:**
+
+| Категорія | Критерій |
+|---|---|
+| Маніфести | теги `manifest`, `manifesto` у записі |
+| Правові умови | `en/pages/manifest.md`, `en/pages/privacy.md`, `en/pages/nichlyst-privacy.md` |
+| Технічні обіцянки | ті самі теги (наприклад, `software-needs-a-constitution`) |
+| Поезія | будь-який файл у `en/poetry/` |
+
+**Правила:** поле — `true` або відсутнє (інші значення — помилка);
+`translation_reviewed` без `complete` не має сенсу (не вимагається);
+неперевірений чутливий переклад = помилка валідатора, а не «мовчазне
+попередження». Наявні опубліковані переклади (маніфест, правові умови,
+4 блогові записи) позначено `true` як фіксацію вжеї санкціонованої
+публікації на живому сайті; майбутні — лише після ручної перевірки.
 
 **Англомовні оригінали:** `lang: "en"` в українській теці. URL `/en/blog/slug/`. `translation_status: complete`.
 
@@ -733,6 +757,7 @@ en — з `postmortem_sections` (`strings/en.json`). Порядок секцій
 - `entry` незмінний завжди.
 - `slug` без цифр дати.
 - `translation_status: complete` без en-файлу — помилка.
+- Чутливі en-переклади (маніфести, правові умови, поезія) з `complete` без `translation_reviewed: true` — помилка валідатора (§4.2, 074); `translation_reviewed` — лише `true` або відсутнє.
 - `epitaph` — рівно одне речення.
 - `consent` обов'язковий для кейсів.
 - `content_warning` — enum, не вільний рядок.
