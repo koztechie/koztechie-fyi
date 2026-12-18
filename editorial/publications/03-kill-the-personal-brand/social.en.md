@@ -2,85 +2,83 @@
 
 **Canonical source:** `https://koztechie.fyi/blog/kill-the-personal-brand/`
 **Platforms:** X / Twitter (5-post thread), LinkedIn
-**Publication:** The author posts from his own accounts.
+**Publication:** Published by the author from his own accounts.
 **Restrictions:** No social-network domains and no calls to action (`voice-lint`).
 
 ### X / Twitter — thread
 
-**1/5 — 226 characters**
+**1/5 — 242 characters**
 
 I don't want to be a personal brand.
 
-A personal brand doesn't describe a person. It replaces them. Job title, fashionable tool, daily productivity demo. If you don't pretend to be working, you don't exist.
+A personal brand doesn't describe a person. It replaces them. Job title, fashionable tools, daily proof of productivity. If you don't make a show of working, you don't exist.
 
-I'm refusing that.
-
----
-
-**2/5 — 238 characters**
-
-The demonstration becomes the work itself.
-
-People spend more time posting about working than working. The audience judges not what was made, but how it looks.
-
-I want to be a human who sometimes makes things — and sometimes does nothing.
+I don't want any part of it.
 
 ---
 
-**3/5 — 270 characters**
+**2/5 — 255 characters**
 
-Instead of a brand I'm building a place — an archive, not a showcase:
+The performance becomes the work itself.
 
-— Projects: status, licence, code, honest evidence
+People spend more time posting about working than actually working. The audience judges how the work is presented, not what was made.
+
+I want to be a person who sometimes makes things — and sometimes does nothing.
+
+---
+
+**3/5 — 275 characters**
+
+Instead of a personal brand, I'm building a place. An archive, not a showcase:
+
+— Projects: status, licence, code, limitations, evidence
 — Laboratory: experiments, case studies, mistakes included
-— Writings and Poetry: one thought; a poem and a date
+— Writings and Poetry: essays, poems, dates
 — Cemetery: projects allowed to end
 
 ---
 
-**4/5 — 224 characters**
+**4/5 — 237 characters**
 
-Engineering and poetry are equal here.
+Engineering and poetry have equal standing here.
 
-A case study about a broken build and a poem about dwarf pikas in a hot July carry the same weight. Neither is an addition to the other.
+A case study about a broken build and a poem about dwarf pikas in the July heat carry the same weight. Neither is an addition to the other.
 
 That's not a contradiction. That's one person.
 
 ---
 
-**5/5 — 272 characters**
+**5/5 — 264 characters**
 
-I know how this smells: refusing a personal brand can become a personal brand.
+I know the catch: refusing a personal brand can become a brand of its own.
 
-My only defence: I publish results, not intentions. Old records are never rewritten after the fact. The git history keeps my previous positions.
+My only defence is to publish results, not intentions. Old records aren't rewritten after the fact. Git history keeps my previous positions.
 
 If I become a brand again, it will be visible.
 
-### LinkedIn (~260 words)
+### LinkedIn (~280 words)
 
-I don't want to be a personal brand. I want to be a human being.
+I don't want to be a personal brand. I want to be a person.
 
-The phrase "personal brand" means your personality is an asset to be managed: a job title, a fashionable tool in the stack, a daily demonstration of productivity. If you don't pretend to be working, you don't exist.
+A personal brand turns personality into an asset: job title, fashionable tools, daily proof of productivity. If you don't make a show of working, you don't exist.
 
-A personal brand does not describe a person — it replaces them. Instead of "I do this", "I do this better than anyone". Instead of "I don't know", "I'm researching this problem". That language has no edges: no boredom, no tiredness, no failures without takeaways.
+It replaces the person it claims to describe. "I do this" becomes "I'm an expert"; "I don't know" becomes "I'm researching this problem". No room for boredom, exhaustion or failure without a neat takeaway. The performance becomes the work: people post about working more than they actually work.
 
-The worst part is that the demonstration becomes the work itself. A person spends more time posting about working than working. The audience judges not what was made, but how it looks.
+I'm building a place instead. An archive, not a showcase:
 
-So instead of a personal brand I'm building a place: an archive, not a showcase.
+— **Projects:** status, licence, code, limitations and evidence that it works.
+— **Laboratory:** experiments, measurements, decisions and mistakes.
+— **Writings:** essays, one thought at a time.
+— **Poetry:** original text and date.
+— **Cemetery:** projects that ended, and why.
+— **Manifesto:** what this site is and isn't.
+— **Funding:** support without obligations, tiers or progress bars.
+— **Accountability:** promises with a rule, threshold and test. A failed check fails the build.
 
-— **Projects**: status, licence, code, limitations, honest evidence that it works.
-— **Laboratory**: experiments, measurements, architectural decisions, case studies — without hiding mistakes.
-— **Writings**: essays, one thought per post.
-— **Poetry**: the original and the date, and that is enough.
-— **Cemetery**: closed projects — idea, lifespan, cause of death. Projects are allowed to end.
-— **Manifesto**: what this site is not.
-— **Funding**: support without obligations, tiers or progress bars.
-— **Accountability**: a registry of promises a machine verifies: rule, threshold, test. A failed check fails the build.
+Engineering and poetry have equal standing here. A case study of a broken build and a poem I wrote in July 2025 carry the same weight. Neither exists to support the other. It's one person doing different things.
 
-One accent matters: engineering and poetry coexist as equals. A case study about a broken build and a poem written in July 2025 carry the same weight. Neither is an addition to the other. That is not a contradiction — that is one person.
+I know the catch: refusing a personal brand can become a brand of its own. I can't guarantee that won't happen. I can publish results, not intentions. I don't promise never to change my mind. I promise not to change silently. Git history keeps my previous positions.
 
-I know how this smells: refusing a personal brand can itself become a personal brand. My only defence is one thing — I publish results, not intentions. I don't promise I will never change my mind; I promise the change won't be silent. Old records are never rewritten after the fact, and the git history keeps my previous positions.
+If I become a brand again, it will be visible.
 
-If one day I want to be a brand again, it will be visible.
-
-*Text prepared with AI involvement. The site structure is real. The refusal is my responsibility.*
+*Prepared with AI assistance. The site structure is real. The decision to refuse is mine.*
