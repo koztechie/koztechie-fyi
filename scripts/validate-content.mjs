@@ -81,6 +81,15 @@ const FALLBACK_CASE_SECTIONS = [
 const caseSectionsFor = (lang) =>
   (lang === "en" ? stringsEn?.case_sections : stringsUk?.case_sections) || FALLBACK_CASE_SECTIONS;
 
+// Секції нових типів зі словників (етапи 068–070, §3.7–§3.10).
+const FALLBACK_SECTIONS = {
+  experiment_sections: ["Гіпотеза", "Середовище", "Методика", "Очікуваний результат", "Фактичний результат", "Обмеження", "Спосіб відтворення"],
+  correction_sections: ["Попереднє твердження", "Що правильно зараз", "Чому змінилося", "Джерело"],
+  postmortem_sections: ["Контекст", "Початкові припущення", "Причини провалу", "Підтверджені факти", "Відповідальність", "Уроки", "Подальші зміни"],
+};
+const sectionsFor = (lang, key) =>
+  (lang === "en" ? stringsEn?.[key] : stringsUk?.[key]) || FALLBACK_SECTIONS[key] || [];
+
 let totalErrors = 0;
 let totalWarnings = 0;
 
@@ -116,8 +125,8 @@ for (const file of files) {
     else if (relPath.startsWith("en/")) fm.lang = "en";
   }
 
-  // Визначаємо тип за шляхом
-  const type = detectType(relPath, fm);
+  // Визначаємо тип за шляхом і структурою тіла (нові типи — етап 078)
+  const type = detectType(relPath, fm, body);
 
   // 1. Обов'язкові поля за типом
   const required = getRequiredFields(type);
@@ -206,6 +215,17 @@ for (const file of files) {
       /^\d{4}-\d{2}-\d{2}$/.test(String(fm.updated)) && String(fm.updated) < String(fm.date)) {
     errors.push(`updated (${fm.updated}) раніше за date (${fm.date}) — порушення §3.1.1`);
   }
+  // 7в. Дати не в майбутньому (етап 078: некоректні дати). Запас +1 доба —
+  // часові пояси: локальна дата публікації може випереджати UTC.
+  {
+    const limit = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    for (const field of ["date", "updated"]) {
+      const v = fm[field];
+      if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && v > limit) {
+        errors.push(`${field}: дата в майбутньому (${v} > ${limit})`);
+      }
+    }
+  }
   if (fm.written_period !== undefined && typeof fm.written_period !== "string") {
     errors.push(`written_period: має бути рядком («${fm.written_period}»)`);
   }
@@ -252,6 +272,33 @@ for (const file of files) {
       if (!body.includes(`## ${section}`)) {
         errors.push(`Кейс: відсутня секція «${section}»`);
       }
+    }
+  }
+
+  // 13б. Секції нових типів (етап 078; §3.7, §3.8, §3.10): склад і порядок —
+  // як у кейсі; заголовки — через словники experiment/correction/postmortem_sections.
+  const SECTION_TYPE_KEY = {
+    experiment: "experiment_sections",
+    correction: "correction_sections",
+    postmortem: "postmortem_sections",
+  };
+  if (SECTION_TYPE_KEY[type]) {
+    const key = SECTION_TYPE_KEY[type];
+    for (const section of sectionsFor(fm.lang, key)) {
+      if (!body.includes(`## ${section}`)) {
+        errors.push(`${type}: відсутня секція «${section}» (${key})`);
+      }
+    }
+    // Порядок секцій — як у словнику (перше входження не може бути пізнішим за наступне).
+    const expected = sectionsFor(fm.lang, key);
+    let lastPos = -1;
+    for (const section of expected) {
+      const pos = body.indexOf(`## ${section}`);
+      if (pos >= 0 && pos < lastPos) {
+        errors.push(`${type}: секція «${section}» не в порядку ${key}`);
+        break;
+      }
+      if (pos >= 0) lastPos = pos;
     }
   }
 
@@ -316,6 +363,82 @@ if (entries.size > 0) {
   console.log(`✅ entry: ${entries.size} унікальних значень`);
 }
 
+// Унікальність slug (content-model §6: глобально, не лише в межах розділу;
+// етап 078). Переклади (той самий rel без uk/en/) — не дублікат.
+console.log("");
+console.log("--- Унікальність slug ---");
+{
+  const slugs = new Map();
+  let slugErrors = 0;
+  let slugCount = 0;
+  for (const file of files) {
+    const relPath = file.replace(absDir + "/", "");
+    if (relPath.split("/").some((p) => p.startsWith("_"))) continue;
+    const content = readFileSync(file, "utf-8");
+    const fmMatch = content.match(/^---\n([\s\S]*?)\n---/);
+    if (!fmMatch) continue;
+    const slug = (fmMatch[1].match(/^slug:\s*["']?([^"'\s]+)["']?/m) || [])[1];
+    if (!slug) continue;
+    slugCount++;
+    const normalized = relPath.replace(/^(uk|en)\//, "");
+    if (slugs.has(slug)) {
+      const prev = slugs.get(slug);
+      if (prev.normalized === normalized && prev.rel !== relPath) continue; // переклад
+      console.log(`❌ slug «${slug}»: дублікат (${prev.rel} і ${relPath}) — §6: унікальний глобально`);
+      slugErrors++;
+      totalErrors++;
+    } else {
+      slugs.set(slug, { rel: relPath, normalized });
+    }
+  }
+  if (slugErrors === 0 && slugCount > 0) {
+    console.log(`✅ slug: ${slugCount} значень, дублікатів немає (§6)`);
+  }
+}
+
+// Продукти: життєві статуси та структура картки (§3.6, етапи 066–067, 078).
+console.log("");
+console.log("--- Продукти: статуси та картка ---");
+{
+  const productsPath = resolve("src", "_data", "products.json");
+  const PRODUCT_STATUSES = ["concept", "experimental", "active", "maintenance", "archived", "abandoned"];
+  let productErrors = 0;
+  if (!existsSync(productsPath)) {
+    console.log("⚠️  src/_data/products.json не існує. Пропущено.");
+  } else {
+    let products;
+    try {
+      products = JSON.parse(readFileSync(productsPath, "utf8"));
+    } catch (err) {
+      console.log(`❌ products.json: невалідний JSON — ${err.message}`);
+      productErrors++;
+      totalErrors++;
+      products = null;
+    }
+    if (Array.isArray(products)) {
+      for (const card of products) {
+        const name = card.name || "(без назви)";
+        if (!card.name) { console.log("❌ картка без name"); productErrors++; }
+        if (!PRODUCT_STATUSES.includes(card.status)) {
+          console.log(`❌ ${name}: статус «${card.status}» поза enum §3.6 (допустимі: ${PRODUCT_STATUSES.join(", ")})`);
+          productErrors++;
+        }
+        if (!card.limitations) { console.log(`❌ ${name}: limitations порожнє (§3.6)`); productErrors++; }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(card.last_verified || ""))) {
+          console.log(`❌ ${name}: last_verified не ISO 8601`); productErrors++;
+        }
+        if (!card.descriptions?.uk || !card.descriptions?.en) {
+          console.log(`❌ ${name}: немає локалізованих описів descriptions.uk/en (§3.6)`); productErrors++;
+        }
+      }
+      totalErrors += productErrors;
+      if (productErrors === 0) {
+        console.log(`✅ ${products.length} карток: статуси ∈ enum §3.6, описи uk/en, межі й дати на місці`);
+      }
+    }
+  }
+}
+
 // Підсумок
 console.log("");
 console.log("=== ПІДСУМОК ===");
@@ -378,16 +501,26 @@ function parseYaml(yaml) {
   return result;
 }
 
-function detectType(relPath, fm) {
+function detectType(relPath, fm, body = "") {
   // Index-файли: головна (корінь мови) та індекси розділів — раніше за тецю
   // (bo /blog/index.md не є записом).
   const isIndex = /(^|\/)index\.md$/.test(relPath);
   if (isIndex && /^uk\/index\.md$|^en\/index\.md$/.test(relPath)) return "home";
   if (isIndex && /\/(blog|practice|cemetery|poetry)\//.test(relPath)) return "section";
   if (relPath.includes("/cemetery/")) return "cemetery";
-  if (relPath.includes("/practice/")) return "case";
+  if (relPath.includes("/practice/")) {
+    // Нові типи визначаються за обов'язковими секціями тіла (§3.7, §3.10):
+    if (/^## (Гіпотеза|Hypothesis)\s*$/m.test(body)) return "experiment";
+    if (/^## (Початкові припущення|Initial assumptions)\s*$/m.test(body)) return "postmortem";
+    return "case";
+  }
   if (relPath.includes("/poetry/")) return "poem";
-  if (relPath.includes("/blog/")) return "post";
+  if (relPath.includes("/blog/")) {
+    // §3.8 (виправлення), §3.10 (постмортем):
+    if (/^## (Попереднє твердження|Previous claim)\s*$/m.test(body)) return "correction";
+    if (/^## (Початкові припущення|Initial assumptions)\s*$/m.test(body)) return "postmortem";
+    return "post";
+  }
   if (["page.njk", "project.njk", "now.njk"].includes(fm.layout)) return "page";
   return "unknown";
 }
@@ -396,6 +529,12 @@ function getRequiredFields(type) {
   const base = ["title", "lang", "translation_status"];
   switch (type) {
     case "post":
+      return [...base, "slug", "entry", "date", "summary"];
+    case "experiment":
+    case "correction":
+    case "postmortem":
+      // Нові типи (§3.7–§3.10): мінімальний запис-подібний front matter,
+      // обов'язкові частини — секції тіла (перевіряються нижче).
       return [...base, "slug", "entry", "date", "summary"];
     case "case":
       return [...base, "slug", "entry", "date", "summary", "consent"];
