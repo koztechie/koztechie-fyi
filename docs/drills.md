@@ -1,357 +1,362 @@
-# T5.2 — Quarterly chaos drills
+# Chaos drills: історія, гейти й докази
 
-Дата прогону: 2026-11-18  
-Гілка: `drill/t5-2-chaos`  
-Результат: усі 7 ін’єкцій відхилені; дефектів, що уникнули gate, немає.
+**Статус:** документ зберігає історичні результати перевірок попередньої системи планування. Це не окремий план робіт і не перелік чинних блокерів.
 
-Прогін виконувався на throwaway branch. Після кожної ін’єкції gate мав
-завершитися ненульовим кодом. Після перевірки всі ін’єкції вилучено, а гілку
-видалено.
+**Редакція:** 2026-12-19
+**Поточна програма:** `koztechie: Engineering as an Act of Rebellion` — 256 етапів, 16 фаз.
+**Стан:** 80/256; Фази I–V і Брами I–V завершені. Наступний етап — 081, ART DIRECTION.
 
-| Дефект | Ін’єкція | Gate-ID | Перевірка |
-| --- | --- | --- | --- |
-| `<img>` без `alt` | Додано `<img src="/favicon.svg">` у footer | `CHECK-5-HTML-ALT` | `npm run check` відхилив `404.html — <img> без alt` |
-| Дубльоване ім’я посилання | Додано друге посилання з доступним ім’ям `Контакт` і іншим `href` | `CHECK-7У-LINK-NAMES` | `npm run check` відхилив кілька `href` для `Контакт` |
-| Неправильна мова scroll label | Українським label замінено англійський label на EN-сторінці | `CHECK-7Н-SCROLL-LABEL` | `npm run check` відхилив очікуване `Table (scrollable)` |
-| `overflow-x:hidden` | Додано декларацію у `src/styles/core.css` | `CHECK-2А-OVERFLOW` | `npm run check` відхилив приховування переповнення |
-| Не-AAA token | `--ink-dim` змінено на `#777777` | `PALETTE-AAA` | `npm run palette` відхилив не дозволений колір у зібраному CSS |
-| Бите зовнішнє посилання | Додано `https://invalid.example.invalid/t5-2-drill` у fixture `dist` | `EXTERNAL-LINKCHECK-STRICT` | `LINKCHECK_STRICT=1 npm run linkcheck:external` відхилив network failure як `HARD` |
-| `·` у словнику | Додано `·` до рядка `uk.json` | `CHECK-2Д-SR-SEPARATORS` | `npm run check` відхилив символ поза `aria-hidden` |
+**Джерела правди:** `docs/TRANSFORMATION-256.md`, `docs/TRANSFORMATION-STATE.md`, `docs/STATE.md`, `docs/DECISIONS.md` і `docs/baseline/legacy-obligations.md`.
 
-## 5. Реєстр «дефект → гейт → дрил» (ядро антикрихкості)
+Попередній план на 318 кроків скасовано. Його зобов’язання розглянуто на етапі 011; старі ідентифікатори, статуси та брами не переносяться в нову систему автоматично. Матриця перенесення — `docs/baseline/legacy-obligations.md`.
 
-Це ядро антикрихкості: кожен постійний gate має відповідну ін’єкцію
-або явно зафіксований виняток. D-ін’єкцію виконують лише на throwaway-гілці;
-після перевірки гілку та fixture видаляють. Рядок у реєстрі не є доказом
-виконаного прогону без окремого запису результату.
+Дати, SHA, номери запусків, версії інструментів і результати нижче — історичні факти на момент відповідної перевірки. Не оновлюй їх заднім числом. Нову перевірку додавай окремим датованим записом.
 
-| Знахідка | Постійний гейт | Chaos-ін'єкція | Cadence |
+---
+
+## 1. T5.2 — квартальний chaos drill, 2026-11-18
+
+**Гілка:** `drill/t5-2-chaos`
+**Результат:** усі 7 ін’єкцій відхилено відповідними перевірками. У межах цього прогону дефектів, які пройшли повз перевірку, не виявлено.
+
+Прогін виконувався в тимчасовій (`throwaway`) гілці. Для кожної ін’єкції очікувався ненульовий код завершення відповідного gate. Після перевірки ін’єкції прибрали, гілку видалили.
+
+| Дефект | Ін’єкція | Історичний Gate ID | Результат |
 |---|---|---|---|
-| F-01 email / З-08 DKIM | G-01 MX/SPF/DKIM/DMARC/Contact probe | D-01 MX; D-01-ext без DKIM | щотижня + квартал |
-| З-01 phantom rollback | `check-runbook-commands` | D-12 `deploy:restore` у runbook | кожен push |
-| З-01/04 робочий відкат | post-deploy smoke + auto-rollback | D-11/D-14: зламаний header → відкат | кожен deploy |
-| З-02 runner | CI `ubuntu-24.04` + OG `AE=0` | D-15 старий еталон | кожен push |
-| З-03 CLI pin | `check-deploy-pin` | D-13 прибрати pin | кожен push |
-| З-05 CSS N-1 | live-probe: старий fingerprint доступний | D-16 прибрати continuity | live щотижня |
-| З-06 CSS budget | `size-budget` рахує активну пару | D-17 додати третю пару | кожен push |
-| З-07 LCP | G-19 + Lighthouse desktop LCP-insight | D-19 lazy на першому кадрі | кожен push |
-| Дія на головній | G-07: H1 без CTA; A11y matrix: візуальна рівність контактного пункту | `test:home-contact` відхиляє керування в hero; звичайний контакт у покажчику дозволений | кожен push |
-| F-02 dependabot | G-02 schema-validate конфігу в CI | D-02 `day:"1"` | кожен push |
-| F-03 sitemap | G-03 count==publicPages + парність | D-03 видалити вірш із sitemap | кожен push + live |
-| F-04 deploy | G-08 deploy `needs` повна QA | D-08 a11y-дефект → немає деплою | кожен push |
-| F-05 заява | G-14 свіжість дати + живий feedback | D-10 AT-повтор | квартал |
-| F-06 cache | G-04 HTML must-revalidate / assets long | D-09 long-cache на HTML | live щотижня |
-| F-07 email-plain | CHECK-EMAIL-PLAIN | D-05 plain hello@ | кожен push |
-| F-11 OG | G-11 AE=0 на продакшні | D-09 підміна пікселя | щотижня |
-| F-16 feed | G-05 абсолютні URL | D-06 відносний href | кожен push |
-| F-15 manifest | G-06 обов'язкові поля | D-07 видалити start_url | кожен push |
-| F-08 recovery | G-13 SOA↔документ | дрил відновлення | квартал |
-| F-13 deps | G-12 npm audit=0 | — | місяць |
-| F-17 / З-18 dist allowlist | `check-dist-inventory` | D-18 додати `dist/leak.txt` | кожен push |
-| З-11/14 index/404 | post-deploy probe | D-20 видалити directory-index генерацію | кожен deploy |
+| `<img>` без `alt` | До footer додано `<img src="/favicon.svg">` | `CHECK-5-HTML-ALT` | `npm run check` відхилив збірку: `404.html — <img> без alt`. |
+| Дубльоване доступне ім’я посилання | Додано друге посилання з ім’ям `Контакт`, але іншим `href` | `CHECK-7У-LINK-NAMES` | `npm run check` виявив кілька `href` для доступного імені `Контакт`. |
+| Неправильна мова scroll label | Українським підписом замінено англійський підпис таблиці на EN-сторінці | `CHECK-7Н-SCROLL-LABEL` | `npm run check` відхилив підпис замість очікуваного `Table (scrollable)`. |
+| Приховування горизонтального переповнення | До `src/styles/core.css` додано `overflow-x: hidden` | `CHECK-2А-OVERFLOW` | `npm run check` відхилив декларацію, яка приховувала переповнення. |
+| Колір не відповідає внутрішній цілі AAA | `--ink-dim` змінено на `#777777` | `PALETTE-AAA` | `npm run palette` відхилив колір у зібраному CSS. |
+| Недоступне зовнішнє посилання | До fixture у `dist` додано `https://invalid.example.invalid/t5-2-drill` | `EXTERNAL-LINKCHECK-STRICT` | `LINKCHECK_STRICT=1 npm run linkcheck:external` завершився помилкою: network failure класифіковано як `HARD`. |
+| Декоративний роздільник у словнику | До рядка `uk.json` додано `·` | `CHECK-2Д-SR-SEPARATORS` | `npm run check` відхилив символ поза `aria-hidden`. |
 
-`G-12` має виняток: advisory fixture не додається до dependency tree
-штучно. Його gate перевіряється реальним audit, а оновлення залежностей —
-окремим cadence-процесом.
+Цей результат підтверджує лише сім конкретних сценаріїв на дату прогону. Він не доводить відсутність інших дефектів, повне проходження доступності або готовність усієї системи до відновлення після аварії.
 
-## 7. Definition of Done / цільові метрики
+> Ідентифікатори gate у таблиці — історичні назви з того прогону. Не сприймай їх як актуальний API перевірок. Поточна поведінка визначається кодом у `scripts/`, `package.json` і GitHub Actions workflows.
 
-| Метрика | Зараз | Ціль | Гейт |
-|---|---|---|---|
-| CI HEAD | 🔴 dependabot | 🟢 усі green | G-02 |
-| Канал зв'язку | мертвий | MX+SPF+DKIM+DMARC pass, тестовий лист отримано | G-01 |
-| Sitemap / publicPages | 28 / 30 | 30 / 30 | G-03 |
-| Deploy без повної QA | можливий | неможливий | G-08 |
-| Ручна AT | 2/9 | 9/9 PASS | G-14 |
-| Сторінка (br) | ≤9.4 КіБ | ≤50 КіБ (лишити) | size-budget |
-| CSS (br) | 6.01 КіБ | ≤15 КіБ | size-budget |
-| JS | 0 Б | 0 Б | check 7а |
-| Контраст body | 7.26–17.95:1 | ≥7 AAA | palette |
-| LCP mobile (simulate) | не виміряно чесно | <1.5 с | G-10 |
-| CLS / TBT | 0 / 0 | 0 / 0 | LHCI |
-| OG продакшн AE | не перевірено | 0 | G-11 |
-| Plain email у HTML | 3 згадки | 0 | CHECK-EMAIL-PLAIN |
-| npm audit high/crit | не запускається | 0 | G-12 |
-| Chaos-дили | 7 класів | 17+ класів, усі відхилені | drills.md |
+---
 
-## P5 — статус D-01…D-10
+## 2. Що замінило стару систему chaos drills
 
-Реєстр T4.5 описує потрібні класи, але не є доказом фактичного chaos run.
-Станом на 2026-11-19 у цьому репозиторії немає журналу throwaway-прогону
-`D-01…D-10`, тому БРАМУ 10 за цим пунктом не закрито.
+Етап 011 переніс зобов’язання старого плану. Для тестів із навмисними порушеннями та для повноцінної перевірки відновлення новий план передбачає окремі етапи:
 
-| Ін’єкція | Gate | Статус |
+| Етап | Завдання | Межа доказу |
+|---:|---|---|
+| **191** | Додати негативні тести: сторонній скрипт, перевищення бюджету, пошкоджений маршрут і неправдивий статус. | Кожен fixture має бути відхилений конкретним gate. Сам факт наявності тесту не доводить, що він справді виявляє дефект. |
+| **239** | Провести контрольований chaos drill для сценаріїв недоступності GitHub, npm, Netlify, production-домену та робочого комп’ютера. | Для кожного сценарію зафіксувати джерело відновлення, послідовність дій, фактичний час відновлення та обсяг втрати даних. |
+| **240** | Пройти Браму XV: автор не є єдиною точкою відмови. | Сайт відновлюється незалежно від чинного хоста; резервні джерела й артефакти перевірені; аварійні сценарії пройдені на практиці. |
+
+**Стан на 2026-12-19:** етапи 191, 239 і 240 ще не виконані. Старий прогін T5.2 не зараховується замість них: він перевіряв інші сценарії та мав інший обсяг.
+
+Старе слово «квартальний» не створює чинного розкладу. Новий план визначає контрольовані перевірки конкретними етапами. Регулярні production probes — окремий автоматизований процес, а не chaos drill.
+
+---
+
+## 3. Чинні автоматичні перевірки
+
+У цьому розділі описано поточні механізми, звірені з репозиторієм станом на 2026-12-19. Якщо реалізація зміниться, оновлюй цей опис за кодом і workflow, а не навпаки.
+
+### 3.1. Перевірки перед production deploy
+
+Єдиний production workflow — `.github/workflows/deploy.yml`. Він запускається після `push` у `main` або вручну через `workflow_dispatch`.
+
+Production deploy залежить від двох обов’язкових jobs:
+
+- `static` — закріплений Node.js, відтворювана збірка, `npm run qa:all`, контроль цілісності `dist` і створення build-артефакту;
+- `measured-quality` — перевірка хешу того самого артефакту, Lighthouse desktop/mobile, accessibility matrix, Pa11y/axe та HTML validation. Reflow-матриця створює діагностичні артефакти й працює в advisory-режимі.
+
+Deploy-job повторно перевіряє SHA-256 артефакту й публікує саме його. Він не повинен самостійно перебудовувати сайт або приймати інший `dist`.
+
+Netlify Git auto-deploy вимкнений через `ignore = "exit 0"` у `netlify.toml`. Ручний production deploy через локальний Netlify CLI, MCP або Drag-and-drop заборонений. Не обходь `static` чи `measured-quality`.
+
+### 3.2. Accessibility і reflow
+
+Обов’язкові автоматизовані перевірки release workflow охоплюють:
+
+- Lighthouse для desktop і mobile;
+- `scripts/a11y-matrix.mjs` з axe-core: WCAG 2.2 A/AA, включно з target size, системними режимами, зменшеним рухом, масштабом, reflow та видимістю фокуса;
+- Pa11y CI з axe;
+- `html-validate` для зібраних HTML-файлів.
+
+`reflow-check.mjs` з `REFLOW_ADVISORY=1` створює screenshot/diff-артефакти. Самі піксельні відмінності не блокують CI чи production deploy; помилка запуску браузера або інструмента залишається помилкою. Reference оновлює людина після перевірки зміни, а не автоматично через сам факт diff.
+
+Автоматизована матриця не дорівнює повному ручному аудиту. Перевірки NVDA, VoiceOver, Orca, TalkBack, фізичних пристроїв і реальної взаємодії залишаються окремими діями. Не заявляй повну відповідність WCAG лише на підставі зеленого axe/Lighthouse.
+
+### 3.3. Періодичні production probes
+
+`.github/workflows/qa.yml` має два розклади GitHub Actions:
+
+| Розклад | Призначення | Команда |
 |---|---|---|
-| D-01 видалити MX у fixture | G-01 | ⏳ потрібен DNS fixture і ненульовий gate |
-| D-02 `day:"1"` | G-02 | ⏳ потрібен throwaway-конфіг |
-| D-03 видалити вірш із sitemap | G-03 | ⏳ потрібен throwaway-контент |
-| D-04 дефект cache-заголовка | G-04 | ⏳ потрібен live fixture |
-| D-05 plain `hello@` | CHECK-EMAIL-PLAIN | ⏳ потрібен throwaway-контент |
-| D-06 відносний feed href | G-05 | ⏳ потрібен throwaway-feed |
-| D-07 видалити `start_url` | G-06 | ⏳ потрібен throwaway-manifest |
-| D-08 a11y-дефект | G-08 | ✅ PASS — 2026-11-20; журнал нижче |
-| D-09 long-cache / OG pixel | G-04 / G-11 | ⏳ потрібні окремі fixtures |
-| D-10 AT-повтор | G-14 | ⏳ потрібен авторський AT-сеанс |
+| Щопонеділка, `17 6 * * 1` (UTC) | Повний production probe | `npm run build` → `npm run live-probe` |
+| Щодня, `37 6 * * *` (UTC) | Легкий production smoke | `npm run live-probe:light` |
 
-Кожен рядок переводь у `PASS` лише після запису дати, throwaway-гілки,
-команди, ненульового коду gate та факту видалення fixture/гілки. D-09 містить
-два різні класи дефектів і має бути виконаний двома окремими ін’єкціями.
+Повний `live-probe` перевіряє sitemap і відповідність `publicPages`, canonical/hreflang, сторінки й ресурси, спеціальні маршрути, заголовки, RSS, `security.txt`, N-1 CSS fingerprints та наявність OG PNG правильного формату й розміру. W3C Nu перевіряє п’ять production-сторінок; якщо зовнішній сервіс недоступний, production HTML проходить локальний `html-validate`. Помилки Nu, коли він доступний, не ігноруються.
 
-## D-01-ext — відсутній DKIM у DNS fixture
+У цьому повному probe accessibility matrix за замовчуванням запускається на локально зібраному `dist`, а не на production. Не описуй її як production AT-аудит. Окремий production URL-режим підтримується через `A11Y_MATRIX_ORIGIN`, але не є тим самим кроком у стандартному `live-probe`.
 
-**2026-11-20 — PASS, fixture проганяється у `npm run qa:all`.**
+Зовнішні посилання перевіряються з production HTML, але в повному `live-probe` сторонні мережеві відмови мають advisory-статус. Суворий режим для окремої діагностики:
 
-- `scripts/drill-email-dns-gate.mjs` ін’єктує MX, SPF, DMARC і security.txt,
-  але не повертає TXT для `zmail._domainkey.fixture.example`.
-- Той самий `runEmailDnsGate` production runner завершується кодом 1 та
-  повідомляє про відсутній DKIM selector.
-- Fixture ізолює resolver і HTTP fetch у пам’яті; реальний DNS та production
-  конфігурація не змінюються.
+```bash
+LINKCHECK_ORIGIN=https://koztechie.fyi \\
+LINKCHECK_STRICT=1 \\
+npm run linkcheck:external
+```
 
-## D-08 — a11y-дефект блокує production deploy
+Тут `LINKCHECK_STRICT=1` робить остаточні мережеві відмови блокувальними для цієї окремої команди. Не плутай її з advisory-перевіркою всередині production probe.
 
-**2026-11-20 — PASS; дефект не потрапив у production.**
+Легкий `live-probe:light` перевіряє контрольні українські й англійські сторінки, заголовки безпеки, provenance (`/version.json`, `x-commit`), stylesheet, старі CSS fingerprints, основні redirects, RSS, favicon, NICHLYST-сторінки та `security.txt`.
 
-- Throwaway-гілка `drill/d-08-a11y-gate`, commit `05dd2c5`: приховано
-  клавіатковий фокус посилання контактної сторінки (`outline: none`).
-- `npm run check` у production workflow завершився кодом 1 на перевірці
-  `CSS: ховає фокус — outline: none`; job `Static QA gate` — failure.
-- Production workflow run
-  [44786302480](https://github.com/koztechie/koztechie-fyi/actions/runs/44786302480)
-  запущено вручну з throwaway ref: `Measured quality gate` і
-  `Deploy production` — skipped; жоден production deploy не створювався.
-- PR #19: обов’язковий `Measured quality budgets` завершився failure; PR
-  закрито без merge. Це лишило `main` захищеним required checks.
-- Після дрилу `/version.json` і `main HEAD` досі мали SHA
-  `d0e8c8fca0056b53b4de2710d747c5c864250bed`.
-- PR і віддалену throwaway-гілку видалено; ін’єкцію прибрано.
+### 3.4. Production deploy і автоматичний rollback
 
-## D-11 — production rollback (T-1.1)
+Послідовність у `.github/workflows/deploy.yml`:
 
-**2026-11-19 — PASS, ручний дрил; автоматичний gate T-1.3 ще не додано.**
+1. `static` збирає сайт, запускає повну статичну QA та завантажує артефакт.
+2. `measured-quality` перевіряє той самий артефакт і виконує обов’язкові вимірювальні гейти.
+3. `deploy` публікує артефакт через закріплений у `scripts/tools/` Netlify CLI.
+4. `live-probe:light` перевіряє production і збіг provenance.
+5. Якщо саме post-deploy smoke завершується помилкою, `scripts/rollback-production.mjs` знаходить попередній `ready` production deploy, відновлює його через `restoreSiteDeploy` і повторно перевіряє production.
+6. Після помилки smoke workflow відкриває incident issue з commit SHA, deploy ID та посиланням на запуск.
+7. Після deploy виконується G-01 — перевірка DNS-пошти та `security.txt`.
 
-- Throwaway-гілка: `drill/d-11-prod-rollback` (локально видалена після прогону).
-- Ін’єкція: вилучено `X-Frame-Options: DENY` із `static/root/_headers`.
-- Deploy: `6aff1abc5bb5826b496bfce8` (`production`, `ready`); live-заголовок
-  був відсутній.
-- Відкат виконано командою `netlify api restoreSiteDeploy` з runbook,
-  `DEPLOY_ID=6aff16a0164640cedf7e68d0`.
-- Перевірка після відкату: активний deploy знову
-  `6aff16a0164640cedf7e68d0` (`ready`, `production`); CSP, HSTS,
-  Referrer-Policy, Permissions-Policy, X-Content-Type-Options і
-  X-Frame-Options присутні на production.
-- Повторні `npm run build` і `npm run check` після вилучення ін’єкції — pass.
+Автоматичний rollback не є гарантією відновлення за будь-якої відмови. Якщо немає попереднього придатного deploy або повторний smoke не проходить, workflow залишається failed і потрібна ручна діагностика за `docs/runbook.md` та `docs/recovery.md`.
 
-## D-12 — невідома команда Netlify у runbook (T-1.3)
+### 3.5. Візуальні еталони й OG
 
-**2026-11-19 — PASS.** У тимчасовий bash-блок `docs/runbook.md` додано
-`netlify deploy:restore`. `node scripts/check-runbook-commands.mjs` завершився
-кодом 1 і вказав невідому команду; ін’єкцію вилучено, повторний гейт проходить.
+Окремий static job у `.github/workflows/qa.yml` порівнює favicon та OG-еталони з reference на канонічному runner `ubuntu-24.04`. Для цих еталонів очікується `AE=0`. Це перевірка саме цього workflow; не приписуй її автоматично кожному запуску `deploy.yml`.
 
-## D-13 — вилучений pin Netlify CLI (T-2.1)
+Production `live-probe` не порівнює всі OG-зображення піксель у піксель. Він перевіряє доступність ресурсів, PNG-формат і розмір `1200×630`. Не перенось історичне формулювання «G-11: AE=0 на продакшні» в актуальні критерії.
 
-**2026-11-19 — PASS.** Тимчасово вилучено `netlify-cli` із
-`scripts/tools/package.json`. `node scripts/check-deploy-pin.mjs` завершився
-кодом 1 з повідомленням про обов’язковий точний pin `27.20.0`; початковий
-manifest відновлено, гейт проходить.
+### 3.6. SEO, індексація та GEO
 
-## D-14 — post-deploy CSP smoke і rollback (T-2.2)
+Для пошукових систем і систем, що отримують сторінки через crawler-и, важливі звичайні технічні властивості сайту: доступний HTML, коректні HTTP-статуси, canonical URL, взаємні `hreflang`, sitemap, валідні метадані та відповідність structured data видимому вмісту.
+
+Не створюй окремих сторінок заради AI-видачі, не додавай вигаданих сутностей або keyword stuffing і не обіцяй цитування в генеративних системах. Спеціальна розмітка сама по собі не гарантує індексації чи появи в AI-відповідях. Google окремо зазначає, що для його генеративних функцій немає спеціальної Schema.org-розмітки; структуровані дані залишаються корисними для звичайних пошукових функцій, якщо вони відповідають видимому вмісту сторінки. Для `hreflang` кожна мовна версія має посилатися на себе й на всі доступні альтернативи. [Google: AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), [localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions). Перевірено 2026-12-19.
+
+GEO тут означає ясний, самодостатній і перевірюваний вміст, а не окрему технічну «оптимізацію під ШІ». Факти мають мати джерела й межі застосовності; гіпотези не маскуються під факти; авторська позиція не видається за вимірювання. Не створюй спеціальних сторінок, JSON-LD-властивостей або файлів лише заради обіцянки видимості в генеративних відповідях.
+
+---
+
+## 4. Історичний реєстр дефектів і доказів
+
+Наведені нижче D-ID збережені для історії. Вони не є чинною нумерацією етапів нового плану. Статус `PASS` означає лише результат зафіксованого сценарію, а не гарантію відсутності подібних дефектів у майбутньому.
+
+| ID | Сценарій | Історичний результат | Межі доказу |
+|---|---|---|---|
+| `D-01-ext` | Відсутній DKIM у DNS fixture | PASS, 2026-11-20 | In-memory fixture; відхилення перевірено тим самим `runEmailDnsGate`. Реальний DNS не змінювався. |
+| `D-08` | Прихований клавіатурний фокус | PASS, 2026-11-20 | Throwaway-гілка; Static QA зупинила workflow, measured-quality і deploy були skipped. |
+| `D-11` | Порушений security header і ручний rollback | PASS, 2026-11-19 | Історичний ручний дрил. Автоматичний rollback додано пізніше. |
+| `D-12` | Невідома команда Netlify в runbook | PASS, 2026-11-19 | `check-runbook-commands.mjs` відхилив `netlify deploy:restore`. |
+| `D-13` | Відсутній exact pin Netlify CLI | PASS, 2026-11-19 | `check-deploy-pin.mjs` відхилив вилучення залежності з manifest. |
+| `D-14` | Пошкоджений CSP після deploy | PASS, 2026-11-19 | Production smoke виявив відсутній CSP; попередній deploy відновлено, повторний smoke пройшов. |
+| `D-15` | Застарілий OG reference | PASS, 2026-11-19 | Static CI відхилив stale PNG (`AE=32954`); після відновлення еталона gate пройшов. |
+| `D-16` | Втрата попередніх CSS fingerprints під час deploy | PASS, 2026-11-21 | Локальна модель і production acceptance; обидва попередні fingerprint URL повернули HTTP 200. |
+| `D-17` | CSS retention збільшує бюджет | PASS, 2026-11-19 | Локальний fixture підтвердив, що бюджет рахує активну пару CSS. |
+| `D-18` | Неочікуваний файл у `dist` | PASS, 2026-11-19 | Локальний `dist/leak.txt` відхилено allowlist-перевіркою. |
+| `D-19` | `loading="lazy"` на першому LCP-кадрі NICHLYST | PASS, 2026-11-19 | Локальний gate відхилив ін’єкцію; Lighthouse-заміри — історичні й не є поточним SLA. |
+| `D-20` | Вилучено генерацію directory-index redirects | PASS, 2026-11-19 | Локальна фікстура показала, що light-probe відхиляє відсутність очікуваного 301. |
+| `D-21` | HTTP www redirect за один перехід | BLOCKED, 2026-11-19 | Netlify нормалізував HTTP www окремим переходом. Заміщено етапами 232 і 234 нового плану; не є автоматичним блокером deploy. |
+| `D-22` | Canonical redirect з `koztechie.netlify.app` | PASS, 2026-11-19 | Production: корінь, `/en/` і вкладений URL із query перенаправлялися на `.fyi`. |
+| `D-23` | Provenance після rollback на legacy deploy | PASS, 2026-11-21 | Додано окремий дозвіл legacy provenance лише для rollback smoke; звичайний smoke лишився строгим. |
+| `D-24` | CTA-контроль архівної головної | PASS, 2026-11-22 | Локальний структурний і візуальний контракт для `/` та `/en/`. |
+
+### 4.1. D-01-ext — відсутній DKIM у DNS fixture
+
+**2026-11-20 — PASS.** Тест додано до `npm run qa:all`.
+
+- `scripts/drill-email-dns-gate.mjs` повертав MX, SPF, DMARC і `security.txt`, але не повертав TXT для `zmail._domainkey.fixture.example`.
+- Той самий `runEmailDnsGate`, який використовується production-перевіркою, завершився кодом `1` і повідомив про відсутній DKIM selector.
+- Resolver і HTTP fetch ізольовані в пам’яті. Реальний DNS і production-конфігурація не змінювалися.
+
+### 4.2. D-08 — accessibility-дефект блокує deploy
+
+**2026-11-20 — PASS.** Дефект не потрапив у production.
+
+- Throwaway-гілка `drill/d-08-a11y-gate`, commit `05dd2c5`: для посилання контактної сторінки приховано клавіатурний фокус через `outline: none`.
+- `npm run check` завершився кодом `1` на перевірці `CSS: ховає фокус — outline: none`.
+- GitHub Actions run [44786302480](https://github.com/koztechie/koztechie-fyi/actions/runs/44786302480): Static QA — failure; Measured quality і Deploy production — skipped.
+- PR #19 закрито без merge. Після перевірки ін’єкцію прибрано, throwaway-гілку видалено.
+
+### 4.3. D-11 — ручний rollback
+
+**2026-11-19 — PASS.** Це історичний ручний дрил до появи автоматичного rollback у production workflow.
+
+- У throwaway-гілці `drill/d-11-prod-rollback` із `static/root/_headers` вилучено `X-Frame-Options: DENY`.
+- Пошкоджений deploy `6aff1abc5bb5826b496bfce8` опубліковано як production; live-заголовок був відсутній.
+- Через `restoreSiteDeploy` відновлено `6aff16a0164640cedf7e68d0`.
+- Після відновлення перевірено CSP, HSTS, Referrer-Policy, Permissions-Policy, X-Content-Type-Options і X-Frame-Options.
+- Ін’єкцію та тимчасову гілку прибрано; повторні `build` і `check` пройшли.
+
+### 4.4. D-12 — невідома команда в runbook
+
+**2026-11-19 — PASS.** У тимчасовий bash-блок `docs/runbook.md` додано неіснуючу команду `netlify deploy:restore`. `node scripts/check-runbook-commands.mjs` завершився кодом `1` і вказав невідому команду. Ін’єкцію прибрано; повторна перевірка пройшла.
+
+### 4.5. D-13 — вилучений pin Netlify CLI
+
+**2026-11-19 — PASS.** Тимчасово вилучено `netlify-cli` з `scripts/tools/package.json`. `node scripts/check-deploy-pin.mjs` завершився кодом `1`, вимагаючи exact pin `27.20.0`. Manifest відновлено; gate пройшов.
+
+### 4.6. D-14 — post-deploy CSP smoke і rollback
 
 **2026-11-19 — PASS, production.**
 
-- Throwaway-гілка: `drill/d-14-post-deploy-rollback` (локально видалена).
-- На гілці прибрано CSP з `static/root/_headers`. Збірка до ін’єкції пройшла;
-  build-time CSP/favicon guard зупиняє звичайну збірку без `style-src`, тому
-  ту саму CSP-ін’єкцію прибрано також із готового `dist/_headers` перед deploy.
-- Пошкоджений production deploy: `6aff2ac9914fefa5e86157a7`.
-- `npm run live-probe:light` завершився кодом 1: CSP відсутня на чотирьох
-  перевірених сторінках.
-- `scripts/rollback-production.mjs` обрав попередній `ready` production
-  `6aff26050731eec078e893e0`, відновив його через `restoreSiteDeploy` і
-  повторно запустив live-smoke — PASS. CSP та `X-Frame-Options` на production
-  підтверджені; повторний зовнішній smoke — PASS.
+- У throwaway-гілці `drill/d-14-post-deploy-rollback` вилучено CSP із `static/root/_headers`.
+- Build-time CSP/favicon guard виявився окремим захистом, тому для самого production сценарію пошкодження також внесли в готовий `dist/_headers`.
+- Пошкоджений deploy: `6aff2ac9914fefa5e86157a7`.
+- `npm run live-probe:light` завершився кодом `1`, виявивши відсутню CSP.
+- `scripts/rollback-production.mjs` відновив попередній `ready` production deploy `6aff26050731eec078e893e0` через `restoreSiteDeploy`. Повторний live smoke пройшов; CSP і `X-Frame-Options` підтверджено.
 
-## D-15 — stale visual reference після міграції runner-а (T-3.3)
+### 4.7. D-15 — застарілий візуальний reference
 
 **2026-11-19 — PASS.**
 
-- Позитивний baseline run `44583333266` на PR #15 (head `cb228c3`):
-  `static` і `measured-quality` пройшли на `ubuntu-24.04`. Determinism:
-  два послідовні build дали ідентичний `dist`; favicon і всі 15 OG references
-  — `AE=0`; усі 9 reflow screenshots — без diff, у межах tolerance.
-- Під час перевірки використано ImageMagick
-  `8:6.9.12.98+dfsg1-5.2build2`, Playwright `1.65.1` / Chromium
-  `159.0.8154.6` (`v1255`); runner toolchain записано в `docs/environment.md`.
-- Ін’єкція: у тимчасовому коміті `454c7b0` повернуто старий
-  `docs/reference/og/blog-manifesto-en-v2.png`. Run `44584973242` відхилив
-  baseline: favicon `AE=0`, stale OG `AE=32954`; `static` завершився помилкою.
-  `measured-quality` того самого прогону пройшов.
-- Старий PNG відновлено в `c640d06`. Після відновлення run `44587135774`
-  пройшов: `static` і `measured-quality` — green; усі еталони прийнято.
-  Навмисна stale-версія лишається лише в історії D-15 commit.
+- У позитивному run `44583333266` на PR #15 статична та вимірювальна QA пройшли на `ubuntu-24.04`; determinism підтверджено двома ідентичними build.
+- У тимчасовому коміті `454c7b0` повернуто старий `docs/reference/og/blog-manifesto-en-v2.png`.
+- Run `44584973242` відхилив reference: favicon `AE=0`, застарілий OG — `AE=32954`; `static` завершився помилкою.
+- Reference відновлено в `c640d06`. Run `44587135774` після цього пройшов.
 
-## D-16 — втрата N-1 CSS fingerprint під час deploy (T-4.1)
+`AE=0` тут стосується CI-порівняння еталонів, а не універсального production-піксельного моніторингу.
+
+### 4.8. D-16 — збереження попередніх CSS fingerprints
 
 **2026-11-21 — PASS: локальна модель і production acceptance.**
 
-- Сценарій: поточний HTML уже посилається на нову пару stylesheet, але
-  клієнтський stale HTML ще запитує попередній fingerprint під час purge
-  propagation.
-- На локальному HTTP fixture `curl` до опублікованого `dist` без збереженого
-  файла повернув 404 для старого URL. Після виконання preservation-послідовності
-  (витяг fingerprint з HTML → завантаження CSS → копія в `dist/styles/`) той
-  самий URL повернув 200.
-- Fixture також підтвердив, що `live-probe-light` завершується помилкою, коли
-  попередній CSS повертає 404, і проходить, коли він повертає 200. Це локальний
-  дрил, а не ін’єкція у production workflow.
-- З preservation step старі fingerprint-файли з production копіюються у
-  `dist/styles/`; після deploy `live-probe-light` перевіряє отримані URL-и,
-  очікуючи HTTP 200.
-- У production deploy run `44824303294` preservation step зберіг обидва
-  попередні fingerprint-и; post-deploy `live-probe:light` підтвердив HTTP 200
-  для `print.4eecbaf9f3e9.css` і `site.8e3a82a337ef.css`. Це закриває
-  production acceptance для D-16 на цій версії workflow.
+- Локальна фікстура підтвердила: URL старого fingerprint повертає 404 без preservation-кроку й 200 після копіювання попереднього CSS до нового `dist/styles/`.
+- `live-probe-light` відхиляє недоступний попередній fingerprint.
+- У production run `44824303294` збережено обидва попередні fingerprint-и; post-deploy smoke підтвердив для них HTTP 200.
 
-## D-17 — retention CSS не роздуває активний бюджет (T-4.2)
+Цей запис доводить роботу механізму в тій версії workflow, а не безстрокову доступність будь-якого історичного CSS.
 
-**2026-11-19 — локально PASS.**
+### 4.9. D-17 — CSS retention і бюджет
 
-- У тимчасовій копії збірки тричі запущено `bundle-styles.mjs`, змінюючи CSS
-  перед другим і третім проходом. Отримано 3 різні site + print пари; головний
-  HTML посилається на третю.
-- `node scripts/size-budget.mjs <fixture>/dist` завершився кодом 0:
-  retention-гейт побачив усі 3 пари, а `cssTotal` і сторінковий бюджет
-  врахували лише два файли активної пари (6.3 КіБ). `node scripts/check.mjs
-  <fixture>/dist` також пройшов активний CSS gate.
-- Fixture існував лише в `/tmp/opencode/`; джерела та production не змінювалися.
+**2026-11-19 — локально PASS.** У тимчасовій копії збірки створено три послідовні пари `site`/`print` CSS. `size-budget.mjs` врахував усі три пари для retention, але активний бюджет — лише для тієї пари, на яку посилався головний HTML. Fixture зберігався поза репозиторієм; production не змінювався.
 
-## D-18 — неочікуваний файл у production dist (T-4.3)
+### 4.10. D-18 — неочікуваний файл у `dist`
 
-**2026-11-19 — PASS, локально.**
+**2026-11-19 — локально PASS.** До тимчасового `dist` додано `leak.txt`. `scripts/check-dist-inventory.mjs` завершився кодом `1` і назвав файл поза allowlist. Після видалення fixture перевірка пройшла; джерела й production не змінювалися.
 
-- Додано випадковий `dist/leak.txt`; `node scripts/check-dist-inventory.mjs`
-  завершився кодом 1 і назвав `leak.txt` поза allowlist.
-- Після вилучення fixture гейт пройшов: 80 файлів у `dist/` відповідають
-  allowlist.
-- Тимчасовий Markdown-файл у корені пройшов через `npm run build`, але не
-  з’явився у `dist/` завдяки `/*.md` у `.eleventyignore`.
-- Fixture прибрано; source і production не змінювалися.
+### 4.11. D-19 — пріоритет першого LCP-зображення NICHLYST
 
-## D-19 — lazy loading на LCP-кадрі NICHLYST (T-5.1)
+**2026-11-19 — локально PASS.** Тимчасове повернення `loading="lazy"` для першого кадру української сторінки призвело до помилки G-19 у `npm run check`. Gate перевіряв `loading="eager"`, `fetchpriority="high"`, responsive variants і lazy-loading решти кадрів. Записані тоді Lighthouse-значення — історичні вимірювання, не чинні гарантії LCP.
 
-**2026-11-19 — PASS, локально.**
+### 4.12. D-20 — directory-index redirects
 
-- Обидві локалі віддають перший кадр галереї з `loading="eager"`,
-  `fetchpriority="high"`, `decoding="async"` і responsive 450w/700w/900w `srcset`.
-- Варіанти, згенеровані зовнішнім cwebp: 450w — 14 462 байти (q90), 700w —
-  16 282 байти (q80). Mobile Lighthouse з DPR 2 обрав саме 700w.
-  `npm run check` gate G-19 перевіряє метрику `img.nichlyst-gallery
-  figure:first-child`, розмір обох responsive variants та lazy-loading решти
-  двох кадрів.
-- Ін’єкція: тимчасово повернуто `loading="lazy"` першому img у зібраній
-  українській сторінці; `npm run check` завершився кодом 1 із помилкою G-19.
-  Fixture відновлено перед повторним зеленим прогоном.
-- Lighthouse: desktop LCP 764 мс (performance 0.99), mobile LCP 834 мс
-  (performance 0.92; лише warning-поріг композитного score); desktop LCP
-  request discovery підтвердив `fetchpriority=high`, discoverable request і eager loading.
-  Mobile profile запросив `/nichlyst/first-knock-700.webp`: 16 587 байтів
-  transfer (16 282 байти payload). Critical CSS не інлайниться. Production
-  deploy не запускався.
+**2026-11-19 — локально PASS.** У тимчасовій копії вимкнули генерацію directory-index redirects. `/blog/index.html` повернув 200 замість очікуваного 301, і light-probe відхилив результат. Джерело відновлено; production не змінювався.
 
-## D-20 — видалення генерації directory-index redirects (T-6.1)
+### 4.13. D-21 — HTTP www redirect за один перехід
 
-**2026-11-19 — PASS, локально.**
+**2026-11-19 — BLOCKED на платформі Netlify.**
 
-- Netlify static server підтвердив `/blog/index.html` → `301 /blog/`,
-  `/en/index.html` → `301 /en/`, а `/404.html` і `/en/404.html` повертають 404.
-- Форсовані точні правила стоять перед `/en/* … 404`: Netlify оцінює правила
-  послідовно, тож ширший fallback інакше перехоплював би `/en/index.html`.
-- Дрил: генерацію postbuild відключено лише у тимчасовій копії output;
-  `/blog/index.html` тоді повернув 200. Light-probe проти цієї копії
-  завершився кодом 1 на перевірці очікуваного 301. Джерело після тесту
-  відновлено; production не змінювався.
+- Після налаштування правил `curl -sIL http://www.koztechie.fyi/` показував два переходи: HTTP www → HTTPS www → HTTPS apex.
+- Тимчасове вимкнення `force_ssl` і зміна domain aliases не усунули нормалізацію Netlify.
+- Початкові налаштування повернули: `force_ssl=true`, alias — `koztechie.pp.ua`.
+- One-hop вимогу перенесено на етапи 232 і 234 нового плану. Історичний `BLOCKED` не є автоматичним блокером поточного deploy.
 
-## D-21 — відсутній прямий HTTP www redirect (T-6.2)
+### 4.14. D-22 — canonical redirect із `netlify.app`
 
-**2026-11-19 — BLOCKED: Netlify нормалізує www до `_redirects`.**
+**2026-11-19 — production PASS.** Для `https://koztechie.netlify.app/*` додано forced 301 на відповідний шлях `https://koztechie.fyi/:splat`. Production-перевірка підтвердила корінь, `/en/` і вкладений шлях із query string. DNS-тріаж не використовує `netlify.app` як незалежне дзеркало; для перевірки endpoint застосовується `curl --resolve`.
 
-- `npm run check` вимагає explicit HTTP і HTTPS www.fyi та HTTP apex правила.
-- Deploy `6aff53adcc9404b36d1c0f98` містить ці правила. Після нього
-  `curl -sIL http://www.koztechie.fyi/` показав 2 hops:
-  HTTP www → HTTPS www → HTTPS apex.
-- Тимчасово вимкнено site-level `force_ssl` і додано www до domain aliases:
-  Netlify все одно перенаправив HTTP www → HTTP apex перед `_redirects`, тобто
-  залишив 2 hops. Обидва hosting налаштування повернуто до початкових значень
-  (`force_ssl=true`, alias list — лише `koztechie.pp.ua`).
-- Final `curl` підтвердив два хопи; `npm run live-probe:light` пройшов.
-  HSTS і Force HTTPS лишаються активними. One-hop acceptance потребує
-  підтримуваного рішення поза поточним Netlify routing.
+### 4.15. D-23 — provenance після rollback на legacy deploy
 
-## D-22 — netlify.app mirror не перенаправляє (T-6.3)
+**2026-11-21 — PASS: локальна фікстура й live-перевірка.**
 
-**2026-11-19 — production PASS, усі три маршрути перевірено.**
+- Run `44927585960` виявив помилку в post-deploy smoke й запустив rollback на попередній production deploy.
+- Повторний smoke спочатку не приймав legacy deploy без `/version.json` і `x-commit`.
+- Для rollback-only перевірки додано вузький прапорець `LIVE_PROBE_ALLOW_LEGACY_PROVENANCE=1`. Він дозволяє лише 404 `/version.json` за відсутності очікуваного SHA.
+- Звичайний post-deploy smoke залишився строгим: вимагає валідний `/version.json` і збіг `x-commit` з очікуваним commit SHA.
+- Після виправлення run `44929792864` пройшов Static QA, Measured quality, production deploy, строгий post-deploy smoke та G-01.
 
-- Source `_redirects` має forced 301 для `https://koztechie.netlify.app/*`
-  на `https://koztechie.fyi/:splat`; `npm run check` вимагає точне правило.
-- Правило розміщено перед іншими redirects. Production light-probe перевіряє
-  корінь, `/en/` і вкладений URL із query string; усі мають 301 на тотожний
-  шлях `.fyi` за один хоп.
-- DNS-тріаж більше не використовує mirror як живий еталон: перевіряє кожну
-  відповідь A окремо командою
-  `curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}"`.
-- Production deploy `6aff56afb997157ceb4d4967`: корінь уже повертає 301;
-  додаткові перевірки шляху виконано після розміщення правила на початку
-  `_redirects`.
+### 4.16. D-24 — структурний контроль головної
 
-## D-23 — post-deploy provenance і перевірка rollback для legacy deploy
+**2026-11-22 — локально PASS.**
 
-**2026-11-21 — PASS локальна фікстура та live-перевірка відновленого production.**
+- `test:home-contact` відхиляє посилання або керування в hero та перевіряє звичайний контактний маршрут у покажчику.
+- G-07 перевіряє зібрані `/` і `/en/`, шаблони та словники.
+- Browser matrix порівнює обчислені стилі посилання контактної сторінки з іншими пунктами покажчика на широкому й вузькому viewport.
+- Позитивні й негативні fixtures покривають звичайне посилання, окреме візуальне підсилення та відсутній мовний маршрут.
 
-- У run `44927585960` Static QA і Measured quality пройшли. Перший post-deploy
-  smoke зупинився на `requestSignal is not defined` у перевірці canonical
-  mirror. `restoreSiteDeploy` відновив попередній `ready` deploy
-  `6b01720067a3f3a96baff3fa`.
-- Повторний smoke helper-а також завершився помилкою: відновлений реліз не має
-  `/version.json` і `x-commit`, бо був опублікований до provenance-файла.
-  Production підтверджено на старій парі CSS fingerprint; R3.0 цим run не
-  залишився опублікованим.
-- Виправлено mirror timeout і rollback verification: лише helper задає
-  `LIVE_PROBE_ALLOW_LEGACY_PROVENANCE=1`; він терпить тільки 404
-  `/version.json` без заданого expected SHA. Звичайний probe лишається строгим
-  і порівнює SHA у `version.json` з очікуваним SHA та HTML `x-commit`.
-- `npm run test:live-probe` проходить локальну матрицю: правильний SHA
-  приймається, розбіжність відхиляється, legacy 404 приймається лише з прапорцем,
-  а некоректний `version.json` і відсутній прапорець відхиляються.
-- Поточний відновлений production пройшов оновлений `live-probe:light` із
-  legacy-прапорцем: 12 HTML, заголовки, stylesheet, redirects, 404/RSS і всі
-  три canonical mirror маршрути.
-- Після виправлення commit `8976b481ab4238a25f111cd4600720df40abbc95` успішно
-  розгорнуто в run `44929792864` (Netlify deploy
-  `6b01d5a5ebe97269cfea0493`). Static QA, Measured quality, post-deploy smoke
-  зі строгим SHA та G-01 пройшли; повторний live-probe production також пройшов.
+---
 
-## D-24 — CTA-контроль на архівній головній
+## 5. Definition of Done для майбутніх chaos drills
 
-**2026-11-22 — PASS локально.**
+Не перенось старий DoD із числовими показниками «зараз/ціль». Вони зафіксували стан на листопад 2026 року, а не поточну телеметрію. Для кожного нового сценарію потрібні конкретні докази.
 
-- Історичний дефект виник через суперечливий канон (§1.1 забороняв CTA,
-  §1.7 називав листування єдиним закликом, §36.7 санкціонував головний CTA)
-  та відсутність структурної перевірки.
-- `test:home-contact` відхиляє будь-яке посилання чи керування в hero та
-  вимагає звичайний контактний маршрут у покажчику. Англійський маршрут
-  перевіряється окремо.
-- G-07 запускає той самий контракт для зібраних `/` і `/en/`; додатково
-  перевіряє відсутність CTA-полів у шаблоні та обох словниках.
-- Browser matrix порівнює обчислені стилі контактного посилання зі стилями
-  решти пунктів індексу на широкому й вузькому viewport; спеціальне тло,
-  жирність, рамка, відступ чи інше візуальне посилення провалює gate.
-- `test:home-contact-visual` має позитивний fixture звичайного посилання та
-  негативні fixtures для окремого підсилення й відсутнього мовного маршруту.
-- Усі тимчасові варіанти містяться в автономному тесті, сайт і production
-  від них не змінюються.
+### 5.1. Негативний тест — етап 191
 
-## Правило ескалації
+Для кожного fixture зафіксуй:
 
-Жоден дефект не уникнув відповідного gate. Якби gate завершився кодом `0`,
-того самого дня потрібно було б додати відсутню перевірку, повторити цей
-дефектний fixture на throwaway-гілці й внести новий зв’язок у таблицю.
+1. Який саме дефект ін’єктується.
+2. Який gate повинен його відхилити та чому.
+3. Команду або workflow, що запускає перевірку.
+4. Ненульовий код завершення й повідомлення, яке дозволяє визначити причину.
+5. Позитивну перевірку після вилучення ін’єкції.
+6. Відсутність змін у production, якщо сценарій не вимагає окремо дозволеного production acceptance.
+7. Видалення fixture і throwaway-гілки; чистий стан робочого дерева.
+
+### 5.2. Контрольований chaos drill — етап 239
+
+Окремо перевір сценарії недоступності:
+
+- GitHub;
+- npm registry;
+- Netlify;
+- production-домену;
+- основного робочого комп’ютера.
+
+Для кожного сценарію виміряй фактичний час до відновлення, обсяг втрачених даних, потрібні доступи, джерело резервної копії та кроки, які довелося виконати вручну. Не підміняй вимірювання припущенням або описом процедури в `recovery.md`.
+
+Не симулюй руйнівні відмови на production без окремого безпечного плану, резервної копії та чіткої процедури відновлення. Спершу використовуй ізольоване середовище й throwaway-ресурси.
+
+### 5.3. Формат доказу
+
+```text
+Етап / ID:
+Дата й час (UTC):
+Середовище:
+Коміт / гілка:
+Сценарій відмови:
+Очікувана поведінка:
+Фактична поведінка:
+Команди / workflow run:
+Exit code:
+Час відновлення:
+Втрата даних:
+Артефакти / SHA:
+Відновлення перевірено:
+Fixture та гілку прибрано:
+Невирішені обмеження:
+Результат: PASS / FAIL / BLOCKED
+```
+
+`PASS` ставиться лише після перевірки фактичного результату та відновлення. `BLOCKED` — не `PASS`, а окремий стан із причиною й наступною дією.
+
+---
+
+## 6. Правило ескалації
+
+Якщо gate пропустив навмисно внесений дефект, того самого дня:
+
+1. зафіксуй, який саме контракт не перевірено;
+2. додай або виправ gate;
+3. повтори дефектний fixture на ізольованій гілці;
+4. перевір, що дефект відхиляється, а чистий стан проходить;
+5. додай зв’язок «дефект → gate → доказ» до відповідного документа;
+6. видали fixture й тимчасову гілку.
+
+Не роби висновок «дефектів немає» за відсутності невдалих тестів. Коректний висновок обмежується переліком перевірених сценаріїв, середовищем і датою.
+
+---
+
+## 7. Пов’язані документи
+
+- `docs/TRANSFORMATION-256.md` — єдиний план на 256 етапів.
+- `docs/TRANSFORMATION-STATE.md` — журнал виконання та доказів.
+- `docs/STATE.md` — оперативний стан і журнал сесій.
+- `docs/DECISIONS.md` — чинні рішення; §44 фіксує скасування старого плану.
+- `docs/baseline/legacy-obligations.md` — доля зобов’язань старого плану на 318 кроків.
+- `docs/runbook.md` — діагностика production-інцидентів.
+- `docs/recovery.md` — процедура відновлення.
+- `.github/workflows/deploy.yml` — єдиний production deploy workflow.
+- `.github/workflows/qa.yml` — CI, щоденні та щотижневі перевірки.
+
+**Остання звірка документа:** 2026-12-19. Історичні записи не є доказом повторного проходження поточних gate-ів. Поточний статус — лише в канонічних файлах трансформації та в актуальних CI/production-артефактах.

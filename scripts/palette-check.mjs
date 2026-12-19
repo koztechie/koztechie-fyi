@@ -129,7 +129,8 @@ for (const type of ["AAA body", "AA UI", "AA UI (selection)", "Non-text"]) {
 }
 
 for (const [file, language] of [
-  ["docs/design-system.md", "uk"],
+  // design-system.md: генерована таблиця прибрана авторською редакцією
+  // (2026-12-19); контрастні числа — у колофоні (маркери PALETTE-RATIOS).
   ["content/uk/pages/colophon.md", "uk"],
   ["content/en/pages/colophon.md", "en"],
 ]) {
