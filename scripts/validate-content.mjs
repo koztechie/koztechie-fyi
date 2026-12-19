@@ -201,6 +201,11 @@ for (const file of files) {
       errors.push(`${field}: не ISO 8601 («${fm[field]}»)`);
     }
   }
+  // 7б. updated ≥ date (етап 075): оновлення не може передувати першій публікації.
+  if (fm.date && fm.updated && /^\d{4}-\d{2}-\d{2}$/.test(String(fm.date)) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(fm.updated)) && String(fm.updated) < String(fm.date)) {
+    errors.push(`updated (${fm.updated}) раніше за date (${fm.date}) — порушення §3.1.1`);
+  }
   if (fm.written_period !== undefined && typeof fm.written_period !== "string") {
     errors.push(`written_period: має бути рядком («${fm.written_period}»)`);
   }
