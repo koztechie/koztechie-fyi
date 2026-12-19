@@ -5,6 +5,7 @@
 
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, extname } from "node:path";
+import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { brotliCompressSync, constants as zlibConstants } from "node:zlib";
 import { selectActiveCssFiles } from "./active-css.mjs";
@@ -1069,6 +1070,52 @@ console.log("--- 6б. Парність slug/entry перекладів ---");
     console.log(`  ✅ ${checked} пар uk/en: slug і entry збігаються (§4/§6)`);
   } else if (checked === 0) {
     console.log("  ⚠️  Пар uk/en не знайдено. Пропущено.");
+  }
+}
+console.log("");
+
+// 6в. Незмінність дати першої публікації (content-model §3.1.1, етап 075).
+// Для контент-файлів, змінених відносно origin/main, `date` має збігатися
+// з попередньою версією: перша публікація незмінна. Нові файли — пропуск.
+console.log("--- 6в. Незмінність дати першої публікації ---");
+{
+  const dateOf = (src) => (src.match(/^date:\s*(\S+)/m) || [])[1];
+  let dateErrors = 0;
+  let checked = 0;
+  let diffFiles = [];
+  try {
+    diffFiles = execSync("git diff --name-only origin/main -- content/", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .split("\n")
+      .filter((f) => f.endsWith(".md") && !f.split("/").some((p) => p.startsWith("_")));
+  } catch {
+    diffFiles = [];
+  }
+  for (const file of diffFiles) {
+    if (!existsSync(file)) continue; // видалений файл
+    let prev;
+    try {
+      prev = execSync(`git show origin/main:${file}`, {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+    } catch {
+      continue; // новий файл — date ще не «опублікована»
+    }
+    const prevDate = dateOf(prev);
+    const curDate = dateOf(readFileSync(file, "utf8"));
+    if (!prevDate || !curDate) continue;
+    checked++;
+    if (prevDate !== curDate) {
+      console.log(`  ❌ ${file}: date змінено ${prevDate} → ${curDate} (§3.1.1: перша публікація незмінна)`);
+      dateErrors++;
+    }
+  }
+  totalErrors += dateErrors;
+  if (dateErrors === 0) {
+    console.log(`  ✅ ${checked} змінених файлів: date не змінювався (§3.1.1)`);
   }
 }
 console.log("");
