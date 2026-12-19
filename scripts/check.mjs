@@ -1074,12 +1074,13 @@ console.log("--- 6б. Парність slug/entry перекладів ---");
 }
 console.log("");
 
-// 6в. Незмінність дати першої публікації (content-model §3.1.1, етап 075).
-// Для контент-файлів, змінених відносно origin/main, `date` має збігатися
-// з попередньою версією: перша публікація незмінна. Нові файли — пропуск.
-console.log("--- 6в. Незмінність дати першої публікації ---");
+// 6в. Незмінність дати першої публікації та entry (content-model §3.1.1, §3.1,
+// етапи 075–076). Для контент-файлів, змінених відносно origin/main, `date` і
+// `entry` мають збігатися з попередньою версією: перша публікація і архівна
+// нумерація незмінні. Нові файли — пропуск.
+console.log("--- 6в. Незмінність дати та entry ---");
 {
-  const dateOf = (src) => (src.match(/^date:\s*(\S+)/m) || [])[1];
+  const fieldOf = (src, name) => (src.match(new RegExp(`^${name}:\\s*(\\S+)`, "m")) || [])[1];
   let dateErrors = 0;
   let checked = 0;
   let diffFiles = [];
@@ -1102,20 +1103,26 @@ console.log("--- 6в. Незмінність дати першої публік�
         stdio: ["ignore", "pipe", "ignore"],
       });
     } catch {
-      continue; // новий файл — date ще не «опублікована»
+      continue; // новий файл — date/entry ще не «опубліковані»
     }
-    const prevDate = dateOf(prev);
-    const curDate = dateOf(readFileSync(file, "utf8"));
-    if (!prevDate || !curDate) continue;
-    checked++;
-    if (prevDate !== curDate) {
+    const cur = readFileSync(file, "utf8");
+    const prevDate = fieldOf(prev, "date");
+    const curDate = fieldOf(cur, "date");
+    if (prevDate && curDate && prevDate !== curDate) {
       console.log(`  ❌ ${file}: date змінено ${prevDate} → ${curDate} (§3.1.1: перша публікація незмінна)`);
       dateErrors++;
     }
+    const prevEntry = fieldOf(prev, "entry");
+    const curEntry = fieldOf(cur, "entry");
+    if (prevEntry && curEntry && prevEntry !== curEntry) {
+      console.log(`  ❌ ${file}: entry перенумеровано ${prevEntry} → ${curEntry} (§3.1: архівна нумерація незмінна)`);
+      dateErrors++;
+    }
+    if (prevDate && curDate) checked++;
   }
   totalErrors += dateErrors;
   if (dateErrors === 0) {
-    console.log(`  ✅ ${checked} змінених файлів: date не змінювався (§3.1.1)`);
+    console.log(`  ✅ ${checked} змінених файлів: date і entry не змінювалися (§3.1.1, §3.1)`);
   }
 }
 console.log("");
