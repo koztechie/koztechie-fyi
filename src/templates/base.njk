@@ -92,7 +92,7 @@
   <link rel="stylesheet" href="/styles/print.css" media="print">
   {% block head %}{% endblock %}
 </head>
-<body{% if page.url.indexOf("/nichlyst/") !== -1 or page.url.indexOf("/cemetery/") !== -1 %} data-world="night"{% endif %}>
+<body{% if page.url and (page.url.indexOf("/nichlyst/") !== -1 or page.url.indexOf("/cemetery/") !== -1) %} data-world="night"{% endif %}>
   {#- Skip-link (TECH_STANDARDS §63): перший елемент — клавіатурна навігація
       відразу до вмісту, оминаючи шапку. Видимий лише при фокусі (layout.css). -#}
   <a class="skip-link" href="#main">{{ (strings[lang] | default(strings.uk) | default(strings)).nav.skip }}</a>
