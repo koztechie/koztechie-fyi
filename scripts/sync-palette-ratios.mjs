@@ -4,7 +4,8 @@ import { readThemeColors, renderPaletteRatioTable } from "./theme-colors.mjs";
 
 const colors = readThemeColors();
 const files = [
-  ["docs/design-system.md", "uk"],
+  // design-system.md (авторська редакція 2026-12-19): генерована таблиця
+  // ratios прибрана з документа — числа живуть у колофоні (маркери нижче).
   ["content/uk/pages/colophon.md", "uk"],
   ["content/en/pages/colophon.md", "en"],
 ];

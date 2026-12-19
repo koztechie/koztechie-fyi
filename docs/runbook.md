@@ -1,472 +1,607 @@
-# RUNBOOK: алгоритм при падінні (PLAN 164)
+# RUNBOOK: інциденти production koztechie.fyi
 
-**Мета:** за ≤ 5 хв визначити причину й усунути. Порядок — від найчастішого
-до рідкісного. Кожна гілка завершується **верифікацією** (розділ «Після будь-якої дії»).
+**Статус:** чинний операційний протокол.
 
-**Джерела:** `docs/deploy.md` (§6 верифікація, §7 відкат, §8 старий сервер),
-`docs/ARCHITECTURE.md` §9 та канонічні файли `netlify.toml`,
-`static/root/_headers`, `static/root/_redirects`.
+**Призначення:** за перші п'ять хвилин визначити, де саме виникла проблема: DNS, TLS, Netlify, production-збірка, контент або HTTP-заголовки. Це час на первинний тріаж, а не обіцянка, що будь-який інцидент можна усунути за п'ять хвилин.
+
+**Канонічний домен:** `https://koztechie.fyi/`.
+
+**Головне правило:** production публікує лише `.github/workflows/deploy.yml`. Локальний Netlify CLI, MCP, Netlify Git auto-deploy і ручне завантаження `dist/` не є альтернативними способами деплою.
 
 ---
 
-## −1. Ручний accessibility-аудит (не релізний гейт)
+## 1. Джерела істини
 
-Цей протокол допомагає окремо перевіряти роботу з клавіатурою, скринрідерами,
-масштабом і системними режимами. Непройдені або недоступні ручні перевірки
-**не блокують production deploy** і не позначаються як виконані. Для релізу
-обов'язкові статичні й вимірювальні перевірки з
-`.github/workflows/deploy.yml`: accessibility-матриця, Lighthouse, Pa11y/axe,
-HTML validation та перевірка цілісності build-артефакту. Фіксуй ручні
-результати тут, коли аудит фактично відбувся.
+Не копіюй конфігурацію з цього документа в інші файли. Цей runbook описує порядок дій; фактичний стан визначають репозиторій, workflow та production-відповіді.
 
-## −0. Production probes
+| Джерело | Що визначає |
+|---|---|
+| `.github/workflows/deploy.yml` | Єдиний production deploy, обов'язкові gate-и, post-deploy smoke й автоматичний rollback. |
+| `.github/workflows/qa.yml` | Щотижневі та щоденні production probes, окремі QA-запуски. |
+| `netlify.toml` | Конфігурація Netlify; `ignore = "exit 0"` вимикає незалежний Git auto-deploy. |
+| `static/root/_headers` | HTTP-заголовки, CSP, кешування та декларативні `X-Robots-Tag`. |
+| `static/root/_redirects` | Канонізація домену, постійні редиректи та правила маршрутів. Порядок правил має значення. |
+| `scripts/live-probe.mjs` | Повна перевірка production: sitemap, сторінки, canonical/hreflang, ресурси, спеціальні маршрути, Nu, email DNS та зовнішні посилання. |
+| `scripts/live-probe-light.mjs` | Легка production-перевірка сторінок, заголовків, provenance та CSS fingerprints. |
+| `scripts/rollback-production.mjs` | Автоматичне відновлення попереднього успішного production deploy після помилки post-deploy smoke. |
+| `scripts/a11y-matrix.mjs`, `scripts/reflow-check.mjs` | Автоматична перевірка доступності та інформаційний звіт про візуальний reflow. |
+| `docs/DECISIONS.md` | Чинні рішення та межі системи. |
+| `docs/STATE.md` | Оперативний стан і журнал інцидентів/змін. Це знімок, а не заміна конфігурації. |
 
-GitHub Actions запускає existing cron щопонеділка без production deploy:
+`docs/deploy.md` містить історію первинного підключення домену та старі інструкції. Не використовуй його історичні команди, IP-адреси чи описи провайдерів як актуальну конфігурацію. Якщо він суперечить workflow або поточним файлам, пріоритет мають репозиторій і цей розділ політики.
+
+**Зміна принципу:** старий план на 318 кроків, фаза C та «Брама 10» більше не є чинними операційними або релізними воротами. Поточна програма трансформації — 256 етапів; стан на 2026-12-19 — 80/256, наступний етап 081. Жоден історичний статус старого плану не замінює production gate-и.
+
+---
+
+## 2. Що робити в перші п'ять хвилин
+
+1. Визнач масштаб: не відкривається весь домен, одна сторінка, лише окремий ресурс чи лише одна мережа/пристрій.
+2. Перевір HTTP-відповідь звичайним запитом і напряму до IP через `curl --resolve`.
+3. Перевір останній GitHub Actions run та фактичний production commit через `/version.json` і `x-commit`.
+4. Вибери одну гілку тріажу нижче. Не змінюй DNS, TLS чи заголовки навмання.
+5. Після дії пройди обов'язкову верифікацію й зафіксуй інцидент у `docs/STATE.md`.
+
+Не запускай кілька взаємовиключних виправлень одночасно. Спочатку встанови причину, потім змінюй один шар.
+
+### Заборонені дії під час тріажу
+
+- Не запускай `netlify deploy`, `netlify deploy --prod`, MCP `deploy-site` або Netlify Drag-and-drop для production.
+- Не вимикай `ignore = "exit 0"` у `netlify.toml`.
+- Не змінюй NS, A/AAAA, ALIAS/ANAME чи CNAME без звірки з поточною панеллю DNS і останнім експортом зони.
+- Не повертай домен на історичні IP старого сервера.
+- Не змінюй CSP, HSTS або `X-Robots-Tag`, щоб просто прибрати помилку перевірки.
+- Не оновлюй screenshots/reference-файли, щоб замаскувати неочікувану різницю.
+- Не вставляй токени, Site ID, секрети або приватні DNS-експорти в публічні issue, коміти чи повідомлення.
+
+---
+
+## 3. Production deploy і автоматичні перевірки
+
+### 3.1. Єдиний шлях публікації
+
+`.github/workflows/deploy.yml` запускається:
+
+- після `push` у `main`;
+- вручну через `workflow_dispatch`, якщо обрано гілку `main`.
+
+Порядок незмінний:
+
+1. **Static QA.** Встановлення за lockfile, перевірка Node pin, determinism, build, `npm run qa:all`, розрахунок SHA-256 артефакту `dist/`.
+2. **Measured quality.** Перевірка того самого артефакту: Lighthouse desktop/mobile, accessibility matrix, Pa11y/axe, HTML validation і перевірка незмінності build-артефакту. Reflow screenshot-diff працює в advisory-режимі.
+3. **Deploy.** Workflow завантажує перевірений `dist/` і звіряє SHA-256 перед публікацією.
+4. **Post-deploy smoke.** Перевіряються production-сторінки, provenance, заголовки, редиректи, CSP та попередні CSS fingerprints.
+5. **Rollback.** Якщо саме post-deploy smoke завершується помилкою, workflow знаходить попередній `ready` production deploy, відновлює його через Netlify API й запускає повторний light smoke. Якщо відновлення або повторний smoke не проходить, workflow лишається failed і створює incident issue.
+6. **G-01.** Після smoke перевіряється DNS email-каналу та `security.txt`.
+
+`NETLIFY_AUTH_TOKEN` і `NETLIFY_SITE_ID` зберігаються тільки в GitHub Actions Secrets. Не використовуй їх локально й не проси автора надсилати їх у чат.
+
+**Важлива відмінність:** не кожен failed workflow означає, що production не оновився. Якщо впав `static` або `measured-quality`, deploy не запускається. Якщо впав post-deploy smoke, workflow намагається зробити rollback. Якщо після успішного smoke впав лише G-01, production уже може містити новий deploy: цей крок не є умовою автоматичного rollback. Перевір конкретний job і step, а не лише загальний статус run.
+
+Netlify Git auto-deploy вимкнений. Не намагайся виправити production шляхом підключення або повторного підключення Netlify Git deployment.
+
+### 3.2. Що дозволено запускати вручну
+
+Для нового релізу — push у `main` або `workflow_dispatch` у GitHub Actions із вибраною гілкою `main`. Workflow сам збирає, перевіряє та публікує артефакт.
+
+Для діагностики дозволено запускати read-only probes та локальні QA-команди. Вони не публікують production.
+
+**Не запускай локальний Netlify CLI для production**, навіть якщо в `scripts/tools/` встановлена його pinned-версія. CLI потрібен workflow та скрипту rollback, а не як альтернативний шлях деплою.
+
+---
+
+## 4. Production probes
+
+У `.github/workflows/qa.yml` є два розклади. Час у cron — UTC.
+
+| Розклад | Перевірка | Публікує production |
+|---|---|---|
+| Щопонеділка, `06:17 UTC` | Повний QA та `npm run live-probe` | Ні |
+| Щодня, `06:37 UTC` | `npm run live-probe:light` | Ні |
+
+Workflow також можна запустити вручну для діагностики. Сам probe не виконує deploy, не змінює контент і не оновлює screenshot baseline.
+
+### 4.1. Легка production-перевірка
 
 ```bash
+npm run live-probe:light
+```
+
+Скрипт перевіряє основні HTML-маршрути українською й англійською, ключові HTTP-заголовки, `/version.json`, відповідність `x-commit`, CSS fingerprints і службовий `security.txt`. Це перша перевірка після підозри на невдалий реліз або проблему з кешем.
+
+### 4.2. Повна production-перевірка
+
+Запускай із чистого checkout, коли потрібна повна діагностика. Потрібні залежності root і QA tools з lockfile, ImageMagick/librsvg для build та Chromium для Playwright.
+
+```bash
+npm ci --ignore-scripts
+(cd scripts/tools && npm ci --ignore-scripts)
+npx --prefix scripts/tools playwright install chromium
 npm run build
 npm run live-probe
 ```
 
-`live-probe.mjs` перевіряє sitemap-сторінки, special paths і заголовки, після
-чого запускає `a11y-matrix.mjs` проти `https://koztechie.fyi`. Матриця бере
-URL із production sitemap і додає `/404.html`, `/en/404.html` та всі локально
-згенеровані noindex stubs,
-щоб перевірити їхній production-відповідник. Playwright bypass CSP діє лише в
-тестовому контексті; сам production CSP перевіряється окремим header-гейтом.
+У CI середовище та системні пакети встановлюються workflow-ом. На локальній машині відсутні системні інструменти можуть зупинити build ще до probe; це не є доказом недоступності production.
 
-Далі probe запускає production-aware external linkcheck у strict-режимі:
+Повний `live-probe` перевіряє:
+
+- відповідність `sitemap.xml` і `/pages.json`;
+- HTTP 200 для публічних сторінок із sitemap;
+- canonical, взаємні `hreflang`, CSS URL і fingerprinted assets;
+- CSP, HSTS та `X-Content-Type-Options`;
+- OG-зображення, favicon, web manifest і `security.txt`;
+- NICHLYST, RSS, локалізовані 404 та очікуваний статус вигаданого URL;
+- W3C Nu на п'яти сторінках;
+- email DNS gate;
+- accessibility matrix на локально зібраному `dist/`;
+- зовнішні посилання, витягнуті з production HTML.
+
+**Не плутай джерело сторінок і місце виконання accessibility matrix.** У штатному `npm run live-probe` матриця запускається на локальному `dist/`, а не на production. Для окремої перевірки production можна запустити remote-режим:
 
 ```bash
-LINKCHECK_ORIGIN=https://koztechie.fyi node scripts/external-linkcheck.mjs --strict
+A11Y_MATRIX_ORIGIN=https://koztechie.fyi node scripts/a11y-matrix.mjs
 ```
 
-У probe `LINKCHECK_ORIGIN` вказує на production origin. Перевірка читає HTML
-із sitemap, `/404.html` і stubs, тому CDN-відповідь та зовнішні посилання
-перевіряються без використання локального `dist` як джерела сторінок. Probe
-не виконує `netlify deploy`, не змінює baseline і не оновлює контент.
+Remote-режим читає production sitemap, додає обидві 404-сторінки та локально знайдені noindex stubs. Він вимагає зібраного `dist/`, встановлених QA tools і Chromium. У Playwright `bypassCSP` використовується лише в тестовому контексті; окремий live header gate продовжує перевіряти фактичний production CSP.
 
-Повний понеділковий probe додатково виконує W3C Nu-перевірку п’яти
-production-сторінок через `validator.w3.org/nu/?doc=<url>&out=json`. HTTP 429
-повторюється до двох разів із `Retry-After` або зростаючою паузою; якщо сервіс
-і далі недоступний, Nu залишається advisory, а тіло вже отриманого production
-HTML перевіряється локальним `html-validate`. Недоступність Nu не маскує
-помилки локальної перевірки. Якщо Nu доступний, його повідомлення `type: error`
-залишаються помилкою probe.
+### 4.3. W3C Nu і зовнішні посилання
 
-Щоб перевірити fallback без навмисного навантаження на зовнішній валідатор:
+Nu перевіряє п'ять production-сторінок. Після першої спроби HTTP 429 повторюється ще максимум двічі. Використовується `Retry-After`, якщо він є; інакше — зростаюча пауза.
+
+Якщо Nu недоступний або повертає 429 після повторів, це advisory. Збережене тіло відповідної production HTML-сторінки передається локальному `html-validate`. Помилка локальної перевірки блокує probe. Якщо Nu доступний і повертає повідомлення `type: error`, це також помилка probe.
+
+Fallback можна перевірити без додаткових запитів до зовнішнього валідатора:
 
 ```bash
 LIVE_PROBE_NU_SIMULATE_429=1 npm run live-probe
 ```
 
-Очікуваний результат — три simulated 429 на кожній із п’яти сторінок,
-п’ять успішних `html-validate` перевірок і загальний успіх probe.
+Очікування: по три simulated 429 на кожну з п'яти сторінок, п'ять локальних `html-validate` перевірок і загальний успіх probe, якщо решта перевірок зелені.
+
+Зовнішні посилання у штатному `live-probe` перевіряються в non-strict режимі: відмова стороннього сайту фіксується як soft/advisory і сама по собі не повинна блокувати production deploy.
+
+Окрема сувора діагностика доступності зовнішніх посилань:
+
+```bash
+LINKCHECK_ORIGIN=https://koztechie.fyi node scripts/external-linkcheck.mjs --strict
+```
+
+Це додаткова перевірка, а не тотожний режим штатного `live-probe`. Вона може завершитися помилкою через зовнішній сайт або мережевий збій, навіть коли сам `koztechie.fyi` працює нормально.
+
+---
+
+## 5. Ручний accessibility-аудит
+
+Ручний аудит assistive technology — окрема робота, не production release gate. Його відсутність або статус `BLOCKED` не скасовує автоматичні gate-и й не є самостійною підставою затримувати deploy. Водночас виявлений конкретний дефект треба зареєструвати, оцінити та виправити за звичайним процесом.
+
+Не заявляй повну відповідність WCAG лише на підставі Lighthouse, axe або accessibility matrix. Автоматичні тести не перевіряють усі реальні сценарії використання.
 
 ### Клавіатура
 
-- [ ] На `home`, `nichlyst`, `colophon`, `poem`, `blog` натиснути `Tab` від
-  початку до кінця документа: фокус рухається в логічному порядку, кожна ціль
-  досяжна один раз.
-- [ ] Пройти той самий цикл через `Shift+Tab`: порядок зворотний, фокус не
-  зникає й не потрапляє за межі viewport.
-- [ ] Перший `Tab` фокусується на skip-link; `Enter` переводить фокус на
-  `<main id="main" tabindex="-1">`; наступний `Tab` іде в перший елемент
-  контенту.
-- [ ] Перевірити видиме кільце фокуса на skip-link, навігації, перемикачі
-  мови, посиланнях архіву, пагінації, таблиці, `pre` і футері.
-- [ ] На тач-емуляції не залишається залиплого hover-стану; `:active` не
-  змінює ширину тексту.
+- [ ] Перевір представницькі сторінки з поточного sitemap: головну, індекс, довгий матеріал, сторінку проєкту/кейсу, довідкову сторінку та 404. Для наявних перекладів перевір обидві мовні версії.
+- [ ] Пройди всі інтерактивні елементи через `Tab` і `Shift+Tab`. Порядок логічний; фокус не зникає, не застрягає і не виходить за межі viewport.
+- [ ] Перший `Tab` відкриває skip-link; `Enter` переводить фокус до основного вмісту.
+- [ ] Перевір видимий фокус на skip-link, навігації, мовному перемикачі, посиланнях, пагінації, таблицях, `pre` та елементах підвалу.
+- [ ] Перевір, що жоден стан не залежить лише від hover. На touch-пристрої немає залиплого hover, а `:active` не ламає геометрію тексту.
 
 ### Скринрідери
 
-- [ ] **NVDA + Firefox:** пройти заголовки (`H`), лендмарки/регіони
-  (`D`/landmarks), таблиці (`T`) і попередження `role="note"` на кожній із
-  п'яти контрольних сторінок.
-- [ ] **VoiceOver + Safari:** повторити обхід заголовків, лендмарків,
-  таблиць і попереджень; перевірити, що декоративні `·` та тире не створюють
-  зайвих озвучених вузлів.
-- [ ] Таблиця колофона оголошується таблицею, її заголовки зчитуються, а
-  горизонтальний скрол доступний із клавіатури.
-- [ ] `pre` оголошується як окрема фокусована область; текст коду не
-  дублюється.
+- [ ] NVDA + Firefox: структура заголовків, landmarks, посилання, таблиці та попередження.
+- [ ] VoiceOver + Safari: ті самі структури й порядок читання; декоративні символи не створюють зайвого шуму.
+- [ ] Таблиці мають зрозумілі заголовки колонок; локальна горизонтальна прокрутка доступна з клавіатури.
+- [ ] Код у `pre` не дублюється під час озвучення; область прокрутки має зрозумілу назву, якщо це потрібно для взаємодії.
 
 ### Масштаб і системні режими
 
-- [ ] За `200%` zoom перевірити ті самі п'ять сторінок: немає обрізаного
-  тексту, горизонтального скролу сторінки чи втрати контенту; таблиці
-  скроляться локально.
-- [ ] Увімкнути **Windows High Contrast / forced-colors**: текст, межі,
-  посилання й кільце фокуса залишаються видимими; інформація не передається
-  лише кольором.
-- [ ] Увімкнути `prefers-contrast: more`: текст, межі та фокус мають
-  достатній контраст, layout не ламається.
-- [ ] Увімкнути `prefers-reduced-motion`: немає помітних анімацій або плавного
-  прокручування.
+- [ ] За 200% zoom немає обрізаного тексту, втрати вмісту або горизонтального прокручування всієї сторінки. Локальні таблиці й блоки коду можуть прокручуватися у власних контейнерах.
+- [ ] У Windows High Contrast / `forced-colors` залишаються видимими текст, межі, посилання та фокус.
+- [ ] За `prefers-contrast: more` ієрархія та контраст не руйнуються.
+- [ ] За `prefers-reduced-motion` немає руху, необхідного для розуміння сторінки; непотрібні переходи вимкнені.
 
 ### Запис ручного аудиту
 
 ```text
-Дата/реліз:
-Сторінки:
+Дата / commit:
+ОС і версія:
+Браузер і версія:
+Перевірені маршрути:
+Клавіатура:
 NVDA + Firefox:
 VoiceOver + Safari:
 200% zoom:
 forced-colors:
 prefers-contrast:
 prefers-reduced-motion:
-Результат: PASS / BLOCKED
-Незакриті дефекти:
+Статус: PASS / PARTIAL / BLOCKED
+Дефекти та посилання на issue:
 ```
 
-**Правило публікації:** ручний аудит ведеться окремо від релізу. Залишай
-недоступні перевірки позначеними `BLOCKED`/`PARTIAL`; не підміняй ними
-автоматичні гейти й не заявляй повну відповідність WCAG. Якщо аудит виявить
-конкретний дефект, зареєструй і виправ його. Відсутність фізичного пристрою чи
-assistive technology сама по собі не затримує production deploy.
+Позначай `PASS` лише те, що фактично перевірив. Якщо немає пристрою, браузера або AT — став `BLOCKED`, а не вигадуй результат. Автоматична matrix і ручний аудит мають окремі записи.
 
-### P5 — статус закриття БРАМИ 10
+### Що перевіряє автоматична accessibility matrix
 
-Цей перелік визначає лише формальний вихід із Фази C, а не дозвіл на production
-deploy. Не називай БРАМУ 10 закритою, доки не виконано обидва докази:
+`a11y-matrix.mjs` запускає axe-core на всіх HTML-файлах локального `dist/` у семи режимах: default, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-motion`, reflow 320 px, zoom 200% і text spacing. Вона також перевіряє overflow, видимість фокуса та окремий контракт головної. Під час CI ця matrix є blocking gate.
 
-1. D-01…D-10 на throwaway-гілці з ненульовим результатом відповідного gate;
-2. відновлення з нуля за `docs/recovery.md` із фактичним Netlify DNS.
-
-Автоматичні build, QA, determinism і live-probe фіксуй окремо. Їхній зелений
-результат не перетворює ручні `BLOCKED` на `PASS`; незавершений ручний AT-аудит
-не є умовою production deploy або виходу з Фази C.
+Це перевірка реалізації на конкретній збірці, а не сертифікація сайту чи заміна ручної взаємодії з NVDA/VoiceOver.
 
 ---
 
-## 0. Кеш рідкозмінних ресурсів
+## 6. Reflow references: діагностичний звіт
 
-`/nichlyst/*` і favicon-іконки кешуються на 7 днів. Fingerprinted CSS
-оновлюється новим URL автоматично, але іконки мають стабільні імена.
+Reflow screenshot-diff — advisory visual artifact. У CI `REFLOW_ADVISORY=1` означає, що відмінності зображення самі по собі не блокують measured-quality і production deploy. Помилки запуску Playwright, відсутні обов'язкові reference-файли або інші помилки інструментів не стають advisory лише через цей прапорець.
 
-Якщо змінюються favicon, `apple-touch-icon.png` або токени, що впливають на
-зображення NICHLYST, перед релізом виконай ручний purge CDN/Netlify або
-перейменуй ресурс і всі посилання на нього. Не покладайся на старий кеш після
-візуальної зміни. Після деплою перевір `Cache-Control` через live-probe.
+Поточна матриця `reflow-check.mjs` охоплює 19 маршрутів і три ширини viewport: 320, 768 та 1440 px. Для порівняння використовується ImageMagick `compare -fuzz 2% -metric AE`; поріг відмінних пікселів — 0,1%. Для архетипів без baseline створюється screenshot для огляду, а не автоматичний verdict.
 
----
+Канонічне середовище screenshot references — GitHub Actions `ubuntu-24.04`. Результати залежать від браузера, fontconfig, freetype та raster-бібліотек. Не оновлюй baseline на довільній локальній машині.
 
-## 0а. Reflow references і tolerance (інформаційний звіт)
-
-Reflow — інформаційний screenshot-звіт, а не релізний гейт. У CI
-`REFLOW_ADVISORY=1` зберігає знімки й diff-artifacts, але відмінності від
-reference не провалюють перевірку чи production deploy. Помилки запуску
-браузера/інструментів лишаються помилками. Локальний запуск без прапорця
-зберігає строгий режим для діагностики. Порівняння використовує ImageMagick
-`compare -fuzz 2% -metric AE` з порогом `0,1%` пікселів.
-
-Канонічне середовище references — GitHub Actions `ubuntu-24.04`; fontconfig,
-freetype та raster-бібліотеки впливають на пікселі. Оновлення reference після
-навмисної зміни дизайну — необов'язкова робота для чистоти звіту, не передумова
-релізу.
-
-Якщо потрібен чистий screenshot baseline після навмисної зміни layout або
-стилів, онови його на `ubuntu-24.04` runner:
+Оновлення references потрібне лише після навмисної зміни дизайну та ручного перегляду всіх нових зображень. Команда замінює baseline; не запускай її для звичайної перевірки.
 
 ```bash
 npm run build
-python3 -m http.server 4173 --directory dist &
+python3 -m http.server 4173 --directory dist >/tmp/koztechie-reflow-server.log 2>&1 &
+SERVER_PID=$!
+
 UPDATE_SCREENSHOTS=1 node scripts/reflow-check.mjs
-git add test-references
-git commit -m "test: re-baseline screenshots"
+
+kill "$SERVER_PID" 2>/dev/null || true
+
+git diff -- test-references
+```
+
+Запускай це на канонічному `ubuntu-24.04` runner із QA tools та ImageMagick, уже встановленими за lock/config. Перед commit переглянь кожен файл у `test-references/`. Потім зроби звичайний advisory-запуск без `UPDATE_SCREENSHOTS`:
+
+```bash
+python3 -m http.server 4173 --directory dist >/tmp/koztechie-reflow-server.log 2>&1 &
+SERVER_PID=$!
 REFLOW_ADVISORY=1 node scripts/reflow-check.mjs
+kill "$SERVER_PID" 2>/dev/null || true
 ```
 
-Не використовуй `UPDATE_SCREENSHOTS=1` для звичайної перевірки: він замінює
-references поточними знімками. Перед commit переглянь усі зміни в
-`test-references/` і `docs/reference/`; фінальний advisory-запуск виконуй без
-прапорця. Після міграції runner-а перенось лише CI-знімки з цільової ОС:
-OG — `dist/og/`, favicon — raster output з `rsvg-convert`, reflow —
-`qa-artifacts/reflow/*.png`. Reflow diff лишається діагностичним; не вимагай
-`AE=0` для reflow перед релізом.
+Коміть тільки свідомо переглянуті references. Не додавай до цього commit `qa-artifacts/`, тимчасові screenshot-и або довільні файли з локального середовища. Поточні результати зберігаються в `qa-artifacts/reflow/`.
 
 ---
 
-## 0б. Оновлення locked QA tools
+## 7. Locked QA tools і оновлення залежностей
 
-Щомісячний Dependabot має три цілі: `/scripts/tools`, root `/` і GitHub
-Actions. Для кожної цілі відкривається не більше одного PR; root
-`package.json` зберігає exact-залежність `@11ty/eleventy` через
-`versioning-strategy: increase`. G-02 у QA запускає
-`npm run dependabot:validate` і відхиляє `day` у місячному розкладі.
+QA tools встановлюються окремо в `scripts/tools/`. Їхні точні версії та lockfile — частина відтворюваного середовища.
 
-Перед bump зафіксуй причину й цільову версію в зміні. Оновлення QA tools
-проходять обов'язкову a11y-матрицю; reflow лишається інформаційним звітом.
-Root bump проходить повний build і check.
-Порядок не переставляй:
+На момент перевірки репозиторій закріплює `netlify-cli` на `27.20.0` у `scripts/tools/package.json` і lockfile. Не підміняй цей pin глобальною інсталяцією або `npx` без локального lockfile. Upstream-релізи можуть виходити частіше за оновлення репозиторію; це не причина мовчки змінювати версію в runbook.
+
+Станом на 2026-12-19 upstream Netlify CLI має реліз `27.31.0` від 2026-12-17. У репозиторії залишається pin `27.20.0`; оновлення має пройти окремий reviewed PR, а не ручну зміну під час інциденту. Див. [Netlify CLI releases](https://github.com/netlify/cli/releases) та [пакет netlify-cli](https://www.npmjs.com/package/netlify-cli).
+
+Перед оновленням:
+
+1. Перевір Dependabot PR і причину bump.
+2. Оновлюй точні версії в `scripts/tools/package.json`; не видаляй lockfile.
+3. Перевір, що `npm ci --ignore-scripts` проходить.
+4. Пройди build, `npm run qa:all`, Lighthouse desktop/mobile, accessibility matrix, Pa11y/axe, HTML validation та advisory reflow.
+5. Не коміть `node_modules/`, `dist/` або тимчасові browser-файли.
+
+Приклад локального встановлення вже зафіксованих залежностей:
 
 ```bash
-cd scripts/tools
-npm install --save-exact playwright@<version> axe-core@<version> \
-  @lhci/cli@<version> html-validate@<version> pa11y-ci@<version>
 npm ci --ignore-scripts
-npx playwright install --with-deps chromium
-cd ../..
-
-npm run build
-npm run check
-python3 -m http.server 4173 --directory dist &
-A11Y_MATRIX_USE_EXISTING_SERVER=1 node scripts/a11y-matrix.mjs
-UPDATE_SCREENSHOTS=1 node scripts/reflow-check.mjs
-git add scripts/tools/package.json scripts/tools/package-lock.json test-references
-git commit -m "qa: bump locked accessibility tools"
-node scripts/reflow-check.mjs
+(cd scripts/tools && npm ci --ignore-scripts)
+npx --prefix scripts/tools playwright install chromium
 ```
 
-Після push дочекайся CI: a11y-матриця має пройти до reflow, а mobile і desktop
-Lighthouse мають завершитися успішно. Не видаляй старий lockfile, не запускай
-`npm update` без explicit версій і не коміть `node_modules/`.
+Не запускай `npm update` для всього дерева. Не встановлюй `netlify-cli@latest` глобально. Production deploy та rollback мають використовувати лише locked CLI, який уже описаний у workflow і `scripts/rollback-production.mjs`.
 
 ---
 
-## 0в. Determinism epoch
+## 8. Determinism epoch
 
-У CI `SOURCE_DATE_EPOCH` дорівнює Unix timestamp останнього commit:
+Для локальної перевірки використовуй timestamp останнього commit, а не поточний час:
 
 ```bash
 export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
 npm run check:determinism
 ```
 
-Не підставляй поточний час і не фіксуй epoch вручну в source-файлах. Це робить
-build повторюваним для одного commit і змінює build date лише разом із commit.
-Після зміни lockfile, content, templates або build-скриптів повтори
-`check:determinism` у чистому робочому дереві.
+Workflow встановлює `SOURCE_DATE_EPOCH` автоматично з commit timestamp. Не підставляй довільне значення й не записуй epoch у source-файли.
+
+Після змін lockfile, контенту, шаблонів або build-скриптів запускай determinism у чистому робочому дереві. Якщо робоче дерево змінене, спочатку з'ясуй, який саме commit і який набір змін перевіряєш.
 
 ---
 
-## 0г. Deploy path
+## 9. Кешування й оновлення ресурсів
 
-Єдиний production deploy виконує `.github/workflows/deploy.yml` після
-успішних jobs `static` і `measured-quality`. Netlify Git auto-deploy вимкнений
-через `ignore = "exit 0"` у `netlify.toml`; не публікуй зміни через Netlify Git.
+Поточні правила кешування визначаються `static/root/_headers`:
 
-Workflow запускається на `push` у `main` або вручну. Deploy-job отримує
-`dist/` як artifact і виконує:
-
-```bash
-npx netlify-cli deploy --prod --dir=dist
-```
-
-Автор зберігає в GitHub Actions Secrets:
-`NETLIFY_AUTH_TOKEN` і `NETLIFY_SITE_ID`.
-
-Не обходь `static` або `measured-quality`. Якщо будь-який gate падає,
-`deploy` має статус skipped і production не змінюється.
-
----
-
-## 0. Тріаж DNS/HTTPS (3 хвилини)
-
-```bash
-# 1. Делегування та A-відповідь:
-dig NS koztechie.fyi +noall +answer
-dig +short A koztechie.fyi
-# 2. Прямий HTTPS через одну з отриманих A-адрес, без DNS-резолву curl:
-IP="$(dig +short A koztechie.fyi | head -n1)"
-curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -3
-# 3. Звичайний запит після перевірки напряму:
-curl -sI -m 10 https://koztechie.fyi/ | head -3
-```
-
-| Симптом | Гілка |
+| Ресурс | Політика |
 |---|---|
-| `dig NS` не повертає Netlify DNS `*.p07.nsone.net`, A немає або A не відповідає активній цілі зони Netlify | **A. DNS** |
-| Прямий запит через `curl --resolve` відповідає `200`, а звичайний запит — ні | **A. DNS / кеш резолвера** |
-| A відповідає активній Netlify-цілі, але `curl --resolve` не проходить з'єднання/сертифікат | **B. HTTPS / Netlify endpoint** |
-| Канонічний домен і кожна перевірена A-адреса не відповідають | **E. Netlify / endpoint** |
-| Сайт відповідає, але впали заголовки (нема CSP/HSTS/`noai`) | **D. Заголовки** |
+| HTML, включно з головною та NICHLYST HTML | `max-age=0, must-revalidate` |
+| `/styles/*` | `max-age=31536000, immutable`; URL містить fingerprint |
+| `/nichlyst/*.webp` і `/nichlyst/*.png` | `max-age=604800, stale-while-revalidate=86400` |
+| `/favicon.svg`, `/favicon.ico`, `/apple-touch-icon.png` | `max-age=604800` |
+| `/og/*` | `max-age=86400` |
 
----
+CSS має новий URL після зміни вмісту, тому старий immutable-файл не потрібно перевидавати під тим самим ім'ям. Для NICHLYST-зображення та favicon використовуй нове ім'я файлу й онови всі посилання, коли змінюється сам файл. Не покладайся на query-параметр як єдиний cache-buster.
 
-## A. DNS: не резолвиться або старі IP
-
-**Еталон:** авторитетні NS — Netlify DNS (`*.p07.nsone.net`). Apex A-відповідь
-географічно залежить від резолвера; не звіряй її з фіксованим списком IP.
-Перевір, що apex-запис у зоні Netlify DNS налаштований на поточний Netlify
-endpoint, і що запит до кожної отриманої A-адреси проходить через
-`curl --resolve` та повертає HTTP 200.
-
-1. Перевір NS і A:
-   ```bash
-   dig NS koztechie.fyi +noall +answer
-   dig A koztechie.fyi +noall +answer
-   ```
-2. Звір NS з Netlify DNS (`dns1.p07.nsone.net.` … `dns4.p07.nsone.net.`).
-   Якщо делегування інше — зупинися й виправ його у реєстратора за актуальними
-   NS з панелі Netlify; не створюй DNS-зону в Spaceship.
-3. У панелі Netlify DNS перевір apex-запис і його ціль. Не підставляй
-   запам'ятовані A-IP; вони можуть відрізнятися за регіоном.
-4. Для кожної відповіді A перевір домен без DNS-залежності:
-   ```bash
-   for IP in $(dig +short A koztechie.fyi); do
-     curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -1
-   done
-   ```
-   Очікувано: кожен запит повертає HTTP 200. Після поширення DNS звичайний
-   `curl -sI https://koztechie.fyi/` також має повернути 200.
-5. Далі — розділ «Після будь-якої дії».
-
-**Довідка для відкату DNS:** історичний openresty-сервер описано в
-`deploy.md` §8; він вимкнений і не є чинним DNS-еталоном.
-
----
-
-## B. HTTPS: DNS ок, але сертифікат/з'єднання
-
-1. Хто відповідає: `curl -sI http://koztechie.fyi/` → має бути
-   `301 Location: https://koztechie.fyi/` від `Server: Netlify`.
-   Якщо `Server: openresty` — див. гілку A (DNS дивиться не туди).
-2. Статус сертифіката: панель Netlify → проєкт `koztechie` → Domain
-   management → `koztechie.fyi` → статус сертифіката. Після зміни DNS
-   Let's Encrypt видає до ~10 хв (перевірено 2026-11-07), повний цикл — до 24 год.
-3. Force HTTPS має бути увімкнений (Domain management → HTTPS).
-4. Полінг:
-   ```bash
-   for i in $(seq 1 20); do curl -sI -m 8 https://koztechie.fyi/ | head -1 && break; sleep 30; done
-   ```
-5. Далі — «Після будь-якої дії».
-
----
-
-## C. Контент не той / 404 на всьому / старий деплой
-
-1. Порівняти еталон і живе:
-   ```bash
-   grep -o "<h1[^>]*>[^<]*</h1>" dist/index.html   # локальний еталон
-   curl -s https://koztechie.fyi/ | grep -o "<h1[^>]*>[^<]*</h1>"   # живе
-   ```
-2. Стан деплоїв: панель Netlify → Deploys (або ШІ:
-   `netlify-deploy-services-reader.get-deploy`).
-3. **Відкат** — розділ «Відкат деплою» нижче.
-4. Якщо відкату нема з чого — свіжий деплой: ШІ через MCP
-   `deploy-site` з `deployDirectory` = **корінь репо** (не `dist`! — у `dist`
-   немає `package.json`, збірка впаде), або локально:
-   `npm ci --ignore-scripts && npm run build && npm run check` → панель
-   Netlify → Deploys → Drag and drop (`dist/`).
-
----
-
-## D. Заголовки впали (нема CSP/HSTS/`noai`)
-
-1. Діагностика:
-   ```bash
-   curl -sI https://koztechie.fyi/ | grep -iE "content-security|strict-transport"
-   curl -sI https://koztechie.fyi/poetry/ | grep -i x-robots-tag   # → noai, noimageai
-   ```
-2. Локальне джерело — `static/root/_headers` (канон: `ARCHITECTURE` §9):
-   секція `/*` (безпека, крок160) + чотири ШІ-секції (крок122).
-   Перевірка: `npm run check` (розділ 7и).
-3. Якщо файл цілий, а live пустий — деплой не застосував `_headers`:
-   див. лог деплою, «header rules processed» має бути **5**.
-4. Далі — «Після будь-якої дії».
-
----
-
-## E. Повна недоступність (лежить сам Netlify)
-
-1. Статус: <https://www.netlifystatus.com/> (історія інцидентів).
-2. Панель Netlify → Deploys: чи є `ready`-деплой (якщо панель теж недоступна —
-   чекати status page, рішень нема).
-3. Дзеркало `koztechie.netlify.app` перенаправляє на канонічний `.fyi` і не є
-   резервним вузлом. Для перевірки Netlify endpoint без DNS-залежності див. A:
-   виконай `curl --resolve` для кожної отриманої A-адреси.
-4. Після завершення інциденту — «Після будь-якої дії».
-
----
-
-## Відкат деплою (крок за кроком)
-
-1. Знайди останні деплої сайту:
-   ```bash
-   : "${NETLIFY_SITE_ID:?Задай ID сайту Netlify}"
-   netlify api listSiteDeploys \
-     --data '{ "site_id": "'"$NETLIFY_SITE_ID"'", "per_page": 10 }'
-   ```
-   Вибери останній відомий добрий production deploy: `state` має бути
-   `ready`, `context` — `production`. Збережи його `id` як `DEPLOY_ID`.
-2. Віднови його офіційним API-методом:
-   ```bash
-   : "${DEPLOY_ID:?Задай ID відомого доброго deploy}"
-   netlify api restoreSiteDeploy \
-     --data '{ "site_id": "'"$NETLIFY_SITE_ID"'", "deploy_id": "'"$DEPLOY_ID"'" }'
-   ```
-   `netlify deploy:restore` і `netlify deploy:list` не існують у Netlify CLI
-   27.20.0; `restoreSiteDeploy` — канонічний метод відновлення. Для списку
-   використано `listSiteDeploys`, бо команда `deploy:list` у цій версії CLI
-   відсутня.
-3. Або зроби `git revert` проблемного commit і дозволь workflow
-   виконати повний build та обидва QA-gates перед повторним deploy.
-4. Перевір production за розділом «Після будь-якої дії».
-5. **Заборонено** видаляти погані деплої до повної верифікації — вони
-   потрібні як доказ для діагностики.
-
-`deploy.yml` запускає `live-probe:light` одразу після production deploy. Якщо
-smoke завершується помилкою, workflow бере ID щойно створеного deploy із
-`deploy --json`, знаходить через `netlify api listSiteDeploys` попередній
-`ready` production deploy і викликає `restoreSiteDeploy`. Після відновлення
-запускається той самий live-smoke з `LIVE_PROBE_ALLOW_LEGACY_PROVENANCE=1`:
-це дозволяє пропустити provenance лише коли старий deploy повертає 404 на
-`/version.json` і очікуваний SHA не заданий. Усі перевірки сторінок, заголовків,
-CSS, redirects і canonical mirror лишаються обов’язковими; невалідний JSON чи
-інший HTTP-статус не ігнорується. Звичайний post-deploy smoke не має цього
-прапорця та вимагає збіг `EXPECTED_COMMIT_SHA`, `version.json` і `x-commit`.
-Якщо попереднього deploy немає або повторний smoke не проходить, workflow
-лишається failed: перевір стан вручну за цим розділом; не запускай сліпий
-повторний deploy.
-
----
-
-## Після будь-якої дії (обов'язкова верифікація)
-
-Повний чек-лист із очікуваними відповідями: **`docs/deploy.md` §6**.
-Мінімум — перевірити делегування, HTTP напряму до отриманої A-адреси та
-звичайний production-запит:
+Не запускай purge CDN навмання. Спочатку перевір фактичний `Cache-Control`, URL ресурсу та те, чи в HTML справді з'явилося нове ім'я.
 
 ```bash
-dig NS koztechie.fyi +noall +answer                       # → dns*.p07.nsone.net
-dig +short A koztechie.fyi                                # геозалежні A; звіряти з Netlify DNS
-IP="$(dig +short A koztechie.fyi | head -n1)"
-curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -1
-curl -sI https://koztechie.fyi/ | head -1                 # → HTTP/2 200
-curl -s https://koztechie.fyi/ | grep -o "<h1[^>]*>[^<]*</h1>"  # → актуальний h1
+curl -sSI https://koztechie.fyi/ | grep -i '^cache-control:'
+curl -sSI https://koztechie.fyi/favicon.svg | grep -i '^cache-control:'
+curl -sSI https://koztechie.fyi/nichlyst/logo.webp | grep -i '^cache-control:'
 ```
 
-Плюс браузерний обхід (`environment.md §4`): головна, мовний перемикач,
-`/blog/`, `/poetry/`, 404.
+Після релізу light smoke перевіряє HTML cache policy, а повний live probe перевіряє favicon, OG та спеціальні статичні ресурси.
 
 ---
 
-## Ролі: що робить ШІ, що — автор
+## 10. Первинний тріаж DNS і HTTPS
+
+Цей блок лише читає DNS і перевіряє HTTP. Він нічого не змінює у реєстратора або Netlify.
+
+```bash
+HOST=koztechie.fyi
+
+# Делегування й адреси, які зараз повертає resolver.
+dig NS "$HOST" +noall +answer
+dig A "$HOST" +noall +answer
+dig AAAA "$HOST" +noall +answer
+
+# Звичайна production-відповідь.
+curl -sS -o /dev/null -w 'HTTP %{http_code}\n' \
+  --connect-timeout 5 --max-time 15 "https://$HOST/"
+
+# Перевірка кожної IPv4-адреси без DNS-резолву curl.
+for IP in $(dig +short A "$HOST"); do
+  printf '%s ' "$IP"
+  curl -sS -o /dev/null -w 'HTTP %{http_code}\n' \
+    --connect-timeout 5 --max-time 15 \
+    --resolve "$HOST:443:$IP" "https://$HOST/" || true
+done
+```
+
+Для перевірки NS порівнюй відповідь `dig` із переліком nameserver-ів, який зараз показує панель Netlify для цього домену. Не вважай `*.p07.nsone.net` універсальним еталоном для всіх доменів: Netlify призначає nameserver-и для конкретного домену, і перелік треба брати з панелі. Див. [Netlify name servers](https://docs.netlify.com/manage/domains/configure-domains/netlify-name-servers/).
+
+| Симптом | Ймовірна гілка |
+|---|---|
+| NS не збігаються з активним делегуванням у панелі, A/AAAA відсутні або вказують не на поточну ціль | **A. DNS** |
+| `curl --resolve` повертає 200, звичайний запит — ні | **A. DNS / кеш resolver-а / локальна мережа** |
+| DNS-відповідь є, але прямий HTTPS не проходить TLS або з'єднання | **B. HTTPS / endpoint Netlify** |
+| HTTP 200 є, але віддається неправильний контент чи старий `x-commit` | **C. Deploy / content** |
+| Сторінки відкриваються, але відсутні потрібні HTTP-заголовки | **D. Headers** |
+| Прямі й звичайні запити не проходять, а статус Netlify повідомляє про інцидент | **E. Netlify** |
+
+Не звіряй A-записи з історичним статичним списком IP. Відповіді можуть залежати від DNS-конфігурації та платформи. Перевіряй поточну ціль у панелі Netlify і всі записи активної DNS-зони.
+
+---
+
+## A. DNS: домен не резолвиться або резолвиться не туди
+
+1. Перевір `NS`, `A` та `AAAA` командами з розділу 10.
+2. У Netlify відкрий сторінку домену й звір точний перелік nameserver-ів та цільові записи. У реєстратора перевір, що домен делегований саме на чинні NS.
+3. Перевір apex і `www`: тип запису та ціль мають відповідати поточній схемі в DNS-панелі. Не підставляй старі A-IP, не створюй записи за пам'яттю.
+4. Якщо прямий запит через `curl --resolve` повертає 200, а звичайний запит ні, перевір інші resolver-и:
+   ```bash
+   dig @1.1.1.1 A koztechie.fyi +noall +answer
+   dig @8.8.8.8 A koztechie.fyi +noall +answer
+   ```
+   Розбіжність може бути кешем resolver-а або локальної мережі. Не змінюй записи повторно лише через одну застарілу відповідь.
+5. Якщо делегування справді неправильне, автор відновлює його за останнім експортом DNS-зони та значеннями з поточної панелі Netlify. Не використовуй попередній експорт як джерело актуальних IP без звірки.
+6. Після зміни повтори весь розділ 10, а потім розділ 15.
+
+**Хто змінює DNS:** тільки автор у реєстратора або DNS-панелі. ШІ може прочитати результати `dig`, зіставити їх із документацією та підготувати точний перелік розбіжностей, але не змінює NS чи DNS-записи під час інциденту.
+
+---
+
+## B. HTTPS: DNS відповідає, але TLS або з'єднання не працює
+
+1. Перевір HTTPS і HTTP окремо:
+   ```bash
+   curl -sS -D - -o /dev/null --max-time 15 https://koztechie.fyi/
+   curl -sS -D - -o /dev/null --max-time 15 http://koztechie.fyi/
+   ```
+   Для HTTP очікується постійний редирект на канонічний HTTPS URL. Перевір `Location`, а не лише код відповіді.
+2. Повтори HTTPS-запит через кожну отриману A-адресу через `curl --resolve`. Так ти відділиш проблему DNS від TLS/endpoint.
+3. У Netlify перевір custom domain і статус SSL-сертифіката. Якщо сертифікат неактивний або provisioning має помилку, дій за актуальними підказками панелі та офіційної документації.
+4. Не вимикай Force HTTPS і не видаляй домен із Netlify, щоб «перезапустити» сертифікат. Не змінюй HSTS як спосіб приховати проблему.
+5. Після відновлення перевір HTTP → HTTPS, apex → canonical host, сертифікат і всі основні маршрути.
+
+---
+
+## C. Сторінка не та, 404 або production не відповідає поточному commit
+
+### 1. Перевір активний deploy
+
+Відкрий GitHub → Actions → `Production deploy`. Знайди run за часом або commit SHA. Перевір окремо `Static QA gate`, `Measured quality gate`, `Deploy production`, `Post-deploy live smoke` та `G-01`.
+
+- `static` failed — production deploy не починався.
+- `measured-quality` failed — deploy не починався.
+- `deploy` failed — перевір лог публікації та активний production deploy; не припускай, що сайт уже оновився.
+- `Post-deploy live smoke` failed — перевір `Auto-rollback on smoke failure`, повторний smoke й автоматично створений incident issue.
+- `G-01` failed після успішного smoke — перевір email DNS і `security.txt` окремо. Це не означає, що production автоматично повернувся до попереднього deploy.
+
+### 2. Перевір provenance production
+
+```bash
+curl -fsS https://koztechie.fyi/version.json
+curl -fsS https://koztechie.fyi/ | grep -i 'x-commit'
+```
+
+SHA в `/version.json` має збігатися з `x-commit` у HTML. Порівнюй його з commit, який мав бути опублікований. Не використовуй H1 як єдиний маркер версії: текст сторінки може змінюватися незалежно від проблеми deploy.
+
+### 3. Перевір redirects і canonical
+
+`https://koztechie.netlify.app/` не є резервним дзеркалом: він перенаправляє на `https://koztechie.fyi/`. Не використовуй його як незалежний fallback або як доказ, що production доступний поза canonical host.
+
+Для SEO важливі саме фактичні відповіді: один canonical host, серверні редиректи, правильний статус 404, узгоджені canonical/hreflang і відповідність sitemap публічним сторінкам. За підозри на проблему сканування окремо прочитай `robots.txt` і `sitemap.xml`:
+
+```bash
+curl -fsS https://koztechie.fyi/robots.txt
+curl -fsS https://koztechie.fyi/sitemap.xml | head -40
+```
+
+Не виправляй індексацію додаванням `noindex` на всі сторінки або видаленням проблемного URL із sitemap без встановленої причини.
+
+### 4. Відновлення після невдалого релізу
+
+Якщо smoke впав, спочатку перевір автоматичний rollback із того самого workflow run. Скрипт знаходить серед останніх деплоїв попередній `ready` із `context=production`, викликає `restoreSiteDeploy` і перевіряє відновлений сайт light smoke. Для rollback-only режиму є вузький допуск legacy provenance, якщо старий deploy не має `/version.json`; інші перевірки не вимикаються.
+
+Якщо помилка контенту виявлена вже після успішного релізу, виправлення має пройти звичайний GitHub workflow. За потреби автор робить `git revert` проблемного commit у `main`; далі workflow повторно виконує всі gate-и та deploy.
+
+Якщо автоматичний rollback не спрацював і потрібне термінове повернення до відомого доброго deploy, автор може скористатися Netlify Dashboard → Deploys → перевірений попередній production deploy → **Publish deploy**. Це аварійне відновлення, а не альтернативний спосіб публікації нової версії. Перед дією перевір commit SHA, deploy ID, `state=ready` і `context=production`. Після неї обов'язково пройди розділ 15 та зафіксуй ручне втручання.
+
+Netlify описує публікацію попереднього успішного deploy як rollback без повторної збірки: [Manage deploys — Rollbacks](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/).
+
+---
+
+## D. HTTP-заголовки відсутні або не відповідають контракту
+
+### 1. Перевір production-відповіді
+
+```bash
+curl -sSI https://koztechie.fyi/ \
+  | grep -iE '^(content-security-policy|strict-transport-security|referrer-policy|permissions-policy|x-content-type-options|x-frame-options|cache-control):'
+
+curl -sSI https://koztechie.fyi/poetry/ \
+  | grep -iE '^(x-robots-tag|cache-control):'
+
+curl -sSI https://koztechie.fyi/blog/ \
+  | grep -iE '^(x-robots-tag|cache-control):'
+```
+
+### 2. Звір локальні джерела
+
+- `static/root/_headers` — фактичні правила заголовків;
+- `dist/_headers` — файл, який потрапив у build-артефакт;
+- `scripts/check.mjs` — локальний контракт;
+- `.github/workflows/deploy.yml` — які саме перевірки виконуються перед deploy і після нього.
+
+Для базової відповіді очікуються CSP з `default-src 'self'`, `script-src 'none'` і `frame-ancestors 'none'`; HSTS із `max-age=31536000` та `includeSubDomains`; `X-Content-Type-Options: nosniff`; `X-Frame-Options: DENY`; актуальні `Referrer-Policy` та `Permissions-Policy`.
+
+`X-Robots-Tag: noai, noimageai` заданий лише для окремих авторських маршрутів і RSS. Це декларативна політика щодо використання контенту, а не `noindex` і не контроль доступу. Не вимагай цього заголовка на головній чи всіх сторінках.
+
+### 3. Якщо локальні файли правильні, а production — ні
+
+Перевір build-артефакт, deploy logs і фактичний вміст `_headers` у `dist/`. Не орієнтуйся на стару фразу в логах на кшталт «оброблено п'ять правил»: кількість і набір правил можуть змінюватися. Критерій — реальні HTTP-заголовки на production та успішний smoke.
+
+Після виправлення джерела змінюй його через `main`, а не через Netlify UI. Production оновлюється тільки після проходження workflow.
+
+---
+
+## E. Повна недоступність Netlify або його endpoint
+
+1. Перевір [Netlify Status](https://www.netlifystatus.com/) та активні інциденти.
+2. Порівняй звичайний HTTPS-запит із запитами `curl --resolve` до всіх поточних A-адрес. Якщо напряму endpoint відповідає, а через звичайний resolver — ні, це не доказ аварії Netlify.
+3. Якщо і прямі запити не проходять, а статус Netlify підтверджує інцидент, не змінюй DNS і не намагайся перевести домен на історичний сервер.
+4. Після завершення інциденту повтори light probe, повний live probe за потреби та браузерний smoke.
+
+`koztechie.netlify.app` перенаправляє на canonical `.fyi`, тому не є незалежним резервним вузлом. Під час аварії Netlify він не дає окремого шляху до сайту.
+
+---
+
+## 11. Після будь-якої дії: обов'язкова верифікація
+
+### 11.1. DNS і HTTPS
+
+```bash
+dig NS koztechie.fyi +noall +answer
+dig A koztechie.fyi +noall +answer
+curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 15 https://koztechie.fyi/
+curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 15 http://koztechie.fyi/
+```
+
+Очікування: NS відповідають поточній панелі DNS; HTTPS для головної повертає 200; HTTP перенаправляє на canonical HTTPS. Для DNS-інциденту додатково перевір кожну A-відповідь через `curl --resolve`.
+
+### 11.2. Production provenance і заголовки
+
+```bash
+curl -fsS https://koztechie.fyi/version.json
+curl -sSI https://koztechie.fyi/ | grep -iE '^(content-security-policy|strict-transport-security|x-content-type-options|x-frame-options):'
+curl -sSI https://koztechie.fyi/poetry/ | grep -i '^x-robots-tag:'
+```
+
+Перевір, що SHA в `version.json` відповідає `x-commit` HTML та очікуваному commit. Не записуй PASS лише за кодом 200.
+
+### 11.3. Light smoke
+
+```bash
+npm run live-probe:light
+```
+
+Очікування: усі контрольні сторінки й спеціальні маршрути доступні, заголовки та provenance відповідають поточному контракту, старі CSS fingerprints залишаються доступними.
+
+Для інциденту, який торкався sitemap, canonical/hreflang, OG, RSS, `security.txt`, email DNS або зовнішніх посилань, додатково запускай повний probe за розділом 4.2.
+
+### 11.4. Браузер
+
+Перевір головну обома мовами, один індекс, один довгий матеріал, NICHLYST, контактну сторінку та 404. Перевір мовний перемикач, активну навігацію, внутрішні посилання й відсутність помилок у консолі. Не обмежуйся одним маршрутом, якщо інцидент зачепив спільний шаблон.
+
+---
+
+## 12. Ролі й повноваження
 
 | Дія | Виконавець |
 |---|---|
-| Деплой (`deploy-site` MCP, корінь репо), читання деплоїв/логів | **ШІ** |
-| DNS-записи Spaceship (`dns_records_save`) | **ШІ** |
-| Діагностика (`dig`/`curl`), локальний build/check | **ШІ** |
-| Панель Netlify: відкат деплою (Publish), Domain management, Force HTTPS, підключення git-репо | **Автор** |
-| Зміна NS, оплата/продовження домену | **Автор** |
-| Вимкнення старого AWS-сервера | **Автор** (`deploy.md` §8) |
+| Static QA, measured-quality, production deploy, post-deploy smoke й автоматичний rollback | **GitHub Actions** |
+| Push у `main` або ручний `workflow_dispatch` на `main` | **Автор** |
+| Перегляд GitHub Actions logs, аналіз SHA, HTTP, DNS та підготовка діагностики | **Автор / ШІ в межах доступу** |
+| Зміна NS, DNS-записів, доменів і SSL-налаштувань у панелях | **Автор** |
+| Аварійне ручне повернення відомого доброго deploy через Netlify Dashboard, якщо workflow rollback не спрацював | **Автор** |
+| Зберігання й ротація `NETLIFY_AUTH_TOKEN` і `NETLIFY_SITE_ID` | **Автор; лише GitHub Actions Secrets** |
+| Зміна конфігурації, workflow або скриптів | Через Git; усі зміни проходять відповідні gate-и |
+
+ШІ не виконує production deploy через MCP/CLI, не змінює DNS і не обходить gate-и. Він може зібрати факти, прочитати логи, виявити розбіжності та підготувати конкретну пропозицію зміни.
 
 ---
 
-## Швидка картка (копіювати)
+## 13. Запис інциденту
 
-```bash
-dig NS koztechie.fyi +noall +answer                     # еталон: Netlify DNS / *.p07.nsone.net
-dig +short A koztechie.fyi                              # geo-залежна A-відповідь, не фіксований IP
-IP="$(dig +short A koztechie.fyi | head -n1)"
-curl -sI https://koztechie.fyi/ --resolve "koztechie.fyi:443:${IP}" | head -3 # без DNS
-curl -sI https://koztechie.fyi/ | head -3              # живий?
-curl -sI https://koztechie.netlify.app/ | head -3      # 301 на канонічний .fyi
-curl -sI https://koztechie.fyi/poetry/ | grep -i x-robots-tag   # ШІ-правило
-npm run check                                           # локальні гейти (0/0)
+Після будь-якого втручання додай запис до `docs/STATE.md` або пов'язаного incident issue. Мінімальні поля:
+
+```text
+Дата й час (UTC або з часовим поясом):
+Симптом і масштаб:
+Маршрути / ресурси:
+Перший діагностичний результат:
+Причина:
+GitHub Actions run URL і commit SHA:
+Netlify deploy ID (якщо є):
+Виконана дія:
+Результат live-probe:light:
+Результат повного live-probe (якщо запускався):
+Ручне втручання в Netlify/DNS (так/ні, ким, чому):
+Незакриті ризики:
+Статус: RESOLVED / MONITORING / BLOCKED
 ```
 
-**Порядок дій:** триаж → гілка (A–E) → дія → «Після будь-якої дії» →
-записати інцидент у `docs/STATE.md` (дата, симптом, причина, що виправлено).
+Не редагуй історичний запис так, щоб він удавав, ніби перевірка відбулася раніше. Новий стан — новий запис із датою й доказом.
+
+---
+
+## Швидка картка
+
+Тільки read-only діагностика. Жодна з цих команд не публікує production.
+
+```bash
+HOST=koztechie.fyi
+
+dig NS "$HOST" +noall +answer
+dig A "$HOST" +noall +answer
+dig AAAA "$HOST" +noall +answer
+
+curl -sS -o /dev/null -w 'HTTPS %{http_code}\n' --max-time 15 "https://$HOST/"
+curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 15 "http://$HOST/"
+
+curl -sS https://$HOST/version.json
+curl -sSI "https://$HOST/" | grep -iE '^(content-security-policy|strict-transport-security|x-content-type-options|x-frame-options|cache-control):'
+curl -sSI "https://$HOST/poetry/" | grep -i '^x-robots-tag:'
+
+npm run live-probe:light
+```
+
+**Порядок:** симптом → DNS/TLS/HTTP triage → одна визначена гілка A–E → обережна дія → light smoke → за потреби full probe → запис у `docs/STATE.md`.
+
+---
+
+## Зовнішня документація
+
+- [Netlify: nameservers](https://docs.netlify.com/manage/domains/configure-domains/netlify-name-servers/) — перелік nameserver-ів для конкретного домену береться з Netlify Dashboard; не переносити його з іншої зони.
+- [Netlify: manage deploys and rollbacks](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/) — публікація попереднього успішного deploy як rollback.
+- [Netlify CLI releases](https://github.com/netlify/cli/releases) — історія релізів CLI; версія в репозиторії визначається lockfile, а не сторінкою latest.
+
+Зовнішня документація змінюється. Перед зміною DNS, rollback-процедури чи інструментів звіряй поточний офіційний опис і чинні конфігураційні файли репозиторію.
