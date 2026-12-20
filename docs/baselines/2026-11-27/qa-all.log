@@ -1,0 +1,639 @@
+
+> koztechie-fyi@0.0.0 qa:all
+> node scripts/qa-all.mjs
+
+
+=== QA: active navigation fixture ===
+
+> koztechie-fyi@0.0.0 test:active-nav
+> node scripts/drill-active-nav.mjs
+
+✅ active-nav drill: контрастна моно-мітка прийнята; прозоре тло, гротеск і відсутній стан відхилено.
+
+=== QA: mobile navigation fixture ===
+
+> koztechie-fyi@0.0.0 test:mobile-nav
+> node scripts/drill-mobile-nav.mjs
+
+✅ mobile-nav drill: горизонтальну прокрутку без прихованих пунктів прийнято; wrap, перенесення й пропуск пункту відхилено.
+
+=== QA: check-runbook-commands ===
+✅ CHECK-RUNBOOK-COMMANDS: 1 команд Netlify у docs/runbook.md, docs/recovery.md дозволені
+
+=== QA: check-deploy-pin ===
+
+> koztechie-fyi@0.0.0 check:deploy-pin
+> node scripts/check-deploy-pin.mjs
+
+✅ G-16: netlify-cli@27.20.0 у tools lockfile; deploy.yml використовує --prefix
+
+=== QA: check-dist-inventory ===
+✅ dist inventory: 89 файлів у allowlist
+
+=== QA: D-01-ext email DNS fixture ===
+
+> koztechie-fyi@0.0.0 test:email-dns-gate
+> node scripts/drill-email-dns-gate.mjs
+
+✅ D-01-ext: fixture без DKIM відхилено гейтом G-01
+
+=== QA: voice-lint morphology fixture ===
+
+> koztechie-fyi@0.0.0 test:voice-lint
+> node scripts/drill-voice-lint.mjs
+
+✅ voice-lint відхилив «експертом» у JSON, попри заперечення.
+
+=== QA: homepage contact hierarchy fixture ===
+
+> koztechie-fyi@0.0.0 test:home-contact
+> node scripts/drill-home-contact.mjs
+
+✅ home-contact drill: заборонений CTA відхилено; inline-контактний лінк і звичайний лінк в індексі дозволені.
+
+=== QA: homepage concept fixture ===
+
+> koztechie-fyi@0.0.0 test:home-concept
+> node scripts/drill-home-concept.mjs
+
+✅ home-concept drill: змістовну тезу, її першість і двомовну концепцію прийнято; рольове позиціювання, загальний опис, пропуск механіки та кодову назву брендом відхилено.
+
+=== QA: composition signature fixture ===
+
+> koztechie-fyi@0.0.0 test:composition-signature
+> node scripts/drill-composition-signature.mjs
+
+✅ composition-signature drill: спільний номерний ритм прийнято; його згортання відхилено.
+
+=== QA: page experience fixture ===
+
+> koztechie-fyi@0.0.0 test:page-experience
+> node scripts/drill-page-experience.mjs
+
+✅ page-experience drill: архетипи збережено; їхнє зведення до загального шаблону відхилено.
+
+=== QA: design metaphor consistency fixture ===
+
+> koztechie-fyi@0.0.0 test:design-metaphor
+> node scripts/drill-design-metaphor.mjs
+
+✅ design-metaphor drill: єдину модель прийнято; повернення старої візуальної метафори відхилено.
+
+=== QA: facts-sync seeded mismatch fixture ===
+
+> koztechie-fyi@0.0.0 test:facts-sync
+> node scripts/drill-facts-sync.mjs
+
+✅ facts-sync відхиляє seeded mismatch і приймає узгоджені факти.
+
+=== QA: live-probe provenance and rollback fixture ===
+
+> koztechie-fyi@0.0.0 test:live-probe
+> node scripts/drill-live-probe-light.mjs
+
+✅ LIVE-PROBE DRILL: звичайний provenance суворий; legacy-дозвіл діє лише для відсутнього version.json після rollback
+
+=== QA: plan-lint seeded reference fixture ===
+
+> koztechie-fyi@0.0.0 test:plan-lint
+> node scripts/drill-plan-lint.mjs
+
+✅ PLAN-LINT DRILL: seeded-посилання PLAN 488 відхилено
+
+=== QA: npm run check ===
+
+> koztechie-fyi@0.0.0 check
+> node scripts/check.mjs && node scripts/typography.mjs && node scripts/palette-check.mjs
+
+=== CHECK (ВУЗОЛ-0) ===
+dist: /home/koztechie/projects/personal/koztechie-fyi/dist
+
+--- DEPLOY PROVENANCE ---
+  ✅ version.json: dfe985836d717f883e4e10a11ce6ed282a6b9ac1, epoch=null
+  ✅ x-commit meta збігається в усіх HTML-файлах
+
+--- G-14 ACCESSIBILITY STATEMENT ---
+  ✅ G-14: дата заяви ≤90 днів; feedback і G-01 Contact присутні
+
+--- 1. Бюджети (після brotli) ---
+--- CHECK-EMAIL-PLAIN ---
+  ✅ CHECK-EMAIL-PLAIN: plain=0 у всіх dist/**/*.html
+--- RSS auto-discovery titles ---
+  ✅ 38 HTML-файлів: обидва RSS title непорожні
+--- SEO title/description budgets ---
+  ✅ 38 HTML-файлів: 0 title понад 60 і 0 description понад 155 символів
+  ✅ 38 HTML-файлів у межах бюджету 50 КБ
+--- G-06 WEBMANIFEST ---
+  ✅ G-06: webmanifest містить повний обов'язковий набір полів
+--- G-07 TEMPLATE HYGIENE ---
+  ✅ G-07: шаблони, title, OG, контакт, бренд, композиція, досвід сторінок і концепція дизайну
+  ✅ Активна CSS-пара: 8.0 КБ (бюджет 15 КБ)
+--- G-19 NICHLYST LCP IMAGE ---
+  ✅ uk/en: перший кадр eager + high priority; 450w/700w 13–18 КіБ; решта кадрів lazy
+  ✅ Без style= атрибутів у HTML
+  ✅ Іконки на місці: 4 файлів
+  ✅ apple-touch-icon.png має розмір 180×180
+  ✅ Stylesheet: fingerprinted CSS на місці (3 site + 3 print; 38 сторінок)
+
+--- 2. CSS ---
+  ✅ 5 CSS-файлів: 9.0 КБ
+  ✅ Глобальний hover: чорнило, прозоре тло, підкреслення 3px
+  ✅ Стани не залежать від вилученого зеленого токена
+  ✅ :visited не має не-color декларацій
+--- Chrome: пурпурне тло ---
+  ✅ Chrome-селектори не мають пурпурного тла
+
+--- 3. Кольори поза themes.css ---
+  ✅ HEX, rgb() і hsl() є лише в themes.css
+
+--- 2а. Reflow: без overflow-x:hidden ---
+  ✅ overflow-x:hidden у src/styles відсутній
+
+--- 2б. Тач-цілі навігації ---
+  ✅ 5 навігаційних селекторів мають min-height: var(--tap)
+
+--- 2в. Стабільна вага станів посилань ---
+  ✅ hover/active не змінюють font-weight
+
+--- 2г. Reduced motion ---
+  ✅ Reduced-motion reset містить усі !important правила
+
+--- 2д. SR-розділювачі ---
+  ✅ Символи · ← → ▍ поза aria-hidden відсутні у шаблонах, словниках і HTML
+
+--- 4. Сторонні origin у dist/ ---
+  ✅ Сторонніх origin немає (окрім namespace)
+
+--- 4а. GitHub rel="me" ---
+  ✅ GitHub-посилання мають rel="me" (38 HTML перевірено)
+
+--- 5. HTML: h1, alt, href, lang ---
+  ✅ 38 HTML-файлів: h1, alt, href, lang — чисто
+
+--- 6. Дублі entry ---
+  ✅ 6 унікальних entry (переклади не рахуються)
+
+--- 7. Глибина DOM ---
+  ✅ Глибина DOM ≤ 15
+
+--- 7а. Нуль JS ---
+  ✅ JS: 0 байт (38 HTML, 0 .js файлів)
+
+--- 7б. Шрифти ---
+  ✅ Шрифти не завантажуються; використовуються системні стеки
+  ✅ Сторонніх шрифтових origin немає
+
+--- 7г. Ліцензійні файли ---
+  ✅ LICENSE: ISC
+  ✅ COPYRIGHT: усі права застережено
+  ✅ LICENSE → COPYRIGHT (перехресне посилання)
+
+--- 7д. Політика залежностей ---
+  ✅ devDependencies порожні
+  ✅ Залежності: 1 (@11ty/eleventy), точні версії, lock на місці
+
+--- 7с-а. Покриття Pa11y ---
+  ℹ️  pa11y-urls.json не передано; перевірку виконає CI після генерації списку
+
+--- 7е. Версія Node ---
+  ✅ .nvmrc: 22.22.2 = поточна Node = engines.node
+
+--- 7ж. Head: сторонні ресурси ---
+  ✅ Head чистий: 38 HTML, заборонених тегів немає
+
+--- 7з. UI без хардкоду ---
+  ✅ Хардкоду немає: 21 шаблонів, 240 значень у словниках під контролем
+  ✅ Парність ключів uk ↔ en: 105/105
+  ✅ sections_desc: 9 розділів × 2 мови — усі описи на місці
+  ✅ voice-lint: site.title не містить «портфоліо» / «portfolio»
+
+--- 7и. robots.txt і _headers ---
+  ✅ CSP favicon: hash inline-стилю відповідає favicon.svg
+  ✅ security.txt: 10 рядків, Contact/Expires/Preferred-Languages на місці
+  ✅ noindex-парність: 1 content + 3 stub + 2 404 ↔ 6 robots-meta
+  ✅ Політика ШІ: robots.txt (16 ботів, 6 Disallow, Sitemap) + _headers (X-Robots-Tag для текстів і фідів) + noindex не-production (postbuild, PLAN 162)
+
+--- 7і. RSS фіди ---
+  ✅ Фіди валідні: 2 канали (uk/en), 6 записів, self-link, MIME та build date
+
+--- 7к. Лінки ---
+  ✅ 1229 лінків: нуль битих (внутрішні, якорі, sitemap, RSS)
+
+--- 7л-б. Розділення навігації шапки та підвалу ---
+  ✅ 38 HTML-файлів: URL-и шапки й підвалу не перетинаються
+
+--- 7л. Перемикач мов ---
+  ✅ Перемикач мов: 38 сторінок — current за мовою, лінки цілі, УКР перша
+
+--- 7л-а. Заглушки перекладів ---
+  ✅ Перевірено 9 українських записів: stub-URL повні, noindex присутній
+
+--- 7т. hreflang у sitemap ---
+  ✅ 32 sitemap entries: publicPages і доступні hreflang-пари збігаються з HTML
+
+--- 7у. Імена посилань не дезамбіґуються однаковим текстом ---
+  ✅ Усі доступні імена посилань однозначні (38 HTML-файлів)
+--- 7м. Таб-навігація ---
+  ✅ Таб-навігація: видимий 3px focus, без tabindex/href-прогалин (38 сторінок)
+
+--- 7н. Skip-link ---
+  ✅ Skip-link: 38 сторінок — ціль #main фокусована, таблиці й pre доступні з клавіатури
+
+--- 7о. JSON-LD ---
+  ✅ JSON-LD валідний: 6 блок(и) у 38 HTML — Person/WebSite/BlogPosting/NICHLYST
+
+--- 7п. Канонічний URL ---
+  ✅ Canonical: 36 сторінок — абсолютні, self-reference, унікальні; 404 поза
+
+--- 7р. Редиректи: саме 301 ---
+  ✅ 13 правил (_redirects): 301 редиректи та локалізована 404
+  ✅ www→apex matrix: 6/6
+
+--- 7с. Open Graph і X Cards ---
+  ✅ Метатеги OG/X повні; усі 38 карток мають PNG 1200×630; записи мають article metadata
+
+=== ПІДСУМОК ===
+Помилок: 0
+Попереджень: 0
+
+РЕЗУЛЬТАТ: все чисто
+=== TYPOGRAPHY CHECK ===
+✅ Усі апострофи в HTML — U+2019.
+=== PALETTE-CHECK ===
+✅ --surface → --paper
+✅ --link → --accent
+✅ --focus → --accent
+✅ HEX перевірено у 40 вихідних файлах.
+--- AAA body (мінімум 7:1) ---
+✅ --ink on --paper: 14.43:1
+✅ --ink-dim on --paper: 8.04:1
+✅ --text-night on --night: 14.92:1
+✅ --text-dim on --night: 8.33:1
+--- AA UI (мінімум 4.5:1) ---
+✅ --accent on --paper: 7.23:1
+✅ --accent-night on --night: 8.15:1
+✅ --paper on --accent: 7.23:1
+--- AA UI (selection) (мінімум 4.5:1) ---
+✅ --world-accent on --world-bg: 8.15:1
+--- Non-text (мінімум 3:1) ---
+✅ --rule-strong on --paper: 4.34:1
+✅ --rule-strong-night on --night: 4.16:1
+✅ --focus on --paper: 7.23:1
+✅ --focus-night on --night: 8.15:1
+  --ink на --paper: 14.43:1
+  --ink-dim на --paper: 8.04:1
+  --accent на --paper: 7.23:1
+  --rule-strong на --paper: 4.34:1
+  --text-night на --night: 14.92:1
+  --text-dim на --night: 8.33:1
+  --accent-night на --night: 8.15:1
+  --rule-strong (night) на --night: 4.16:1
+  --paper на --accent: 7.23:1
+Палітра відповідає контрастності.
+
+=== QA: npm run plan-lint ===
+
+> koztechie-fyi@0.0.0 plan-lint
+> node scripts/plan-lint.mjs docs/PLAN.md
+
+=== PLAN-LINT ===
+Файл: /home/koztechie/projects/personal/koztechie-fyi/docs/PLAN.md
+Знайдено кроків: 318
+Діапазон: 1–318
+Фаз: 3 (A, B, C)
+Кроків по фазах: 200, 79, 39
+
+✅ Дублів немає
+✅ Пропусків немає
+✅ Перший номер — 1
+✅ Підсумок: 318 = 318
+✅ Посилання на кроки PLAN валідні
+✅ Усі посилання на DECISIONS.md валідні
+✅ STATE: таблиця брам узгоджена з логом
+✅ Усі ACCEPT мають записи в DECISIONS.md §42 (F43, F47, F42, F41)
+✅ G-15: ключові твердження канону відповідають коду
+
+РЕЗУЛЬТАТ: все чисто
+
+=== QA: npm run facts-sync ===
+
+> koztechie-fyi@0.0.0 facts-sync
+> node scripts/facts-sync.mjs
+
+✅ facts-sync: обидва колофони відповідають Eleventy 3.1.8
+
+=== QA: npm run validate ===
+
+> koztechie-fyi@0.0.0 validate
+> node scripts/validate-content.mjs content/
+
+=== VALIDATE-CONTENT ===
+Тека: /home/koztechie/projects/personal/koztechie-fyi/content
+Файлів: 34
+Канонічні списки: словники
+
+
+--- Унікальність entry ---
+✅ entry: 6 унікальних значень
+
+=== ПІДСУМОК ===
+Файлів: 34
+Помилок: 0
+Попереджень: 0
+
+РЕЗУЛЬТАТ: все чисто
+
+=== QA: npm run size ===
+
+> koztechie-fyi@0.0.0 size
+> node scripts/size-budget.mjs
+
+=== SIZE-BUDGET (ВУЗОЛ-0) ===
+dist: /home/koztechie/projects/personal/koztechie-fyi/dist
+Файлів: 89
+
+--- 1. Сторінка (HTML + активна пара CSS/JS, Brotli q11) ≤ 50 КіБ ---
+  ✅ fingerprinted CSS: 3 site + 3 print (ліміт 3 пари)
+  ✅ CSS для бюджетів: print.7025d2a89ff2.css, site.46318503648e.css
+  ✅ 38 HTML-сторінок ≤ 50 КіБ (HTML окремо + CSS 8.0 + JS 0.0)
+
+--- 2. Активна пара CSS сумарно ≤ 15 КБ ---
+  ✅ 2 активних файлів, 8.0 КБ
+
+--- 3. Системні шрифти ---
+  ✅ завантажуваних шрифтів немає
+
+--- 4. Зображення ≤ 80 КБ (кожне) ---
+  ✅ 32 зображень, кожне ≤ 80 КБ
+
+--- 5. Favicon ≤ 10 КБ ---
+  ✅ 6 файлів, 4.7 КБ
+
+--- 6. CSS + favicon ≤ 25 КБ ---
+  ✅ 12.7 КБ
+
+--- 7. /feed.xml ≤ 500 КБ (попередження) ---
+  ✅ feed.xml: 0.7 КБ
+
+--- 8. Сайт (без зображень і feed.xml) ≤ 2 МБ ---
+  ✅ 55 файлів, 0.10 МБ
+
+=== ПІДСУМКОВО ===
+Помилок бюджету: 0
+Попереджень: 0
+РЕЗУЛЬТАТ: всі бюджети дотримано
+
+=== QA: npm run voice-lint ===
+
+> koztechie-fyi@0.0.0 voice-lint
+> node scripts/voice-lint.mjs
+
+=== VOICE-LINT: content/_template-post.md ===
+Слів: 65
+✅ Чисто
+
+=== VOICE-LINT: content/en/blog/blog-manifesto.md ===
+Слів: 225
+✅ Чисто
+
+=== VOICE-LINT: content/en/blog/index.md ===
+Слів: 49
+✅ Чисто
+
+=== VOICE-LINT: content/en/cemetery/index.md ===
+Слів: 82
+✅ Чисто
+
+=== VOICE-LINT: content/en/cemetery/svitlogics.md ===
+Слів: 89
+✅ Чисто
+
+=== VOICE-LINT: content/en/index.md ===
+Слів: 21
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/accessibility.md ===
+Слів: 189
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/colophon.md ===
+Слів: 538
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/contact.md ===
+Слів: 198
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/manifest.md ===
+Слів: 271
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/nichlyst-privacy.md ===
+Слів: 364
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/nichlyst.md ===
+Слів: 543
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/now.md ===
+Слів: 274
+✅ Чисто
+
+=== VOICE-LINT: content/en/pages/privacy.md ===
+Слів: 334
+✅ Чисто
+
+=== VOICE-LINT: content/en/poetry/index.md ===
+Слів: 34
+✅ Чисто
+
+=== VOICE-LINT: content/en/practice/index.md ===
+Слів: 89
+✅ Чисто
+
+=== VOICE-LINT: content/uk/blog/blog-manifesto.md ===
+Слів: 205
+✅ Чисто
+
+=== VOICE-LINT: content/uk/blog/index.md ===
+Слів: 50
+✅ Чисто
+
+=== VOICE-LINT: content/uk/cemetery/index.md ===
+Слів: 70
+✅ Чисто
+
+=== VOICE-LINT: content/uk/cemetery/svitlogics.md ===
+Слів: 143
+✅ Чисто
+
+=== VOICE-LINT: content/uk/index.md ===
+Слів: 19
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/accessibility.md ===
+Слів: 199
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/colophon.md ===
+Слів: 490
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/contact.md ===
+Слів: 167
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/manifest.md ===
+Слів: 251
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/nichlyst-privacy.md ===
+Слів: 318
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/nichlyst.md ===
+Слів: 488
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/now.md ===
+Слів: 237
+✅ Чисто
+
+=== VOICE-LINT: content/uk/pages/privacy.md ===
+Слів: 282
+✅ Чисто
+
+=== VOICE-LINT: content/uk/poetry/chynyv-tak-yak-vchyly.md ===
+Слів: 172
+✅ Чисто
+
+=== VOICE-LINT: content/uk/poetry/index.md ===
+Слів: 32
+✅ Чисто
+
+=== VOICE-LINT: content/uk/poetry/v-tsi-dni-babaka.md ===
+Слів: 362
+✅ Чисто
+
+=== VOICE-LINT: content/uk/poetry/vnutrishnya-monholiya.md ===
+Слів: 213
+✅ Чисто
+
+=== VOICE-LINT: content/uk/practice/index.md ===
+Слів: 90
+✅ Чисто
+
+=== VOICE-LINT: src/404.njk ===
+Слів: 92
+✅ Чисто
+
+=== VOICE-LINT: src/_data/schema.json ===
+Слів: 25
+✅ Чисто
+
+=== VOICE-LINT: src/_data/strings/en.json ===
+Слів: 545
+✅ Чисто
+
+=== VOICE-LINT: src/_data/strings/uk.json ===
+Слів: 497
+✅ Чисто
+
+=== VOICE-LINT: src/en/404.njk ===
+Слів: 92
+✅ Чисто
+
+=== VOICE-LINT: src/favicon.svg.njk ===
+Слів: 95
+✅ Чисто
+
+=== VOICE-LINT: src/feed.njk ===
+Слів: 253
+✅ Чисто
+
+=== VOICE-LINT: src/pages-json.njk ===
+Слів: 32
+✅ Чисто
+
+=== VOICE-LINT: src/site.webmanifest.njk ===
+Слів: 73
+✅ Чисто
+
+=== VOICE-LINT: src/sitemap.njk ===
+Слів: 159
+✅ Чисто
+
+=== VOICE-LINT: src/stubs.njk ===
+Слів: 49
+✅ Чисто
+
+=== VOICE-LINT: src/templates/base.njk ===
+Слів: 456
+✅ Чисто
+
+=== VOICE-LINT: src/templates/case.njk ===
+Слів: 327
+✅ Чисто
+
+=== VOICE-LINT: src/templates/cemetery-entry.njk ===
+Слів: 294
+✅ Чисто
+
+=== VOICE-LINT: src/templates/footer.njk ===
+Слів: 200
+✅ Чисто
+
+=== VOICE-LINT: src/templates/header.njk ===
+Слів: 285
+✅ Чисто
+
+=== VOICE-LINT: src/templates/home.njk ===
+Слів: 685
+✅ Чисто
+
+=== VOICE-LINT: src/templates/list.njk ===
+Слів: 545
+✅ Чисто
+
+=== VOICE-LINT: src/templates/now.njk ===
+Слів: 203
+✅ Чисто
+
+=== VOICE-LINT: src/templates/page.njk ===
+Слів: 138
+✅ Чисто
+
+=== VOICE-LINT: src/templates/poetry.njk ===
+Слів: 214
+✅ Чисто
+
+=== VOICE-LINT: src/templates/post.njk ===
+Слів: 543
+✅ Чисто
+
+=== VOICE-LINT: src/templates/project.njk ===
+Слів: 269
+✅ Чисто
+
+=== VOICE-LINT: src/templates/stub.njk ===
+Слів: 162
+✅ Чисто
+
+=== ARCHIVE IDENTITY ===
+✅ H1, browser title, site title та описи головної узгоджені з архівним каноном (uk/en).
+
+Перевірено файлів голосу: 58
+Підсумок: помилки 0, попередження 0
+
+=== QA: npm run linkcheck ===
+
+> koztechie-fyi@0.0.0 linkcheck
+> node scripts/linkcheck.mjs
+
+=== LINKCHECK ===
+Перевірено лінків: 1229
+
+РЕЗУЛЬТАТ: нуль битих лінків
+
+РЕЗУЛЬТАТ: усі QA-гейти пройдено
