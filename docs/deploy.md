@@ -1,203 +1,277 @@
-# ДЕПЛОЙ: koztechie.fyi → Netlify (DNS, HTTPS)
+# Деплой і домени: koztechie.fyi
 
-**Політика production:** **prod deploy = `.github/workflows/deploy.yml` only**.
-Локальний CLI, MCP та ручний Netlify deploy для production заборонені.
-`NETLIFY_AUTH_TOKEN` зберігається лише у GitHub Actions Secrets; локальний
-Netlify CLI має бути розавторизований. Workflow запускається push-ем у `main`
-або вручну через GitHub Actions `workflow_dispatch`, проходить статичну QA,
-деплоїть і перевіряє post-deploy smoke з автоматичним rollback при помилці.
+**Канонічний production URL:** `https://koztechie.fyi/`
+**Хостинг:** Netlify
+**Єдиний production deploy:** `.github/workflows/deploy.yml`
+**Конфігурація доменних редиректів:** `static/root/_redirects`
+**HTTP-заголовки:** `static/root/_headers`
 
-Розділи нижче зберігають історичні кроки первинного налаштування сайту; вони не
-дозволяють ручний production deploy і не замінюють цю політику.
+Цей документ описує чинну схему хостингу, порядок production-публікації та межі ручного втручання. Це не інструкція з первинного налаштування Netlify: міграція з попереднього хостингу завершена, а її історичні деталі не повинні перетворюватися на поточні інструкції.
 
-**Перевірено:** 2026-11-07. Команда збірки Netlify прогнана локально чисто
-(`npm ci --ignore-scripts && npm run build && npm run check` → 0 помилок).
+Для діагностики інцидентів використовуй [`docs/runbook.md`](runbook.md). Він містить процедури перевірки DNS, TLS, HTTP, заголовків, provenance, smoke-тестів і відновлення після невдалого deploy.
 
----
+## 1. Поточна схема
 
-## СТАН ВИКОНАННЯ (оновлено 2026-11-07 — КРОК157 ВИКОНАНО)
+| Компонент | Чинний стан |
+|---|---|
+| Канонічний домен | `koztechie.fyi` |
+| Production-хостинг | Netlify |
+| Основний репозиторій | `koztechie/koztechie-fyi` |
+| Production-гілка | `main` |
+| Production workflow | `.github/workflows/deploy.yml` |
+| Конфігурація Netlify | `netlify.toml` |
+| Node.js | Версія з `.nvmrc`; наразі `22.22.2` |
+| Build output | `dist/` |
+| Доменні редиректи | `static/root/_redirects` |
+| HTTP-заголовки | `static/root/_headers` |
+| Інциденти та діагностика | `docs/runbook.md` |
 
-| Крок | Стан |
-|------|------|
-| `netlify.toml` у репо | ✅ виконано (`d80a4e4`) |
-| **Крок158: `pp.ua` → 301** | ✅ виконано: `static/root/_redirects` — 4 домен-рівневі правила (https/http × apex/www → `https://koztechie.fyi/:splat 301!`); деплой `6aef3e2a85cfc3d37621dc0b` («4 redirect rules processed»); верифіковано: усі шляхи/query → 301 на `.fyi`, `.fyi`/`netlify.app` → 200 без петлі. **Після індексації `.fyi` — видалити правила** |
-| Сайт у Netlify | ✅ проєкт `koztechie` (id `4b260726-36ea-4bfe-8c1f-b5a693294e76`), primary = `koztechie.fyi` |
-| Свіжий деплой поточного контенту | ✅ через MCP: деплой `6aef2fce1146a57aefeb9a0a`, `ready`, «27 generated pages,13 assets», `4 header rules`; pp.ua оновлено (було від 03.09 з `koztechie-hub`) |
-| Додати домен `koztechie.fyi` | ✅ виконано автором (панель Netlify) |
-| DNS у Spaceship | ✅ виконано ШІ: apex **ALIAS → `apex-loadbalancer.netlify.com`**, `www` **CNAME → `koztechie.netlify.app`**; авторитетний `dig` підтверджує Netlify IP (`75.2.60.5`, `99.83.231.61`); старі A `34.216.117.25`/`54.149.79.189` більше не відповідають (перекриті ALIAS; у зоні API вони не видимі як ресурс-записи — це була підсистема перенаправлення) |
-| HTTPS | ✅ Let's Encrypt видано (~10 хв після DNS) — `https://koztechie.fyi/` = **HTTP/2 200**, `server: Netlify`; `http→301→https`; `www→301→apex` |
-| Верифікація (§6) | ✅ усі 12 пунктів зелені на 7 листопада: DNS, редиректи, `x-robots-tag: noai, noimageai` на `/poetry/`, HSTS, тодішні H1 і паспорт, robots.txt+Sitemap, feed, sitemap, 404 «Запис відсутній.», en + hreflang, canonical |
-| Production deploy | ✅ лише `.github/workflows/deploy.yml`; GitHub Actions Secret `NETLIFY_AUTH_TOKEN`; локальний CLI розавторизований |
-| Далі за планом | 158: `pp.ua` → alias301 на основний домен (тримати до індексації `.fyi`). 160: заголовки CSP/Permissions-Policy/Referrer-Policy/X-Content-Type (HSTS уже є). Старий AWS-сервер (`34.216…`/`54.149…`) — вимкнути автором. Опціонально: прибрати залишок перенаправлення у панелі Spaceship (перекритий ALIAS, на резолюцію не впливає) |
-| Крок162: noindex не-production | ✅ конфіг виконано: `postbuild.mjs` додає `X-Robots-Tag: noindex` у `dist/_headers` за `CONTEXT` ≠ production (логіка протестована локально: preview/branch → ✓, production → без). ⏳ **Тест deploy preview — РОБИТЬ АВТОР:** підключити репо `koztechie/koztechie-fyi` у панелі (Site configuration → Build & deploy → Link to Git repository, гілка `main`) → після push на незвичну гілку або PR Netlify створить preview → `curl -sI <preview-url>/ | grep -i x-robots-tag` має показати `noindex`; production при цьому — без noindex (перевірено) |
+`koztechie.fyi` — єдиний канонічний host. `www.koztechie.fyi`, `koztechie.netlify.app` і старий домен `koztechie.pp.ua` мають перенаправляти на нього відповідно до правил у `static/root/_redirects`.
 
-**Дати-довідки:** деплой через MCP виконувався з кореня репо (інструмент запускає збірку з `netlify.toml`; варіант із `dist` як джерела — помилка `npm ci`, бо в `dist` немає `package.json`).
+Не використовуй альтернативний домен як незалежне резервне дзеркало: редирект на canonical host не створює окремої копії production.
 
----
+Фактичні DNS-значення залежать від активної конфігурації домену в Netlify та DNS-провайдера. Не зберігай IP-адреси, NS або цілі ALIAS/CNAME у цьому документі як незмінні константи. Джерело актуальних значень — панелі Netlify та DNS-провайдера.
 
-## 0. Стан на початок (зафіксовані факти)
+## 2. Production-публікація
 
-| Що | Стан |
-|----|------|
-| `koztechie.fyi` NS | `launch1.spaceship.net`, `launch2.spaceship.net` → реєстратор **Spaceship** |
-| `koztechie.fyi` A | `34.216.117.25`, `54.149.79.189` — **старий сервер** (openresty/1.31, AWS), HTTP 200, **HTTPS не відповідає** |
-| `koztechie.pp.ua` | вже відповідає `Server: Netlify` (http→https 301) — задіяний у Netlify |
-| GitHub | `github.com/koztechie/koztechie-fyi`, гілка `main`, усі коміти запушені |
-| `netlify.toml` | **є в репо** (див. §1); чинна production-політика — `ARCHITECTURE.md §9` |
+Production публікує тільки `.github/workflows/deploy.yml`.
 
-> **Перед стартом ЗАПИШИ ці IP** — вони знадобляться для відкату DNS:
-> `34.216.117.25`, `54.149.79.189`.
+Workflow запускається:
+- push-ем у `main`;
+- вручну через `workflow_dispatch` із `main`.
 
----
+Deploy job має виконуватися лише після успішного завершення обох обов'язкових gate-ів:
 
-## 1. netlify.toml (уже в репо)
+1. `Static QA gate`;
+2. `Measured quality gate`.
 
-```toml
-[build]
-  command = "npm ci --ignore-scripts && npm run build && npm run check"
-  publish = "dist"
+Після них workflow:
+1. завантажує артефакт збірки, створений static job;
+2. звіряє SHA-256 артефакту;
+3. публікує саме цей артефакт у Netlify;
+4. виконує post-deploy live smoke;
+5. запускає автоматичний rollback, якщо post-deploy smoke завершується помилкою;
+6. створює incident issue після помилки smoke.
 
-[build.environment]
-  NODE_VERSION = "22.22.2"
-```
+Не збирай production окремо від артефакту, який пройшов gate-и. Не підмінюй перевірений артефакт локальною збіркою.
 
-- Збірка включає `npm run check` — якщо чек не зелений, **деплой не відбудеться**
-  (сайт лишається на попередньому релізі). Це навмисний гейт.
-- `publish = "dist"` — Netlify публікує саме `dist/` (після passthrough `_headers`,
-  `robots.txt`, шрифтів, зображень).
-- Локальна перевірка цієї команди вже пройдена (2026-11-07).
+### Заборонені способи публікації
 
----
+- локальний `netlify deploy --prod`;
+- Netlify CLI з робочої машини;
+- Netlify MCP або інший зовнішній інструмент для production deploy;
+- Netlify Git auto-deploy;
+- ручне завантаження `dist/` через панель;
+- прямий push у `main` в обхід pull request та обов'язкових перевірок;
+- будь-яке обходження невдалого gate або branch protection.
 
-## 2. Сайт у Netlify
+`netlify.toml` навмисно вимикає незалежну Git-публікацію через `ignore = "exit 0"`. Його build-команда не є альтернативним production workflow. Не прибирай це обмеження, щоб «полагодити» автоматичний deploy Netlify.
 
-1. Увійти: <https://app.netlify.com> (найзручніше — реєстрація через GitHub:
-   той самий акаунт, що володіє репозиторієм).
-2. **Add new site → Import from Git → GitHub** → встановити Netlify GitHub App
-   (Select only this repo → `koztechie/koztechie-fyi`) → **Connect**.
-3. Панель заповнить налаштування з `netlify.toml`. Перевірити САМЕ:
-   - Production branch: `main`
-   - Build command: `npm ci --ignore-scripts && npm run build && npm run check`
-   - Publish directory: `dist`
-   - `NODE_VERSION = "22.22.2"`; значення має збігатися з `.nvmrc`
-4. **Deploy site** → у лозі побачиш три кроки: `npm ci` → `build` → `check`.
-   Останній рядок має бути `РЕЗУЛЬТАТ: все чисто`.
-5. Скопіювати **тимчасовий URL сайту**: `https://<ваш-унікальний-сабдомен>.netlify.app`
-   — він знадобиться для CNAME у кроці4.
+### Секрети
 
-**Якщо збірка впала:** див. лог останнього кроку; виправити локально
-(`npm run build && npm run check`), запушити — Netlify перезбере автоматично.
+`NETLIFY_AUTH_TOKEN` і `NETLIFY_SITE_ID` використовуються GitHub Actions як repository secrets. Не зберігай їх у `.env`, локальних конфігураціях, документації, комітах або повідомленнях.
 
----
+Локальний Netlify CLI не повинен мати авторизованого production-доступу. Не проси автора передавати токен у чат або вставляти його в команду.
 
-## 3. Домен у Netlify
+## 3. Збірка та quality gates
 
-1. **Site configuration → Domain management → Add custom domain** →
-   ввести `koztechie.fyi` → Verify (якщо Netlify попросить запис підтвердження —
-   TXT-запис у Spaceship з панелі Netlify).
-2. Після додавання Netlify покаже **точні DNS-записи для цього домену**.
-   Далі — копіювати ЇХ із панелі, не з цього документа (IP/імена можуть змінюватися).
+Node.js визначається файлом `.nvmrc`. Не дублюй версію в документації як незалежне джерело істини. Перевіряй узгодженість через `npm run check:node-pin`.
 
----
-
-## 4. DNS у Spaceship (реєстратор)
-
-1. Увійти в аккаунт Spaceship → керування `koztechie.fyi` → розділ **DNS**.
-   Перевірити, що NS саме `launch1.spaceship.net` / `launch2.spaceship.net`
-   (якщо ні — встановити їх спершу, бо без правильних NS записи не працюють).
-2. **Створити нові записи** (за даними панелі Netlify):
-   - `koztechie.fyi` (apex): якщо Spaceship пропонує **ALIAS/ANAME** → направити
-     на `<ваш-сабдомен>.netlify.app`; якщо типу ALIAS немає → **A-записи**, які
-     показав Netlify (звичайно два IPv4).
-   - `www.koztechie.fyi` → **CNAME** → `<ваш-сабдомен>.netlify.app`.
-3. **Видалити старі A-записи** `34.216.117.25` і `54.149.79.189` — інакше частина
-   трафіку піде на старий сервер.
-4. На період міграції поставити мінімальний TTL (300 с), після успіху — підняти.
-
----
-
-## 5. HTTPS
-
-1. Дочекатися в Domain management статусу **DNS validated**.
-2. **Site configuration → HTTPS → Provision certificate** (Let's Encrypt,
-   автоматично) → статус **Certificate issued**. Звичайно 10–30 хв після DNS.
-3. Увімкнути **Force HTTPS redirect** — **ПІСЛЯ** видачі сертифіката
-   (раніше можна «приклеїти» неробочий HTTPS у кеш браузерів).
-4. HSTS уже відправляється сайтом (`static/root/_headers`:
-   `max-age=31536000; includeSubDomains`, без `preload`) — він активується сам,
-   щойно HTTPS стане робочим. Окремо нічого налаштовувати не треба.
-
----
-
-## 6. Верифікація (чек-лист із очікуваними відповідями)
+Основні команди локальної перевірки:
 
 ```bash
-# DNS дивиться на Netlify, а не на старий сервер
-dig +short A koztechie.fyi        # → IP з панелі Netlify (не 34.216… / 54.149…)
-dig +short CNAME www.koztechie.fyi # → <ваш-сабдомен>.netlify.app
-
-# HTTPS і редиректи
-curl -sI https://koztechie.fyi/ | head -3   # → HTTP/2 200 … server: Netlify
-curl -sI http://koztechie.fyi/              # → 301 Location: https://koztechie.fyi/
-curl -sI https://www.koztechie.fyi/         # → 200 (або 301 на apex — консистентно)
-
-# Заголовки з _headers (крок 160 плану)
-curl -sI https://koztechie.fyi/ | grep -i x-robots-tag   # → noai, noimageai
-curl -sI https://koztechie.fyi/ | grep -i strict-transport # → max-age=31536000
-
-# Контент
-curl -s https://koztechie.fyi/robots.txt | grep Sitemap   # → Sitemap: https://koztechie.fyi/sitemap.xml
-curl -sI https://koztechie.fyi/feed.xml | head -1         # → 200
+npm ci --ignore-scripts
+npm run build
+npm run check
 ```
 
-Браузером (Chrome + Firefox, `environment.md §4`):
+Це базова локальна перевірка, а не повний еквівалент production workflow. CI додатково перевіряє детермінованість збірки, цілісність артефакту, статичну QA, вимірювані бюджети, Lighthouse, доступність, HTML та production smoke.
 
-1. Головна: H1, останні записи (до трьох), покажчик розділів і NICHLYST — саме в цьому порядку.
-2. Мовний перемикач УКР/ENG на всіх сторінках.
-3. `/blog/`, `/manifest/`, `/privacy/`, `/cemetery/`, `/now/`, `/colophon/`,
-   `/contact/`, `/nichlyst/`, `/poetry/`, `/practice/` — без помилок404.
-4. `https://koztechie.fyi/несноіснє-нічого` → сторінка 404 (не хост-помилка).
-5. Favicon: `curl -sI https://koztechie.fyi/favicon.svg` → 200.
+Production workflow використовує:
+- `npm run check:determinism`;
+- `npm run build`;
+- `npm run qa:all`;
+- перевірку SHA-256 build-артефакту;
+- Lighthouse desktop і mobile;
+- матрицю доступності;
+- Pa11y/axe та HTML validation;
+- `npm run live-probe:light` після deploy.
 
-**Canonical і hreflang уже вказують на `https://koztechie.fyi/`** — після
-успіху вони стають правдою (до міграції вони посилалися на домен із мертвим
-HTTPS — це ще одна причина виконати крок саме зараз).
+Повний перелік кроків визначає актуальний `.github/workflows/deploy.yml`. Не копіюй його вміст у цей документ: дубльована конфігурація швидко застаріває.
+
+Якщо локальна перевірка або CI не проходить, не публікуй зміни. Знайди причину, виправ її в Git і повтори перевірки через затверджений workflow.
+
+## 4. DNS і домени
+
+### 4.1. Канонізація host
+
+Чинні правила містяться в `static/root/_redirects`. Серед них:
+- `koztechie.netlify.app` → `https://koztechie.fyi/`;
+- `www.koztechie.fyi` → `https://koztechie.fyi/`;
+- `koztechie.pp.ua` та його варіанти → `https://koztechie.fyi/`;
+- HTTP-варіанти домену → canonical HTTPS host;
+- окремі path redirects і локалізована 404.
+
+Порядок правил має значення: перше відповідне правило перемагає. Специфічні маршрути мають передувати загальним catch-all. `301!` — Netlify-специфічний синтаксис примусового редиректу; не видаляй `!` без перевірки shadowing від наявних файлів.
+
+Не додавай редиректи до документації як друге джерело істини. Зміни маршрутів внось у `_redirects` і синхронізуй із `docs/redirects.md` та `docs/routes.md` за чинною процедурою.
+
+### 4.2. Перевірка DNS
+
+Для read-only діагностики:
+
+```bash
+dig NS koztechie.fyi +noall +answer
+dig A koztechie.fyi +noall +answer
+dig AAAA koztechie.fyi +noall +answer
+dig CNAME www.koztechie.fyi +noall +answer
+```
+
+Не очікуй, що `www` обов'язково поверне CNAME у кожній конфігурації: DNS-відповідь залежить від фактичного запису та провайдера. Зіставляй результат із поточною конфігурацією в Netlify й активній DNS-зоні.
+
+Не використовуй старі IP попереднього AWS/openresty-хостингу як цілі для відновлення. Старий сервер — історична частина міграції, а не резервний production.
+
+### 4.3. Хто змінює DNS
+
+Зміни NS, A/AAAA, ALIAS/ANAME, CNAME та TXT у панелі реєстратора або DNS-провайдера виконує автор.
+
+Агент може:
+- прочитати DNS-відповіді;
+- порівняти їх із поточною конфігурацією Netlify;
+- виявити розбіжності;
+- підготувати точний перелік необхідних змін.
+
+Агент не змінює DNS самостійно й не підставляє значення зі старих нотаток.
+
+Після будь-якої зміни DNS перевіряй NS, усі релевантні записи, HTTP, HTTPS та canonical redirects. Враховуй TTL і кешування resolver-ів; одна застаріла відповідь не є підставою повторно змінювати зону.
+
+## 5. HTTPS і безпекові заголовки
+
+TLS-сертифікат для canonical domain керується Netlify. Його фактичний стан перевіряй у Netlify Domain management / HTTPS та незалежним HTTPS-запитом. Не роби висновок про чинність сертифіката лише з того, що домен присутній у панелі.
+
+Базова перевірка:
+
+```bash
+curl -sS -D - -o /dev/null --max-time 15 https://koztechie.fyi/
+curl -sS -D - -o /dev/null --max-time 15 http://koztechie.fyi/
+curl -sS -D - -o /dev/null --max-time 15 https://www.koztechie.fyi/
+```
+
+Перевіряй код відповіді та `Location`. Очікувана поведінка:
+- canonical HTTPS host віддає сторінку;
+- HTTP перенаправляється на HTTPS;
+- `www` перенаправляється на apex;
+- інші доменні варіанти перенаправляються на canonical host.
+
+Заголовки задаються в `static/root/_headers`. Поточна конфігурація включає:
+- Content-Security-Policy з `default-src 'self'`, `script-src 'none'` і `frame-ancestors 'none'`;
+- HSTS із `max-age=31536000; includeSubDomains`;
+- Referrer-Policy;
+- Permissions-Policy;
+- X-Content-Type-Options;
+- X-Frame-Options;
+- вибірковий `X-Robots-Tag` для визначених авторських маршрутів і RSS;
+- правила кешування для окремих типів ресурсів.
+
+Не копіюй значення заголовків у цей документ як альтернативну конфігурацію. Джерело істини — `static/root/_headers`, а критерій фактичної поведінки — production HTTP-відповідь і CI-перевірки.
+
+`X-Robots-Tag: noai, noimageai` не є `noindex` і не вимикає доступ до сторінки. Він застосовується лише до визначених маршрутів. Не вимагай його на всьому сайті й не змінюй область дії без окремого рішення.
+
+## 6. Перевірка production після deploy
+
+Workflow запускає `npm run live-probe:light` після публікації. Цей smoke перевіряє критичні production-відповіді, заголовки, redirects, provenance та CSS fingerprints.
+
+Для ручної read-only діагностики:
+
+```bash
+curl -fsS https://koztechie.fyi/version.json
+curl -sSI https://koztechie.fyi/ \
+  | grep -iE '^(content-security-policy|strict-transport-security|referrer-policy|permissions-policy|x-content-type-options|x-frame-options):'
+curl -sSI https://koztechie.fyi/poetry/ \
+  | grep -i '^x-robots-tag:'
+curl -fsS https://koztechie.fyi/robots.txt
+curl -fsS https://koztechie.fyi/sitemap.xml | head -40
+```
+
+Перевір:
+- `/version.json` відповідає очікуваному commit;
+- `x-commit` у HTML узгоджується з provenance;
+- canonical redirects не створюють циклів;
+- HTTPS працює;
+- заголовки відповідають `static/root/_headers`;
+- `robots.txt` посилається на canonical sitemap;
+- sitemap містить канонічні URL;
+- 404 повертає HTTP 404, а не 200;
+- мовні версії та `hreflang` узгоджені.
+
+Якщо інцидент зачіпає sitemap, canonical/hreflang, RSS, зовнішні посилання, email DNS або `security.txt`, запускай повний production probe згідно з `docs/runbook.md`.
+
+Не оголошуй перевірку успішною лише тому, що головна повернула HTTP 200.
+
+## 7. Rollback
+
+Після помилки post-deploy smoke workflow запускає `scripts/rollback-production.mjs`. Скрипт відповідає за пошук попереднього успішного production deploy, його відновлення та повторну light-перевірку.
+
+Порядок дій під час невдалого deploy:
+
+1. Відкрий відповідний run у GitHub Actions.
+2. Перевір результат `Post-deploy live smoke`.
+3. Перевір лог `Auto-rollback on smoke failure`.
+4. Переконайся, що попередній production deploy відновлено.
+5. Перевір canonical URL, provenance та light smoke.
+6. Переглянь створений incident issue й зафіксуй причину.
+
+Не запускай ручний rollback паралельно з автоматичним, поки не встановлено результат автоматичної процедури.
+
+Якщо автоматичний rollback не спрацював і потрібне термінове відновлення, автор може опублікувати перевірений попередній production deploy через Netlify Dashboard. Це аварійна процедура відновлення, а не альтернативний спосіб публікації нової версії. Перед дією звір deploy ID, стан `ready`, production context і commit SHA. Після відновлення обов'язково виконай smoke та зафіксуй ручне втручання.
+
+Не повертай DNS на історичний AWS/openresty сервер. Не змінюй NS або записи навмання. Детальний алгоритм тріажу — у [`docs/runbook.md`](runbook.md).
+
+## 8. Стан міграції та історичні дані
+
+Первинне перенесення `koztechie.fyi` на Netlify завершене. Історичні записи про:
+- IP старого AWS/openresty сервера;
+- перші DNS-зміни в Spaceship;
+- видачу початкового Let's Encrypt сертифіката;
+- перші deploy ID;
+- початкову кількість сторінок і правил;
+- старі номери етапів та статуси виконання
+
+не є актуальною конфігурацією й не повинні використовуватися для операційних рішень.
+
+Якщо ці дані потрібні для аудиту історії міграції, зберігай їх як датовані свідчення. Не оновлюй старий запис так, ніби він описував поточний стан на дату первинного налаштування.
+
+Не видаляй `koztechie.pp.ua` або його редиректи лише на підставі старої примітки «після індексації». Рішення про припинення підтримки домену має враховувати фактичну індексацію, зовнішні посилання, трафік, ризик втрати старих адрес і окреме рішення автора.
+
+## 9. Джерела істини
+
+| Питання | Джерело |
+|---|---|
+| Дозволений production deploy і gate-и | `.github/workflows/deploy.yml` |
+| Незалежний Netlify Git deploy вимкнено | `netlify.toml` |
+| Node.js pin | `.nvmrc` |
+| Build і перевірки | `package.json`, `scripts/`, GitHub Actions |
+| Доменні та path redirects | `static/root/_redirects`, `docs/routes.md`, `docs/redirects.md` |
+| HTTP-заголовки та кешування | `static/root/_headers` |
+| Production probes і rollback | `scripts/live-probe*.mjs`, `scripts/rollback-production.mjs` |
+| Повний порядок інцидентного реагування | `docs/runbook.md` |
+| Принципи та межі | `CONSTITUTION.md`, `ANTI-ROADMAP.md`, `docs/DECISIONS.md` |
+
+Якщо цей документ суперечить workflow, конфігурації або чинному канону рішень, не обирай зручний варіант мовчки. Зафіксуй суперечність, визнач джерело нормативної вимоги й онови документацію через задокументоване рішення, якщо змінюється принцип.
+
+## 10. Межі тверджень
+
+Не називай сайт доступним, безпечним, проіндексованим або повністю відновленим без відповідної перевірки.
+
+Розрізняй:
+- **конфігурацію** — що записано у файлах репозиторію;
+- **стан платформи** — що показує Netlify та GitHub Actions;
+- **фактичну відповідь** — що повертає DNS або production endpoint;
+- **перевірку** — яку команду чи тест реально виконано;
+- **історичний факт** — що було підтверджено на конкретну дату.
+
+Не використовуй старі IP, deploy ID, лічильники сторінок або результати перевірок як докази поточного стану.
 
 ---
 
-## 7. Відкат (антикрихкість)
-
-**Повний алгоритм при падінні сайту (триаж → гілки → дії): `docs/runbook.md`.**
-
-| Ситуація | Дія |
-|----------|-----|
-| Щось зламалося **ДО** зміни DNS | Нічого не зламано: старий сервер (`34.216.117.25`, `54.149.79.189`) досі працює. Виправити й повторити. |
-| Щось зламалося **ПІСЛЯ** зміни DNS | Spaceship → DNS → **повернути записані старі A-записи** назад. Трафік повернеться на openresty за TTL (мінімальний TTL = хвилини). |
-| Поганий контент на Netlify | Netlify → **Site configuration → Deploys** → вибрати останній робочий деплой → **Publish deploy** (відкат за секунди, без DNS). |
-| Сертифікат не видається | Force HTTPS лишити ВИМКНЕНИМ; HTTPS на `koztechie.fyi` просто не працюватиме, HTTP — працюватиме (як зараз). Не видаляти домен із Netlify. |
-
-**Не робити до успіху:** видаляти сайт у Netlify, змінювати NS у Spaceship
-(лишати `launch1/launch2.spaceship.net` — записи працюють при них), вимикати
-старий AWS-сервер.
-
----
-
-## 8. Старий сервер
-
-Після повної верифікації (§6): трафік уже піде на Netlify — старий
-openresty-сервер (`34.216.117.25`, `54.149.79.189`) слід вимкнути/звільнити,
-щоб лишився один відповідач. Що це за інстанс (його пароль/панель) — поза
-доступом ШІ; дії залежать від того, де він був створений.
-
----
-
-## 9. Далі за планом (НЕ частина цього кроку)
-
-- **158.** `koztechie.pp.ua` → alias 301 на основний домен (Netlify: Domain
-  management → Add alias). Тримати `.pp.ua`, поки `.fyi` не проіндексований.
-  Примітка: `pp.ua` уже відповідає через Netlify (http→https 301) — крок
-  полягає в перенаправленні на основний домен.
-- **159.** Перевірити ВСІ редиректи саме як **301** (не 302).
-- **160–161.** Заголовки безпеки та CSP — уже в `static/root/_headers`
-  (`X-Robots-Tag`, HSTS, CSP `frame-ancestors 'none'`, `default-src 'self'`).
-  Перевірити в кроці6 після міграції.
+**Головне правило:** production — тільки через `.github/workflows/deploy.yml`. DNS і TLS — за поточною конфігурацією провайдера. Відкат — за runbook і перевіреними deploy-артефактами. Жодних ручних обхідних шляхів і жодних припущень замість перевірки.
