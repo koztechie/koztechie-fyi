@@ -8,9 +8,12 @@ export function auditHomeConcept(html, lang) {
   const thesisMatch = home.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
   const thesis = textOf(thesisMatch?.[1]);
 
-  const archiveWord = lang === "en" ? /\barchive\b/i : /архів/iu;
-  if (!thesisMatch || !archiveWord.test(thesis)) {
-    errors.push("головний h1 має називати сайт архівом, а не професійною роллю автора");
+  // Самоназва сайту (архів / особистий сайт тексти-проєкти-рішення) задає
+  // автор словником; контракт забороняє лише порожній H1 і професійну роль.
+  if (!thesisMatch || !thesis) {
+    errors.push("головний h1 відсутній або порожній");
+  } else if (/[·]|(?:\b(?:розробник|архітектор|інженер|developer|architect|engineer)\b)/iu.test(thesis)) {
+    errors.push("головний h1 не може бути професійною роллю автора");
   }
 
   const heroStart = home.indexOf('<header class="home-hero">');

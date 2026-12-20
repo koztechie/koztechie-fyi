@@ -2,17 +2,17 @@
   "site": {
     "name": "koztechie",
     "name_en": "koztechie",
-    "title": "The koztechie archive: projects, code, and writing.",
+    "title": "koztechie — texts, projects, code and decisions.",
     "feed_title": "koztechie — English",
-    "bio_short": "The koztechie archive of projects, code, and writing.",
-    "og_image_alt": "koztechie — an archive of projects, code, and writing.",
+    "bio_short": "A personal site: texts, projects, code and documented experience.",
+    "og_image_alt": "koztechie — a personal site with texts, projects, code and technical notes.",
     "date_suffix": ""
   },
   "home": {
-    "browser_title": "koztechie — an archive of projects, code, and writing",
+    "browser_title": "koztechie — texts, projects, code and decisions",
     "latest_title": "Latest entries",
     "sections_title": "What's here",
-    "thesis": "An archive of projects, decisions, and mistakes.",
+    "thesis": "Texts, projects, decisions, mistakes and their consequences.",
     "sections_desc": {
       "manifest": "the rules and principles of this site.",
       "practice": "tools, experiments, and technical notes.",
