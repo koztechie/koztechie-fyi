@@ -2,13 +2,16 @@
 title: "Зараз"
 lang: uk
 layout: now.njk
-updated: 2026-12-17
-summary: "Над чим я зараз працюю: підсумки хакатону Relate by Neo4j, особистий сайт koztechie.fyi та наративна гра NICHLYST."
+updated: 2026-12-20
+summary: "Над чим я зараз працюю: хакатон Open Agentic Web Challenge, підсумки Relate by Neo4j, особистий сайт koztechie.fyi та наративна гра NICHLYST."
 og_description: "Сторінка «Зараз». Над чим я працюю саме в цей час."
 translation_status: complete
 draft: false
 season: "грудень 2026 року"
 working_on:
+  - label: "Open Agentic Web Challenge"
+    url: "https://github.com/koztechie/agentic-site-observatory"
+    detail: "— агентний сайт-спостерігач: конформанс-діагностика для агентних сайтів (що вони віддають агентам, хто бачить трафік, які можливості відкриті). Дедлайн 11 січня. Розгорнув два безкоштовні хости (GitHub Pages + Netlify) із перевіреним CORS; офіційний `check_site` дає PASS на публічному URL; повний демо-ланцюжок — аналіз, картки, згода, крос-сайт виклик — працює без жодного ключа й акаунта. Далі: відео та заявка."
   - label: "Relate by Neo4j Hackathon"
     url: "https://github.com/koztechie/cascade"
     detail: "— граф змін для e-commerce-каталогів (перевірка запланованої зміни до публікації). Результати хакатону оголошено 17 грудня: серед 3 призерів, 18 відзнак і 5 Community Choice проєкт не потрапив (2 000 учасників, 700+ робіт). Подання, репозиторій, стаття dev.to, відео й глядач лишаються в портфоліо назавжди; написав підсумок `LESSONS.md` — що спрацювало, що ні, що б зрізав. Наступний крок: одне рішення про наступний проєкт до 31 грудня."
