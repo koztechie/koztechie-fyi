@@ -1,225 +1,235 @@
 {
-  "name": "koztechie.fyi — реєстр машиноперевірюваних обіцянок",
-  "version": "1.0",
+  "name": "koztechie.fyi — реєстр машиноперевірюваних контрактів",
+  "version": "1.1",
   "created": "2026-12-13",
-  "source": "біблія §5 (REBELLION CONTRACT), docs/TECH_STANDARDS.md, docs/DECISIONS.md §45–53",
-  "note": "Кожне технічне зобов'язання сайту: ідентифікатор, правило, метод перевірки, поріг, винятки, відповідальний тест. Статуси перевіряються щозбірки (npm run check / npm run qa:all) та в CI; повний фактичний прогін — docs/baseline/technical-baseline.md (етап 009). Зміни зобов'язань — через docs/DECISIONS.md (етап 029: цінності ≠ гарантії).",
+  "updated": "2026-12-20",
+  "source": [
+    "docs/DECISIONS.md §§45–54, 79–81",
+    "docs/TECH_STANDARDS.md",
+    "docs/TRANSFORMATION-256.md",
+    "scripts/check.mjs",
+    "scripts/size-budget.mjs",
+    "scripts/qa-all.mjs",
+    ".github/workflows/qa.yml",
+    ".github/workflows/deploy.yml"
+  ],
+  "note": "Реєстр містить 27 технічних контрактів koztechie.fyi. Кожен запис визначає правило, метод перевірки, поріг, винятки й відповідальний тест або workflow. Не всі контракти запускаються кожною командою: npm run check виконує базові перевірки; npm run qa:all оркеструє локальний набір QA; окремі перевірки доступності, Lighthouse, HTML, DNS і production виконуються відповідними CI jobs та deploy workflow. docs/baseline/technical-baseline.md — датований базовий прогін від 2026-12-12, а не доказ поточного стану production. Зміна контракту потребує явного рішення в docs/DECISIONS.md; технічна реалізація та цей реєстр мають бути синхронізовані. Цінність, намір, тест і підтверджений результат — різні речі.",
   "contracts": [
     {
       "id": "JS-ZERO",
-      "rule": "Нуль байт виконуваного клієнтського JavaScript у публічних сторінках",
-      "method": "Статичний скан dist: відсутність виконуваних <script>, inline-хендлерів і .js-файлів",
-      "threshold": "0",
-      "exceptions": "Декларативний JSON-LD (дані, не виконуваний код); службові редиректи хостингу",
-      "test": "scripts/check.mjs — гейт «7а. Нуль JS»"
+      "rule": "У публічному production HTML немає виконуваного клієнтського JavaScript.",
+      "method": "Статична перевірка dist: скан HTML на script-теги, inline-обробники подій і javascript: URL; окрема перевірка відсутності .js-файлів.",
+      "threshold": "0 виконуваних script-тегів; 0 inline-обробників; 0 javascript: URL; 0 .js-файлів.",
+      "exceptions": "script type=application/ld+json дозволений: це структуровані дані, а не виконуваний код.",
+      "test": "scripts/check.mjs — гейт «7а. Нуль JS»; scripts/live-probe-light.mjs перевіряє production."
     },
     {
       "id": "NO-THIRD-PARTY-ORIGINS",
-      "rule": "Жодних запитів до сторонніх origin під час читання (трекери, CDN, реклама)",
-      "method": "Скан усіх HTML на сторонні origin (шрифти, CSS, зображення, iframe, скрипти, preconnect)",
-      "threshold": "0",
-      "exceptions": "Власні канонічні absolute-URL (koztechie.fyi) не є сторонніми",
-      "test": "scripts/check.mjs — гейт «4. Сторонні origin у dist/»"
+      "rule": "Публічні сторінки не залежать від сторонніх origin для відображення основного вмісту.",
+      "method": "Статичний аналіз зібраного HTML та ресурсних посилань на сторонні origin: стилі, шрифти, зображення, iframe, скрипти, preconnect та інші зовнішні залежності.",
+      "threshold": "0 несанкціонованих сторонніх origin у перевірюваних посиланнях.",
+      "exceptions": "Канонічні absolute URL власного домену https://koztechie.fyi/ не є сторонніми. Зовнішні посилання, які читач відкриває свідомо, не є ресурсними залежностями сторінки.",
+      "test": "scripts/check.mjs — гейт «4. Сторонні origin у dist/». Це статична перевірка посилань, а не універсальний доказ поведінки будь-якого браузера чи мережі."
     },
     {
       "id": "PAGE-BUDGET",
-      "rule": "Сторінка (HTML + активна пара CSS) у межах бюджету після Brotli",
-      "method": "size-budget: HTML кожного файлу + fingerprinted CSS, стиснення Brotli q11",
-      "threshold": "≤ 50 KiB",
-      "exceptions": "JS відсутній за замовчуванням; зображення й RSS — окремі бюджети",
-      "test": "scripts/size-budget.mjs — «1. Сторінка»"
+      "rule": "Кожна HTML-сторінка разом з активною парою CSS вкладається у встановлений бюджет передавання.",
+      "method": "Для кожного HTML обчислюється Brotli q11; до результату додається Brotli q11 активних fingerprinted site.css і print.css. Старі CSS fingerprints для N-1 continuity не враховуються як активні.",
+      "threshold": "≤ 50 KiB на сторінку.",
+      "exceptions": "Зображення та RSS мають окремі бюджети. Клієнтський JavaScript заборонений окремим контрактом.",
+      "test": "scripts/size-budget.mjs — розділ «1. Сторінка»; scripts/check.mjs окремо перевіряє Brotli-бюджет HTML."
     },
     {
       "id": "CSS-BUDGET",
-      "rule": "Активна пара CSS (site + print) у межах бюджету",
-      "method": "Сума розмірів активних fingerprinted CSS-файлів",
-      "threshold": "≤ 15 KiB",
-      "exceptions": "Невикористані застарілі fingerprint-файли не рахуються як активні",
-      "test": "scripts/size-budget.mjs — «2. Активна пара CSS»; G-07 у scripts/check.mjs"
+      "rule": "Сумарний розмір активної пари CSS не перевищує встановлений бюджет.",
+      "method": "Сума Brotli q11-розмірів активних fingerprinted site.css і print.css, визначених за посиланнями в зібраному сайті.",
+      "threshold": "≤ 15 KiB.",
+      "exceptions": "Старі fingerprinted CSS-файли, які тимчасово зберігаються для N-1 continuity, не входять до бюджету активної пари.",
+      "test": "scripts/size-budget.mjs — розділ «2. Активна пара CSS»; scripts/check.mjs — перевірка активної CSS-пари."
     },
     {
       "id": "IMAGE-BUDGET",
-      "rule": "Кожне зображення в межах бюджету",
-      "method": "size-budget: розмір файлу кожного зображення",
-      "threshold": "≤ 80 KiB",
-      "exceptions": "Немає",
-      "test": "scripts/size-budget.mjs — «4. Зображення»"
+      "rule": "Кожне публічне зображення, крім favicon-набору, вкладається в окремий бюджет.",
+      "method": "Для кожного зображення у dist обчислюється Brotli q11-розмір файлу.",
+      "threshold": "≤ 80 KiB на файл.",
+      "exceptions": "Favicon та пов'язані іконки перевіряються окремим бюджетом. Це ліміт стисненого розміру за метрикою скрипту, а не обмеження декодованого розміру зображення.",
+      "test": "scripts/size-budget.mjs — розділ «4. Зображення»."
     },
     {
       "id": "SITE-BUDGET",
-      "rule": "Загальний розмір сайту без зображень і feed.xml",
-      "method": "size-budget: сума файлів dist",
-      "threshold": "≤ 2 MiB",
-      "exceptions": "Зображення і RSS — окремі бюджети",
-      "test": "scripts/size-budget.mjs — «7. Сайт»"
+      "rule": "Сумарний Brotli q11-розмір файлів сайту, за винятком зображень і RSS-фіду, не перевищує бюджет.",
+      "method": "Сума Brotli q11-розмірів файлів dist після виключення зображень та feed.xml.",
+      "threshold": "≤ 2 MiB.",
+      "exceptions": "Зображення та feed.xml не входять до цієї суми. Favicon та webmanifest залишаються в загальному бюджеті.",
+      "test": "scripts/size-budget.mjs — розділ «8. Сайт»."
     },
     {
       "id": "FEED-BUDGET",
-      "rule": "Основний RSS-фід у межах бюджету",
-      "method": "size-budget: розмір feed.xml",
-      "threshold": "≤ 500 KiB (попередження)",
-      "exceptions": "EN-фід — аналогічно за змістом",
-      "test": "scripts/size-budget.mjs — «8. /feed.xml»"
+      "rule": "Основний RSS-фід не повинен непомітно розростатися до надмірного розміру.",
+      "method": "Обчислення Brotli q11-розміру /feed.xml.",
+      "threshold": "≤ 500 KiB — попередження, не помилка збірки.",
+      "exceptions": "Фід містить повні матеріали й не обрізається заради проходження бюджету. Наявний size-budget не встановлює окремого порога для /en/feed.xml.",
+      "test": "scripts/size-budget.mjs — розділ «7. /feed.xml»."
     },
     {
       "id": "CONTRAST-AAA",
-      "rule": "Контраст звичайного тексту не нижче AAA",
-      "method": "palette-check: обчислення співвідношення токенів теми",
-      "threshold": "≥ 7:1 (фактично ink/paper 14.43:1, ink-dim/paper 8.04:1)",
-      "exceptions": "UI-елементи — AA ≥4.5:1; неекранований контент — ні",
-      "test": "scripts/palette-check.mjs (входить у npm run check)"
+      "rule": "Затверджені пари кольорів для звичайного тексту забезпечують контраст не нижче WCAG AAA.",
+      "method": "Обчислення контрасту токенів палітри в scripts/palette-check.mjs.",
+      "threshold": "≥ 7:1 для перевірюваних пар звичайного тексту.",
+      "exceptions": "Контракт перевіряє визначені пари токенів палітри, а не кожну можливу комбінацію довільного контенту. Контраст нетекстових UI-компонентів оцінюється окремо за відповідними критеріями WCAG.",
+      "test": "scripts/palette-check.mjs — входить у npm run check."
     },
     {
       "id": "A11Y-WCAG22-AA",
-      "rule": "Відповідність WCAG2.2 AA всіма доступними способами",
-      "method": "axe-core аудит кожної публічної сторінки в усіх режимах (десктоп/мобільний, light/dark, forced-colors, zoom)",
-      "threshold": "0 порушень;0 комбінацій з помилкою",
-      "exceptions": "Немає; недоступні для автоматизації випадки — ручний AT-аудит (етап 020 фази XIII)",
-      "test": "scripts/a11y-matrix.mjs (A11Y_MATRIX_USE_EXISTING_SERVER=1)"
+      "rule": "Автоматизована матриця доступності не виявляє порушень перевірюваних критеріїв WCAG 2.2 AA та визначених додаткових умов.",
+      "method": "Playwright + axe-core перевіряють HTML-сторінки у семи режимах: типовий, forced-colors, prefers-contrast: more, reduced-motion, reflow 320 px, zoom 200% та збільшений інтервал тексту. Окремо перевіряються overflow, видимість фокуса й obscuration.",
+      "threshold": "0 axe-core violations; 0 невдалих комбінацій сторінка × режим; 0 провалів додаткових перевірок скрипту.",
+      "exceptions": "Автоматизована матриця не доводить повної відповідності WCAG і не замінює ручне тестування клавіатурою, скрінрідерами та іншими assistive technologies. Ручний AT-аудит залишається окремою роботою.",
+      "test": "scripts/a11y-matrix.mjs; CI job «A11y matrix — primary gate» у .github/workflows/qa.yml. Pa11y CI запускається окремо в measured-quality job."
     },
     {
       "id": "HTML-VALID",
-      "rule": "Зібраний HTML валідний",
-      "method": "html-validate за конфігом .htmlvalidate.json для dist/**/*.html",
-      "threshold": "0 помилок",
-      "exceptions": "Немає",
-      "test": "npx --prefix scripts/tools html-validate (CI, етап 009)"
+      "rule": "Зібрані HTML-документи проходять перевірку конфігурацією html-validate.",
+      "method": "html-validate перевіряє dist/**/*.html за .htmlvalidate.json.",
+      "threshold": "0 помилок html-validate.",
+      "exceptions": "Немає задекларованих винятків; зміна конфігурації має бути обґрунтована й узгоджена з фактичним HTML.",
+      "test": "CI measured-quality job: npx --prefix scripts/tools html-validate --config .htmlvalidate.json \"dist/**/*.html\"."
     },
     {
       "id": "INTERNAL-LINKS",
-      "rule": "Жодних битих внутрішніх посилань і якорів",
-      "method": "linkcheck: усі внутрішні href проти dist + якорі + sitemap + RSS",
-      "threshold": "0 битих",
-      "exceptions": "Зовнішні URL перевіряє окремий live-probe, не linkcheck",
-      "test": "scripts/linkcheck.mjs (npm run linkcheck)"
+      "rule": "Внутрішні посилання, якорі та посилання з sitemap і RSS ведуть до наявних цілей.",
+      "method": "Перевірка внутрішніх href проти dist, наявності цільових якорів, sitemap і RSS.",
+      "threshold": "0 битих внутрішніх посилань і якорів.",
+      "exceptions": "Зовнішні URL перевіряються окремими live-probe та external-linkcheck процедурами; їхня доступність не є частиною локальної перевірки dist.",
+      "test": "scripts/check.mjs — вбудована перевірка посилань; окрема команда npm run linkcheck."
     },
     {
       "id": "RSS-VALID",
-      "rule": "RSS-фіди uk/en валідні й повні",
-      "method": "Перевірка структури, self-link, MIME, кодування, дат, відсутності чернеток",
-      "threshold": "0 помилок",
-      "exceptions": "Чернетки (draft: true) не потрапляють у фід за замовчуванням",
-      "test": "scripts/check.mjs — гейт «7і. RSS фіди»"
+      "rule": "Український та англійський RSS-фіди мають коректну структуру й містять повні опубліковані матеріали.",
+      "method": "Перевірка RSS 2.0, self-link, MIME, кодування, дат, абсолютних URL, CDATA, повноти вмісту та відсутності чернеток.",
+      "threshold": "0 помилок структурної та змістової перевірки.",
+      "exceptions": "Матеріали з draft: true не потрапляють у фід. Фіди можуть містити повний архів і не обрізаються заради розміру.",
+      "test": "scripts/check.mjs — гейт «7і. RSS фіди» для /feed.xml та /en/feed.xml."
     },
     {
       "id": "SITEMAP-HREFLANG",
-      "rule": "Sitemap містить лише канонічні індексовані сторінки; hreflang-пари узгоджені з HTML",
-      "method": "Звірка публічних сторінок ↔ sitemap ↔ hreflang ↔ robots-meta",
-      "threshold": "повний збіг;0 зайвих записів",
-      "exceptions": "Стабіви noindex,404 і чернетки — поза sitemap",
-      "test": "scripts/check.mjs — гейти «7т. hreflang у sitemap», «7и. noindex-парність»"
+      "rule": "Sitemap містить належні публічні canonical URL; мовні альтернативи в sitemap узгоджені з hreflang у HTML.",
+      "method": "Зіставлення публічних маршрутів, sitemap, HTML hreflang, мовних пар і robots/noindex-стану.",
+      "threshold": "Повний збіг очікуваних записів; 0 зайвих або відсутніх hreflang-зв'язків.",
+      "exceptions": "404, чернетки та noindex-заглушки не є індексованими сторінками й не потрапляють до sitemap. Для заглушок діє окремий контракт мовної навігації.",
+      "test": "scripts/check.mjs — гейти «7т. hreflang у sitemap», «7и. robots.txt і _headers» та перевірки заглушок."
     },
     {
       "id": "REDIRECTS-301",
-      "rule": "Усі правила _redirects — саме 301 (і локалізована 404), без циклів і ланцюжків",
-      "method": "Скан static/root/_redirects і згенованих правил",
-      "threshold": "0 правил з іншим статусом, окрім передбачених 404-fallback",
-      "exceptions": "Локалізована /en/* → /en/404.html404 — передбачений fallback",
-      "test": "scripts/check.mjs — гейт «7р. Редиректи: саме 301»"
+      "rule": "Зареєстровані постійні перенаправлення реалізовані як 301; локалізовані 404 залишаються 404.",
+      "method": "Перевірка static/root/_redirects, синхронізації з docs/redirects.md, обов'язкових доменних правил, наявності кінцевих маршрутів і redirect matrix.",
+      "threshold": "0 неузгоджених правил; 0 циклів і зайвих ланцюжків; усі постійні перенаправлення мають статус 301.",
+      "exceptions": "Локалізовані 404 fallback для відсутніх маршрутів /en/* та інших визначених мовних маршрутів не є редиректами 301.",
+      "test": "scripts/check.mjs — гейт «7р. Редиректи: саме 301»; production live-probe перевіряє критичні доменні перенаправлення."
     },
     {
       "id": "BUILD-DETERMINISM",
-      "rule": "Той самий вихідний стан дає ідентичну збірку",
-      "method": "Два послідовні npm run build порівнюють хеші dist (за SOURCE_DATE_EPOCH)",
-      "threshold": "ідентичний dist-дерево",
-      "exceptions": "version.json залежить від HEAD — порівнюється без нього; epoch фіксується",
-      "test": "npm run check:determinism"
+      "rule": "Однаковий вихідний стан і однакове середовище збірки дають ідентичне дерево dist.",
+      "method": "Два послідовні production build виконуються з фіксованим SOURCE_DATE_EPOCH; результати порівнюються за хешами.",
+      "threshold": "Ідентичне дерево dist після визначених нормалізацій.",
+      "exceptions": "version.json містить provenance поточного HEAD і порівнюється за правилами scripts/check-determinism.mjs; це не дозвіл на довільну недетермінованість інших файлів.",
+      "test": "npm run check:determinism; CI job «Verify build determinism» у .github/workflows/qa.yml."
     },
     {
       "id": "NODE-PIN",
-      "rule": "Версія Node узгоджена в усіх конфігураціях",
-      "method": "Звірка .nvmrc ↔ netlify.toml NODE_VERSION ↔ package.json engines",
-      "threshold": "повний збіг (22.22.2)",
-      "exceptions": "Немає; зміна — лише окремим рішенням",
-      "test": "npm run check:node-pin (G-09)"
+      "rule": "Версія Node.js для локального та Netlify build-середовища узгоджена.",
+      "method": "Зіставлення .nvmrc і NODE_VERSION у netlify.toml; package.json engines задає сумісний діапазон, а не точний pin.",
+      "threshold": ".nvmrc і netlify.toml NODE_VERSION повністю збігаються; поточний pin репозиторію — 22.22.2.",
+      "exceptions": "package.json engines: >=22 не є точним pin. Зміна фактичної версії потребує перевірки сумісності, lockfile, CI та окремого рішення.",
+      "test": "npm run check:node-pin — G-09; перевірка виконується в CI та production deploy workflow."
     },
     {
       "id": "DEPLOY-PIN",
-      "rule": "Закріплена версія інструмента деплою відповідає lockfile",
-      "method": "Звірка версії netlify-cli у deploy.yml ↔ scripts/tools/package-lock.json",
-      "threshold": "точний збіг",
-      "exceptions": "Оновлення — лише з перевіреним джерелом (етап 217)",
-      "test": "npm run check:deploy-pin (G-16)"
+      "rule": "Netlify CLI для production deploy закріплений точною версією та узгоджений із tools lockfile.",
+      "method": "Перевірка scripts/tools/package.json, scripts/tools/package-lock.json і команди в .github/workflows/deploy.yml.",
+      "threshold": "netlify-cli@27.20.0 у package manifest і lockfile; deploy workflow викликає CLI через npx --prefix scripts/tools.",
+      "exceptions": "Оновлення версії — лише після перевірки джерела, lockfile, deploy workflow і відповідного етапу плану. Глобальний або плаваючий npx --yes netlify-cli не допускається.",
+      "test": "npm run check:deploy-pin — G-16; scripts/check-deploy-pin.mjs."
     },
     {
       "id": "MOBILE-PERF-GATES",
-      "rule": "Мобільні метрики в межах error-гейтів",
-      "method": "Lighthouse mobile (симуляція) на ключових сторінках",
-      "threshold": "LCP ≤1500 мс; CLS = 0; TBT ≤1000 мс; SEO ≥0.95",
-      "exceptions": "Performance-бали нижче0.95 — warning, не error (зафіксовано в конфігурації)",
-      "test": "npm run check:lighthouse-mobile (G-10)"
+      "rule": "Мобільний Lighthouse-звіт відповідає визначеним error-гейтам для ключових сторінок.",
+      "method": "Lighthouse CI запускається з mobile form factor і throttlingMethod=simulate; окремий скрипт перевіряє, що конфігурація зберігає потрібні асерти.",
+      "threshold": "LCP ≤ 1500 ms; CLS = 0; TBT ≤ 1000 ms; SEO score ≥ 0.95.",
+      "exceptions": "Це CI-пороги, а не гарантія однакових метрик на кожному реальному пристрої чи мережі. Performance category нижче 0.95 у відповідній mobile-конфігурації є warning, а не окремим error-гейтом.",
+      "test": "npm run check:lighthouse-mobile перевіряє конфігурацію; фактичний Lighthouse CI mobile run виконується в measured-quality job .github/workflows/qa.yml."
     },
     {
       "id": "DESKTOP-LIGHTHOUSE",
-      "rule": "Десктопні аудити Lighthouse у межах асертів",
-      "method": "LHCI autorun з .lighthouserc.json на dist",
-      "threshold": "усі асертні категорії пройдено (фактично: perf0.91–1.0, a11y/SEO/BP =1)",
-      "exceptions": "Збій мережі/самого Lighthouse — перезапуск, не послаблення",
-      "test": "npx @lhci/cli autorun --config=.lighthouserc.json (CI)"
+      "rule": "Десктопні Lighthouse-аудити проходять асерти конфігурації LHCI.",
+      "method": "Lighthouse CI запускається для URL, визначених у .lighthouserc.json, із трьома прогонами на кожну сторінку.",
+      "threshold": "Performance ≥ 0.95; Accessibility = 1.00; SEO ≥ 0.95; LCP ≤ 1500 ms; CLS = 0; TBT = 0 ms.",
+      "exceptions": "Історичні значення Lighthouse не є постійною характеристикою сайту. Збій інструмента або середовища розслідується; пороги не послаблюються лише для зеленого результату.",
+      "test": "LHCI autorun --config=.lighthouserc.json у measured-quality job .github/workflows/qa.yml."
     },
     {
       "id": "A11Y-STATEMENT-FRESH",
-      "rule": "Заява доступності не застаріла",
-      "method": "Звірка дати заяви відносно дати збірки",
-      "threshold": "≤ 90 днів",
-      "exceptions": "Немає",
-      "test": "scripts/check.mjs — G-14"
+      "rule": "Українська й англійська заяви доступності мають актуальну дату перегляду та канал зворотного зв'язку.",
+      "method": "scripts/check.mjs перевіряє updated у вихідних Markdown-файлах, вік дати, mailto на зібраних сторінках і Contact у security.txt.",
+      "threshold": "updated не старше 90 днів; обидві сторінки та контактний канал наявні.",
+      "exceptions": "Це перевірка актуальності дати й наявності каналу, а не доказ того, що кожен пункт заяви повторно перевірений вручну.",
+      "test": "scripts/check.mjs — G-14 ACCESSIBILITY STATEMENT; production email-dns-gate додатково перевіряє security.txt."
     },
     {
       "id": "NICHLYST-LCP-IMAGES",
-      "rule": "Перший кадр NICHLYST завантажується пріоритетно, решта — lazy",
-      "method": "Перевірка атрибутів img у зібраному HTML сторінки гри",
-      "threshold": "eager + fetchpriority=high; srcset450w/700w; розміри13–18 КіБ; без style=; решта lazy",
-      "exceptions": "Немає",
-      "test": "scripts/check.mjs — G-19"
+      "rule": "Перше зображення галереї NICHLYST має пріоритет завантаження; наступні зображення завантажуються відкладено.",
+      "method": "Перевірка зібраного HTML української та англійської сторінок NICHLYST: кількість figure, атрибути першого img, responsive srcset і loading наступних зображень.",
+      "threshold": "3 figure; перше img має очікувані src, loading=eager, fetchpriority=high, decoding=async, srcset і sizes; решта img — loading=lazy.",
+      "exceptions": "Контракт перевіряє HTML-атрибути та структуру галереї, а не фактичний LCP на всіх пристроях. Метрики перевіряються окремими Lighthouse-гейтами.",
+      "test": "scripts/check.mjs — G-19 NICHLYST LCP IMAGE."
     },
     {
       "id": "TRANSLATION-PARITY",
-      "rule": "Словники інтерфейсу uk/en парні; стабіви коректні",
-      "method": "Звірка ключів uk ↔ en і noindex-маркування стабів",
-      "threshold": "повна парність ключів (фактично105/105);0 порожніх значень",
-      "exceptions": "Контентні записи без перекладу — стабі з noindex, не порожність",
-      "test": "scripts/check.mjs — «7з. UI без хардкоду» (парність), «7л-а. Заглушки»"
+      "rule": "Словники інтерфейсу українською та англійською мають парні ключі; неперекладений контент позначається як noindex-заглушка.",
+      "method": "Зіставлення ключів UI-словників uk/en, перевірка порожніх значень, мовних посилань і noindex-стану заглушок.",
+      "threshold": "Повна парність ключів; 0 порожніх значень; 0 заглушок, помилково включених до індексації, sitemap або RSS.",
+      "exceptions": "Контентний матеріал без готового перекладу може мати noindex-заглушку з посиланням на оригінал. Це не повноцінна англійська версія.",
+      "test": "scripts/check.mjs — «7з. UI без хардкоду» та «7л-а. Заглушки перекладів»."
     },
     {
       "id": "HOMEPAGE-NO-CTA",
-      "rule": "На головній немає головної дії/CTA-кнопки (анті-воронка)",
-      "method": "Структурний і візуальний контракт головної (порядок H1 → записи → покажчик → NICHLYST, контакт — звичайний пункт)",
-      "threshold": "0 CTA-елементів;0 порушень порядку",
-      "exceptions": "Немає (§45, §47: свобода > монетизація)",
-      "test": "npm run test:home-contact, npm run test:home-concept (G-07)"
+      "rule": "Головна залишається архівним входом, а не маркетинговою воронкою: без головної CTA-кнопки та примусової конверсії.",
+      "method": "Структурна перевірка шаблону й UI-словників; fixtures перевіряють концепцію головної, ієрархію контактного посилання та його візуальний пріоритет.",
+      "threshold": "0 CTA-текстів і CTA-приміток у заборонених полях; структура та пріоритет елементів відповідають затвердженій моделі головної.",
+      "exceptions": "Звичайне текстове посилання на контакт дозволене й не є CTA-кнопкою або воронкою.",
+      "test": "scripts/check.mjs — G-07; npm run test:home-contact, npm run test:home-contact-visual, npm run test:home-concept."
     },
     {
       "id": "VOICE-CLEAN",
-      "rule": "Заборонена лексика й заклики до дій відсутні в контенті та шаблонах",
-      "method": "voice-lint: заборонені корені, соцмережні домени, CTA-патерни",
-      "threshold": "0 збігів",
-      "exceptions": "Спеціальні винятки, позначені в самому скрипті (skipQuoted)",
-      "test": "npm run voice-lint (входить у qa:all)"
+      "rule": "Публічний контент і шаблони не містять визначеної забороненої лексики, небажаних соціальних посилань і шаблонних закликів до дії.",
+      "method": "voice-lint сканує Markdown, Nunjucks і JSON у content/ та src/; перевіряє визначені лексичні корені, домени платформ, CTA-патерни й редакційні обмеження.",
+      "threshold": "0 неприпустимих збігів за правилами скрипту.",
+      "exceptions": "Винятки вузько визначені в самому скрипті для окремих патернів, зокрема skipQuoted. Це не загальний дозвіл цитувати будь-який заборонений текст.",
+      "test": "npm run voice-lint — входить у npm run qa:all; fixtures — npm run test:voice-lint."
     },
     {
       "id": "EMAIL-DNS",
-      "rule": "Поштова інфраструктура задокументована й дійсна",
-      "method": "Перевірка DNS TXT/MX: SPF, DKIM, DMARC, security.txt Contact",
-      "threshold": "усі записи наявні й відповідають політиці",
-      "exceptions": "Політика DMARC — за окремим рішенням автора",
-      "test": "npm run email-dns-gate (G-01, входить у deploy.yml)"
+      "rule": "Публічний поштовий канал має працездатні DNS-записи та контакт у security.txt.",
+      "method": "DNS-перевірка MX, SPF, DKIM для визначеного selector, наявності DMARC TXT і HTTPS-перевірка Contact у /.well-known/security.txt.",
+      "threshold": "MX, SPF, DKIM, DMARC і валідний mailto Contact наявні.",
+      "exceptions": "Скрипт перевіряє наявність DMARC, але не доводить відповідність конкретній політиці DMARC. Політика визначається окремим рішенням.",
+      "test": "npm run email-dns-gate — G-01; запускається в production deploy workflow; fixture — npm run test:email-dns-gate."
     },
     {
       "id": "DEPLOY-PROVENANCE",
-      "rule": "Опублікований dist відповідає перевіреній ревізії",
-      "method": "version.json.sha ↔ HEAD; x-commit meta у всіх HTML; verify artifact = measured input",
-      "threshold": "повний збіг; розбіжність = блокування деплою",
-      "exceptions": "Локальний розробницький контекст — не production",
-      "test": "scripts/check.mjs — «DEPLOY PROVENANCE»; deploy.yml «Verify deploy artifact matches measured input»"
+      "rule": "Production deploy публікує саме той артефакт, який пройшов попередні QA та вимірювання.",
+      "method": "Зіставлення version.json.sha та x-commit у всіх HTML з очікуваним Git SHA; deploy workflow окремо звіряє SHA-256 завантаженого dist з артефактом static QA job.",
+      "threshold": "Повний збіг очікуваного Git SHA та SHA-256 артефакту; будь-яка розбіжність блокує deploy.",
+      "exceptions": "Локальна збірка й legacy rollback-контекст не є доказом provenance поточного production deploy. Legacy-режим має бути явно дозволений скриптом.",
+      "test": "scripts/check.mjs — DEPLOY PROVENANCE; .github/workflows/deploy.yml — «Verify deploy artifact matches measured input»; scripts/live-probe-light.mjs перевіряє production version.json та x-commit."
     },
     {
       "id": "POST-DEPLOY-SMOKE",
-      "rule": "Після деплою production відповідає очікуваній ревізії та контрактам",
-      "method": "live-probe:light: редиректи,404, MIME фідів, canonical-домен, попередні CSS-контракти",
-      "threshold": "усі проби зелені; інакше авто-відкат",
-      "exceptions": "Таймаути поширення edge — rerun (див. docs/lessons.md,2026-12-12); кандидат: ретраї (етапи226/250)",
-      "test": "deploy.yml — «Post-deploy live smoke»"
+      "rule": "Після production deploy live smoke перевіряє критичні сторінки, заголовки безпеки, кешування та provenance очікуваної ревізії.",
+      "method": "scripts/live-probe-light.mjs перевіряє критичні URL українською й англійською, CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Cache-Control, /version.json, x-commit і stylesheet.",
+      "threshold": "Усі обов'язкові проби успішні; невдалий smoke запускає автоматичний rollback до попереднього ready production deploy та створення incident issue.",
+      "exceptions": "Автоматичних повторних спроб для transient edge-propagation timeout не реалізовано. Такий збій не можна називати успішною перевіркою: він проходить чинний failure/rollback шлях. Legacy rollback може явно пропустити provenance лише для попереднього релізу без version.json.",
+      "test": ".github/workflows/deploy.yml — «Post-deploy live smoke», «Auto-rollback on smoke failure» та «Open incident issue after smoke failure»; scripts/rollback-production.mjs; npm run live-probe:light."
     }
   ]
 }
