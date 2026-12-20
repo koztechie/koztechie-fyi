@@ -2,13 +2,16 @@
 title: "Now"
 lang: en
 layout: now.njk
-updated: 2026-12-17
-summary: "What I'm working on: wrapping up the Relate by Neo4j hackathon, this website, and my narrative game NICHLYST."
+updated: 2026-12-20
+summary: "What I'm working on: the Open Agentic Web Challenge hackathon, wrapping up Relate by Neo4j, this website, and my narrative game NICHLYST."
 og_description: "My /now page. A quick update on what I'm working on right now."
 translation_status: complete
 draft: false
 season: "December 2026"
 working_on:
+  - label: "Open Agentic Web Challenge"
+    url: "https://github.com/koztechie/agentic-site-observatory"
+    detail: "— an agent-facing site observatory: conformance diagnostics for agentic sites (what they expose to agents, who sees their traffic, which capabilities are open). Deadline 11 January. Deployed two free hosts (GitHub Pages + Netlify) with verified CORS; the official `check_site` returns PASS on the public URL; the full demo chain — analysis, cards, consent, cross-site call — works with no key and no account. Next: video and submission."
   - label: "Relate by Neo4j Hackathon"
     url: "https://github.com/koztechie/cascade"
     detail: "— a change-impact graph for e-commerce catalogs (reviewing a planned change before it ships). The hackathon results were announced on 17 December: the project did not place among the 3 winners, 18 honorable mentions and 5 Community Choice (2,000 participants, 700+ entries). The submission, repository, dev.to article, video and viewer stay in my portfolio permanently; I wrote the `LESSONS.md` post-mortem — what worked, what didn't, what I would cut. Next: one decision about the next project by 31 December."
