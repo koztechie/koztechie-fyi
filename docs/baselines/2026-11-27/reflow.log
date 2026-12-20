@@ -1,0 +1,229 @@
+Navigating to http://127.0.0.1:4173/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-320.png
+⚠️ home-320.png: 1 пікселів у межах допуску 1350; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-320-diff.png
+Navigating to http://127.0.0.1:4173/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-768.png
+⚠️ home-768.png: 2 пікселів у межах допуску 2254; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-768-diff.png
+Navigating to http://127.0.0.1:4173/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-1440.png
+⚠️ home-1440.png: 4 пікселів у межах допуску 3457; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-1440-diff.png
+Navigating to http://127.0.0.1:4173/en/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-en-320.png
+ℹ️ home-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-en-768.png
+ℹ️ home-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/home-en-1440.png
+ℹ️ home-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/nichlyst/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-320.png
+⚠️ nichlyst-320.png: 1 пікселів у межах допуску 1755; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-320-diff.png
+Navigating to http://127.0.0.1:4173/nichlyst/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-768.png
+⚠️ nichlyst-768.png: 2 пікселів у межах допуску 4000; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-768-diff.png
+Navigating to http://127.0.0.1:4173/nichlyst/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-1440.png
+⚠️ nichlyst-1440.png: 6 пікселів у межах допуску 7403; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/nichlyst-1440-diff.png
+Navigating to http://127.0.0.1:4173/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-320.png
+⚠️ poem-320.png: 1 пікселів у межах допуску 758; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-320-diff.png
+Navigating to http://127.0.0.1:4173/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-768.png
+⚠️ poem-768.png: 1 пікселів у межах допуску 1358; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-768-diff.png
+Navigating to http://127.0.0.1:4173/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-1440.png
+⚠️ poem-1440.png: 2 пікселів у межах допуску 2299; diff: /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poem-1440-diff.png
+Navigating to http://127.0.0.1:4173/en/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-en-320.png
+ℹ️ essay-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-en-768.png
+ℹ️ essay-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-en-1440.png
+ℹ️ essay-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/blog-index-320.png
+ℹ️ blog-index-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/blog-index-768.png
+ℹ️ blog-index-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/blog-index-1440.png
+ℹ️ blog-index-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/practice/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/practice-index-320.png
+ℹ️ practice-index-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/practice/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/practice-index-768.png
+ℹ️ practice-index-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/practice/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/practice-index-1440.png
+ℹ️ practice-index-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-320.png
+ℹ️ cemetery-index-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-768.png
+ℹ️ cemetery-index-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-1440.png
+ℹ️ cemetery-index-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-en-320.png
+ℹ️ cemetery-index-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-en-768.png
+ℹ️ cemetery-index-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-index-en-1440.png
+ℹ️ cemetery-index-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/poetry/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poetry-index-320.png
+ℹ️ poetry-index-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/poetry/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poetry-index-768.png
+ℹ️ poetry-index-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/poetry/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/poetry-index-1440.png
+ℹ️ poetry-index-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-320.png
+ℹ️ essay-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-768.png
+ℹ️ essay-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/blog/blog-manifesto/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/essay-1440.png
+ℹ️ essay-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-320.png
+ℹ️ cemetery-entry-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-768.png
+ℹ️ cemetery-entry-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-1440.png
+ℹ️ cemetery-entry-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-en-320.png
+ℹ️ cemetery-entry-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-en-768.png
+ℹ️ cemetery-entry-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/cemetery/svitlogics/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/cemetery-entry-en-1440.png
+ℹ️ cemetery-entry-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-320.png
+ℹ️ now-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-768.png
+ℹ️ now-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-1440.png
+ℹ️ now-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-en-320.png
+ℹ️ now-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-en-768.png
+ℹ️ now-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/now/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/now-en-1440.png
+ℹ️ now-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-320.png
+ℹ️ contact-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-768.png
+ℹ️ contact-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-1440.png
+ℹ️ contact-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-en-320.png
+ℹ️ contact-en-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-en-768.png
+ℹ️ contact-en-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/contact/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/contact-en-1440.png
+ℹ️ contact-en-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/translation-stub-320.png
+ℹ️ translation-stub-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/translation-stub-768.png
+ℹ️ translation-stub-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/en/poetry/vnutrishnya-monholiya/
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/translation-stub-1440.png
+ℹ️ translation-stub-1440.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/404.html
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/not-found-320.png
+ℹ️ not-found-320.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/404.html
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/not-found-768.png
+ℹ️ not-found-768.png: знімок архетипу збережено для дизайн-рев’ю
+Navigating to http://127.0.0.1:4173/404.html
+Waiting for timeout 1000...
+Capturing screenshot into /home/koztechie/projects/personal/koztechie-fyi/docs/baselines/2026-11-27/reflow/not-found-1440.png
+ℹ️ not-found-1440.png: знімок архетипу збережено для дизайн-рев’ю
+РЕЗУЛЬТАТ: reflow 19 сторінки × 3 viewport пройдено

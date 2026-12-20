@@ -1,0 +1,151 @@
+
+> koztechie-fyi@0.0.0 check:determinism
+> node scripts/check-determinism.mjs
+
+
+> koztechie-fyi@0.0.0 build
+> node scripts/sync-palette-ratios.mjs && eleventy && node scripts/typography.mjs --fix && node scripts/optimize-og.mjs && node scripts/bundle-styles.mjs && node scripts/postbuild.mjs
+
+[11ty] Writing ./dist/404.html from ./src/404.njk
+[11ty] Writing ./dist/favicon.svg from ./src/favicon.svg.njk
+[11ty] Writing ./dist/feed.xml from ./src/feed.njk
+[11ty] Writing ./dist/pages.json from ./src/pages-json.njk
+[11ty] Writing ./dist/site.webmanifest from ./src/site.webmanifest.njk
+[11ty] Writing ./dist/sitemap.xml from ./src/sitemap.njk
+[11ty] Writing ./dist/en/404.html from ./src/en/404.njk
+[11ty] Writing ./dist/en/feed.xml from ./src/feed.njk
+[11ty] Writing ./dist/en/cemetery/svitlogics/index.html from ./content/en/cemetery/svitlogics.md (njk)
+[11ty] Writing ./dist/en/poetry/vnutrishnya-monholiya/index.html from ./src/stubs.njk
+[11ty] Writing ./dist/en/blog/blog-manifesto/index.html from ./content/en/blog/blog-manifesto.md (njk)
+[11ty] Writing ./dist/blog/blog-manifesto/index.html from ./content/uk/blog/blog-manifesto.md (njk)
+[11ty] Writing ./dist/cemetery/svitlogics/index.html from ./content/uk/cemetery/svitlogics.md (njk)
+[11ty] Writing ./dist/poetry/chynyv-tak-yak-vchyly/index.html from ./content/uk/poetry/chynyv-tak-yak-vchyly.md (njk)
+[11ty] Writing ./dist/poetry/v-tsi-dni-babaka/index.html from ./content/uk/poetry/v-tsi-dni-babaka.md (njk)
+[11ty] Writing ./dist/poetry/vnutrishnya-monholiya/index.html from ./content/uk/poetry/vnutrishnya-monholiya.md (njk)
+[11ty] Writing ./dist/en/index.html from ./content/en/index.md (njk)
+[11ty] Writing ./dist/index.html from ./content/uk/index.md (njk)
+[11ty] Writing ./dist/en/blog/index.html from ./content/en/blog/index.md (njk)
+[11ty] Writing ./dist/en/cemetery/index.html from ./content/en/cemetery/index.md (njk)
+[11ty] Writing ./dist/en/poetry/index.html from ./content/en/poetry/index.md (njk)
+[11ty] Writing ./dist/en/practice/index.html from ./content/en/practice/index.md (njk)
+[11ty] Writing ./dist/blog/index.html from ./content/uk/blog/index.md (njk)
+[11ty] Writing ./dist/cemetery/index.html from ./content/uk/cemetery/index.md (njk)
+[11ty] Writing ./dist/poetry/index.html from ./content/uk/poetry/index.md (njk)
+[11ty] Writing ./dist/practice/index.html from ./content/uk/practice/index.md (njk)
+[11ty] Writing ./dist/en/accessibility/index.html from ./content/en/pages/accessibility.md (njk)
+[11ty] Writing ./dist/en/colophon/index.html from ./content/en/pages/colophon.md (njk)
+[11ty] Writing ./dist/en/contact/index.html from ./content/en/pages/contact.md (njk)
+[11ty] Writing ./dist/en/manifest/index.html from ./content/en/pages/manifest.md (njk)
+[11ty] Writing ./dist/en/nichlyst/privacy/index.html from ./content/en/pages/nichlyst-privacy.md (njk)
+[11ty] Writing ./dist/en/privacy/index.html from ./content/en/pages/privacy.md (njk)
+[11ty] Writing ./dist/accessibility/index.html from ./content/uk/pages/accessibility.md (njk)
+[11ty] Writing ./dist/colophon/index.html from ./content/uk/pages/colophon.md (njk)
+[11ty] Writing ./dist/contact/index.html from ./content/uk/pages/contact.md (njk)
+[11ty] Writing ./dist/manifest/index.html from ./content/uk/pages/manifest.md (njk)
+[11ty] Writing ./dist/nichlyst/privacy/index.html from ./content/uk/pages/nichlyst-privacy.md (njk)
+[11ty] Writing ./dist/privacy/index.html from ./content/uk/pages/privacy.md (njk)
+[11ty] Writing ./dist/en/nichlyst/index.html from ./content/en/pages/nichlyst.md (njk)
+[11ty] Writing ./dist/nichlyst/index.html from ./content/uk/pages/nichlyst.md (njk)
+[11ty] Writing ./dist/en/now/index.html from ./content/en/pages/now.md (njk)
+[11ty] Writing ./dist/now/index.html from ./content/uk/pages/now.md (njk)
+[11ty] Writing ./dist/en/poetry/chynyv-tak-yak-vchyly/index.html from ./src/stubs.njk
+[11ty] Writing ./dist/en/poetry/v-tsi-dni-babaka/index.html from ./src/stubs.njk
+[11ty] Copied 27 Wrote 44 files in 2.29 seconds (52.0ms each, v3.1.8)
+=== TYPOGRAPHY FIX ===
+✅ Нормалізовано HTML-файлів: 18
+optimize-og: blog-manifesto-en-v2.png — 6.7 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-en.png — 7.0 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-uk-v2.png — 7.0 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-uk.png — 7.6 КіБ, палітра 12 кольорів
+optimize-og: home-en-v2.png — 8.3 КіБ, палітра 12 кольорів
+optimize-og: home-v2.png — 7.8 КіБ, палітра 9 кольорів
+optimize-og: home.png — 7.6 КіБ, палітра 9 кольорів
+optimize-og: nichlyst-en-v2.png — 6.6 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-en.png — 4.0 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-uk-v2.png — 6.7 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-uk.png — 4.1 КіБ, палітра 8 кольорів
+optimize-og: svitlogics-en-v2.png — 6.9 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-en.png — 6.6 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-uk-v2.png — 7.1 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-uk.png — 6.7 КіБ, палітра 12 кольорів
+optimize-og: 15 OG-зображень у межі ≤15 КіБ
+optimize-og: 38 theme-color, 36 OG/X alt-пар перевірено; favicon CSP hash синхронізовано
+bundle-styles: 4 screen styles → site.46318503648e.css; print → print.7025d2a89ff2.css
+postbuild: прибрано 1 .gitkeep з dist/
+postbuild: записано version.json для dfe985836d717f883e4e10a11ce6ed282a6b9ac1
+postbuild: згенеровано 35 directory-index 301 та 2 статуси 404
+postbuild: контекст «локально (змінної CONTEXT немає)» — production, без noindex
+
+> koztechie-fyi@0.0.0 build
+> node scripts/sync-palette-ratios.mjs && eleventy && node scripts/typography.mjs --fix && node scripts/optimize-og.mjs && node scripts/bundle-styles.mjs && node scripts/postbuild.mjs
+
+[11ty] Writing ./dist/404.html from ./src/404.njk
+[11ty] Writing ./dist/favicon.svg from ./src/favicon.svg.njk
+[11ty] Writing ./dist/feed.xml from ./src/feed.njk
+[11ty] Writing ./dist/pages.json from ./src/pages-json.njk
+[11ty] Writing ./dist/site.webmanifest from ./src/site.webmanifest.njk
+[11ty] Writing ./dist/sitemap.xml from ./src/sitemap.njk
+[11ty] Writing ./dist/en/404.html from ./src/en/404.njk
+[11ty] Writing ./dist/en/feed.xml from ./src/feed.njk
+[11ty] Writing ./dist/en/cemetery/svitlogics/index.html from ./content/en/cemetery/svitlogics.md (njk)
+[11ty] Writing ./dist/en/poetry/vnutrishnya-monholiya/index.html from ./src/stubs.njk
+[11ty] Writing ./dist/en/blog/blog-manifesto/index.html from ./content/en/blog/blog-manifesto.md (njk)
+[11ty] Writing ./dist/blog/blog-manifesto/index.html from ./content/uk/blog/blog-manifesto.md (njk)
+[11ty] Writing ./dist/cemetery/svitlogics/index.html from ./content/uk/cemetery/svitlogics.md (njk)
+[11ty] Writing ./dist/poetry/chynyv-tak-yak-vchyly/index.html from ./content/uk/poetry/chynyv-tak-yak-vchyly.md (njk)
+[11ty] Writing ./dist/poetry/v-tsi-dni-babaka/index.html from ./content/uk/poetry/v-tsi-dni-babaka.md (njk)
+[11ty] Writing ./dist/poetry/vnutrishnya-monholiya/index.html from ./content/uk/poetry/vnutrishnya-monholiya.md (njk)
+[11ty] Writing ./dist/en/index.html from ./content/en/index.md (njk)
+[11ty] Writing ./dist/index.html from ./content/uk/index.md (njk)
+[11ty] Writing ./dist/en/blog/index.html from ./content/en/blog/index.md (njk)
+[11ty] Writing ./dist/en/cemetery/index.html from ./content/en/cemetery/index.md (njk)
+[11ty] Writing ./dist/en/poetry/index.html from ./content/en/poetry/index.md (njk)
+[11ty] Writing ./dist/en/practice/index.html from ./content/en/practice/index.md (njk)
+[11ty] Writing ./dist/blog/index.html from ./content/uk/blog/index.md (njk)
+[11ty] Writing ./dist/cemetery/index.html from ./content/uk/cemetery/index.md (njk)
+[11ty] Writing ./dist/poetry/index.html from ./content/uk/poetry/index.md (njk)
+[11ty] Writing ./dist/practice/index.html from ./content/uk/practice/index.md (njk)
+[11ty] Writing ./dist/en/accessibility/index.html from ./content/en/pages/accessibility.md (njk)
+[11ty] Writing ./dist/en/colophon/index.html from ./content/en/pages/colophon.md (njk)
+[11ty] Writing ./dist/en/contact/index.html from ./content/en/pages/contact.md (njk)
+[11ty] Writing ./dist/en/manifest/index.html from ./content/en/pages/manifest.md (njk)
+[11ty] Writing ./dist/en/nichlyst/privacy/index.html from ./content/en/pages/nichlyst-privacy.md (njk)
+[11ty] Writing ./dist/en/privacy/index.html from ./content/en/pages/privacy.md (njk)
+[11ty] Writing ./dist/accessibility/index.html from ./content/uk/pages/accessibility.md (njk)
+[11ty] Writing ./dist/colophon/index.html from ./content/uk/pages/colophon.md (njk)
+[11ty] Writing ./dist/contact/index.html from ./content/uk/pages/contact.md (njk)
+[11ty] Writing ./dist/manifest/index.html from ./content/uk/pages/manifest.md (njk)
+[11ty] Writing ./dist/nichlyst/privacy/index.html from ./content/uk/pages/nichlyst-privacy.md (njk)
+[11ty] Writing ./dist/privacy/index.html from ./content/uk/pages/privacy.md (njk)
+[11ty] Writing ./dist/en/nichlyst/index.html from ./content/en/pages/nichlyst.md (njk)
+[11ty] Writing ./dist/nichlyst/index.html from ./content/uk/pages/nichlyst.md (njk)
+[11ty] Writing ./dist/en/now/index.html from ./content/en/pages/now.md (njk)
+[11ty] Writing ./dist/now/index.html from ./content/uk/pages/now.md (njk)
+[11ty] Writing ./dist/en/poetry/chynyv-tak-yak-vchyly/index.html from ./src/stubs.njk
+[11ty] Writing ./dist/en/poetry/v-tsi-dni-babaka/index.html from ./src/stubs.njk
+[11ty] Copied 27 Wrote 44 files in 1.63 seconds (37.1ms each, v3.1.8)
+=== TYPOGRAPHY FIX ===
+✅ Нормалізовано HTML-файлів: 18
+optimize-og: blog-manifesto-en-v2.png — 6.7 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-en.png — 7.0 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-uk-v2.png — 7.0 КіБ, палітра 12 кольорів
+optimize-og: blog-manifesto-uk.png — 7.6 КіБ, палітра 12 кольорів
+optimize-og: home-en-v2.png — 8.3 КіБ, палітра 12 кольорів
+optimize-og: home-v2.png — 7.8 КіБ, палітра 9 кольорів
+optimize-og: home.png — 7.6 КіБ, палітра 9 кольорів
+optimize-og: nichlyst-en-v2.png — 6.6 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-en.png — 4.0 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-uk-v2.png — 6.7 КіБ, палітра 8 кольорів
+optimize-og: nichlyst-uk.png — 4.1 КіБ, палітра 8 кольорів
+optimize-og: svitlogics-en-v2.png — 6.9 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-en.png — 6.6 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-uk-v2.png — 7.1 КіБ, палітра 12 кольорів
+optimize-og: svitlogics-uk.png — 6.7 КіБ, палітра 12 кольорів
+optimize-og: 15 OG-зображень у межі ≤15 КіБ
+optimize-og: 38 theme-color, 36 OG/X alt-пар перевірено; favicon CSP hash синхронізовано
+bundle-styles: 4 screen styles → site.46318503648e.css; print → print.7025d2a89ff2.css
+postbuild: прибрано 1 .gitkeep з dist/
+postbuild: записано version.json для dfe985836d717f883e4e10a11ce6ed282a6b9ac1
+postbuild: згенеровано 35 directory-index 301 та 2 статуси 404
+postbuild: контекст «локально (змінної CONTEXT немає)» — production, без noindex
+determinism: два послідовні build дають ідентичний dist
