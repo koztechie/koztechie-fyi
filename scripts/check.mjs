@@ -465,7 +465,7 @@ if (existsSync(distDir)) {
     templateError(`mobile navigation: ${error}`);
   }
   if (templateErrors === 0) {
-    console.log("  ✅ G-07: шаблони, title, OG, контакт, бренд, композиція, досвід сторінок і архівна теза");
+    console.log("  ✅ G-07: шаблони, title, OG, контакт, бренд, композиція, досвід сторінок і теза головної");
   }
 
   // 1b. Бюджет активної CSS-пари (brotli) — DECISIONS.md §44.1, TECH_STANDARDS §1
@@ -2580,7 +2580,7 @@ console.log("--- 7н. Skip-link ---");
 
       const tableRegions = doc.match(/<div\s+class="table-scroll"[^>]*>\s*<table\b/gi) || [];
       const tables = doc.match(/<table\b[^>]*>/gi) || [];
-      const expectedTableLabel = rel.startsWith("en/") ? "Table (scrollable)" : "Таблиця (прокрутка)";
+      const expectedTableLabel = rel.startsWith("en/") ? "Table (scrollable)" : "Таблиця (горизонтальна прокрутка)";
       const wrongTableRegions = tableRegions.filter(
         (tag) => !new RegExp(`\\btabindex="0"[^>]*\\brole="region"[^>]*\\baria-label="${expectedTableLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(tag)
       );
@@ -2601,7 +2601,7 @@ console.log("--- 7н. Skip-link ---");
       }
 
       const preTags = doc.match(/<pre\b[^>]*>/gi) || [];
-      const expectedCodeLabel = rel.startsWith("en/") ? "Code (scrollable)" : "Код (прокрутка)";
+      const expectedCodeLabel = rel.startsWith("en/") ? "Code (scrollable)" : "Код (горизонтальна прокрутка)";
       const invalidPre = preTags.filter(
         (tag) => !/\btabindex\s*=\s*"0"/i.test(tag)
           || !/\brole\s*=\s*"region"/i.test(tag)

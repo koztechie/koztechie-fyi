@@ -18,8 +18,8 @@ const frame = (thesis, {
     <section class="home-panel home-panel--nichlyst"></section>
   </article></html>`;
 
-const uk = frame("Архів проєктів, рішень і помилок.");
-const en = frame("An archive of projects, decisions, and mistakes.");
+const uk = frame("Тексти, проєкти, рішення, помилки та їхні наслідки.");
+const en = frame("Texts, projects, decisions, mistakes and their consequences.");
 assert.deepEqual(auditHomeConcept(uk, "uk"), []);
 assert.deepEqual(auditHomeConcept(en, "en"), []);
 assert.deepEqual(
@@ -37,15 +37,18 @@ assert.deepEqual(
   "альтернативне формулювання не вимагає зміни контракту"
 );
 
+// Самоназва без слова «архів» дозволена: її задає автор словником.
+assert.deepEqual(auditHomeConcept(frame("Проєкти, рішення й помилок."), "uk"), []);
+assert.deepEqual(auditHomeConcept(frame("Projects, decisions, and mistakes."), "en"), []);
+// Порожній H1 і професійна роль — досі заборонені.
 for (const [lang, thesis] of [
-  ["uk", "Проєкти, рішення й помилки."],
-  ["en", "Projects, decisions, and mistakes."],
+  ["uk", ""],
   ["uk", "AI-assisted розробник · системний архітектор"],
   ["en", "AI-assisted developer · systems architect"],
 ]) {
   assert(
     auditHomeConcept(frame(thesis), lang).some((error) => error.includes("головний h1")),
-    `${lang}: заголовок має називати архів`
+    `${lang}: «${thesis}» має відхилятися`
   );
 }
 
@@ -73,4 +76,4 @@ assert(
     .some((error) => error.includes("title або шапці"))
 );
 
-console.log("✅ home-concept drill: семантичний H1, порядок матеріалів, відсутність пояснювальних блоків і внутрішньої назви перевірено.");
+console.log("✅ home-concept drill: наявність H1 без професійної ролі, порядок матеріалів, відсутність пояснювальних блоків і внутрішньої назви перевірено.");

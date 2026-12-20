@@ -192,60 +192,18 @@ for (const filePath of targets) {
   console.log("");
 }
 
-// У повному режимі перший екран головної має називати архів, не професію автора.
+// У повному режимі перший екран головної має називати сайт, а не професію автора.
+// Словникові поверхні (title, bio, browser title, thesis, summary) перевіряє
+// парність ключів і порожні значення під час збірки; обов'язкове слово «архів»
+// скасовано рішенням автора про зміну самоназви (20.12.2026).
 if (args.length === 0) {
-  const archiveIdentity = [
-    {
-      lang: "uk",
-      file: resolve("src/_data/strings/uk.json"),
-      homeContent: resolve("content/uk/index.md"),
-    },
-    {
-      lang: "en",
-      file: resolve("src/_data/strings/en.json"),
-      homeContent: resolve("content/en/index.md"),
-    },
-  ];
-  let archiveErrors = 0;
   const homeTemplate = readFileSync(resolve("src/templates/home.njk"), "utf-8");
   if (!homeTemplate.includes("{{ strings.home.thesis }}") || homeTemplate.includes('"jobTitle"')) {
-    console.log("❌ ARCHIVE IDENTITY: h1 має використовувати редагований рядок словника, а Person.jobTitle не повинен задавати професійне позиціювання");
-    archiveErrors++;
-  }
-  for (const item of archiveIdentity) {
-    let strings;
-    try {
-      strings = JSON.parse(readFileSync(item.file, "utf-8"));
-    } catch {
-      console.log(`❌ ARCHIVE IDENTITY (${item.lang}): не вдалося прочитати мовний словник`);
-      archiveErrors++;
-      continue;
-    }
-    const archiveWord = item.lang === "uk" ? "архів" : "archive";
-    const surfaces = [
-      ["h1", strings.home.thesis],
-      ["site.title", strings.site.title],
-      ["site.bio_short", strings.site.bio_short],
-      ["home.browser_title", strings.home.browser_title],
-    ];
-    for (const [surface, value] of surfaces) {
-      const aligned = typeof value === "string" && value.toLowerCase().includes(archiveWord);
-      if (!aligned) {
-        console.log(`❌ ARCHIVE IDENTITY (${item.lang}): ${surface} не називає сайт архівом`);
-        archiveErrors++;
-      }
-    }
-    const homeMarkdown = readFileSync(item.homeContent, "utf-8");
-    const summary = homeMarkdown.match(/^summary:\s*["'](.+?)["']\s*$/m)?.[1] || "";
-    if (!summary.toLowerCase().includes(archiveWord)) {
-      console.log(`❌ ARCHIVE IDENTITY (${item.lang}): головний summary/OG description не називає сайт архівом`);
-      archiveErrors++;
-    }
-  }
-  totalErrors += archiveErrors;
-  if (archiveErrors === 0) {
-    console.log("=== ARCHIVE IDENTITY ===");
-    console.log("✅ H1, browser title, site title та описи головної називають сайт архівом (uk/en).");
+    console.log("❌ SITE IDENTITY: h1 має використовувати редагований рядок словника, а Person.jobTitle не повинен задавати професійне позиціювання");
+    totalErrors++;
+  } else {
+    console.log("=== SITE IDENTITY ===");
+    console.log("✅ H1 бере тезу зі словника; професійне позиціювання відсутнє.");
     console.log("");
   }
 }
