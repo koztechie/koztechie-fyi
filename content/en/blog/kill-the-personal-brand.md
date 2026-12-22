@@ -5,10 +5,12 @@ slug: kill-the-personal-brand
 browser_title: "Not a Brand, a Human"
 entry: 11
 date: 2026-12-18
-updated: 2026-12-18
-summary: "Why I refuse to turn myself into a marketing asset, how my site is structured, and why engineering and poetry have equal standing here."
+updated: 2026-12-22
+summary: "Why I refuse to turn my personality into a marketing asset, and why documenting what I do beats manufacturing an image."
+og_title: "I Don't Want to Be a Personal Brand — koztechie"
+og_description: "A personal website without personal branding: projects, engineering, writing, poetry, failures, and the freedom to be a person rather than a product."
 og_image: "/img/kill-the-personal-brand.png"
-og_image_alt: "Light composition HUMAN, NOT PRODUCT: a silhouette of a human head and shoulders filled with vertical black barcode stripes that break into fragments on the right; a red diagonal line cuts through the barcode."
+og_image_alt: "HUMAN, NOT PRODUCT: a human head-and-shoulders silhouette made of black barcode stripes, breaking into fragments on the right, crossed by a red diagonal line."
 translation_status: complete
 translation_reviewed: true
 tags: ["manifest", "transformation"]
@@ -17,64 +19,99 @@ draft: false
 layout: post.njk
 ---
 
-![HUMAN, NOT PRODUCT: a head-and-shoulders silhouette filled with a black barcode that breaks into fragments on the right, crossed out by a red diagonal line.](/img/kill-the-personal-brand.png)
+![HUMAN, NOT PRODUCT: a human head-and-shoulders silhouette made of black barcode stripes, breaking into fragments on the right, crossed by a red diagonal line.](/img/kill-the-personal-brand.png)
 
-There's a phrase: "personal brand". Strip away the marketing language and it comes down to one simple idea: your personality is an asset to be managed.
+There's a phrase: "personal brand".
 
-Your job title becomes part of the pitch. Every fashionable tool goes into your stack. You demonstrate productivity every day, even when nothing is happening. If you don't make a show of working, you don't exist.
+Strip away the marketing language and there's a fairly simple idea underneath: your personality is an asset. Something to package, position, promote, maintain, and eventually monetize.
+
+Your job title becomes part of the pitch. Every fashionable tool goes into your stack. Every project becomes a case study. Every thought becomes content. You demonstrate productivity even when there's nothing worth showing. If you don't make a show of working, apparently, you don't exist.
 
 I want no part of that.
 
 ## A personal brand is a factory for manufacturing an image
 
-A personal brand doesn't describe a person. It replaces them.
+A personal brand doesn't necessarily describe a person. It creates a version of them that is easier to market.
 
-Instead of "I do this" — "I know this field inside out". Instead of "I find this interesting" — "this is trending". Instead of "I don't know" — "I'm researching this problem".
+Instead of "I do this" — "I know my way around this field".
 
-The language of personal branding has no room for ordinary human limits. No boredom, no exhaustion, no failures that lead nowhere, no thoughts that are still taking shape. Everything has to be presentable. Everything has to contribute to the image.
+Instead of "I find this interesting" — "This is an emerging trend".
 
-The worst part isn't some midlife crisis staged for Instagram. It's that maintaining the image becomes a job in itself. People spend more time posting about their work than actually doing it. A post about productivity replaces productivity. The audience judges not what was made, but how well it was presented.
+Instead of "I don't know" — "I'm exploring an exciting new challenge".
 
-I don't want to be a product. I want to be a person who sometimes makes things and sometimes just sits and looks out the window.
+The language of personal branding leaves little room for ordinary human limits. No boredom. No exhaustion. No failures that lead nowhere. No uncertainty. No thoughts that are still taking shape.
+
+Everything has to be presentable. Everything has to contribute to the image.
+
+The worst part isn't even the performance itself. It's that maintaining the image becomes a job in its own right. People spend more time publishing updates about their work than doing the work. A post about productivity replaces productivity. The audience evaluates not only what was made, but how well it was presented.
+
+I don't want to turn my life into an ongoing demonstration of professional relevance.
+
+I want to be a person who sometimes makes things, sometimes abandons them, sometimes gets something wrong, and sometimes just sits and looks out the window.
+
+None of that needs to become content.
 
 ## What I'm building instead
 
-Instead of a personal brand, I'm building a place. Not a showcase, but an archive of things I've made, am making, abandoned and sometimes returned to. No claims of a "unique approach". No promises that the next step will change everything.
+I'm building a place, not a showcase.
 
-Here's how the site is structured:
+An archive of things I've made, things I'm making, things I've abandoned, and things I might return to. A place where the work can exist without being turned into a sales pitch.
 
-- **Projects** — a record of what I've built: status, licence, source code, limitations and evidence of what actually works.
-- **Laboratory** — experiments, measurements, architectural decisions and technical case studies. Including mistakes, not just polished results.
-- **Writings** — essays. One thought per post. No clickbait.
-- **Poetry** — poems, with their original text and dates. That's it.
-- **Cemetery** — closed and abandoned projects: what they were, how long they lasted and why they ended. Projects are allowed to end.
-- **Manifesto** — what this site is for and, just as importantly, what it isn't.
-- **Funding** — a way to support the work without obligations, membership tiers or progress bars.
-- **Accountability** — a registry of promises that can be checked by a machine: a rule, a threshold and a test. If a check fails, the build fails.
+No claims about a "unique approach". No promises that the next project will change everything. No requirement to make every activity look productive.
 
-None of these sections is secondary. There's no "About me" page full of achievements, because achievements aren't a personality. A person is what's left when you take away the titles.
+The site has several distinct areas:
+
+- **Projects** — what I've built or am building: status, licence, source code, limitations, and evidence of what actually works.
+- **Laboratory** — experiments, measurements, architectural decisions, and technical case studies. Mistakes included.
+- **Writings** — essays and observations. One subject at a time. No clickbait.
+- **Poetry** — poems, with their original texts and dates. They don't need a technical justification.
+- **Cemetery** — closed and abandoned projects: what they were, how long they lasted, and why they ended. Projects are allowed to end.
+- **Manifesto** — what this site is for, what it isn't, and which boundaries I'm not willing to cross.
+- **Funding** — a way to support the work without membership tiers, artificial exclusivity, or progress bars.
+- **Accountability** — a registry of technical promises that can be checked by a machine: a rule, a threshold, and an actual test. If an enforced check fails, the relevant gate should fail too.
+
+These areas aren't different levels of a portfolio. None exists merely to support another.
+
+There is no conventional "About me" page full of achievements. Achievements can tell you what someone has done. They don't tell you who that person is.
+
+A list of titles is not a personality.
 
 ## Engineering and poetry have equal standing
 
-One thing matters to me: engineering and creative work have the same place here.
+This is important to me: engineering and creative work have the same place here.
 
-A case study about fixing a broken build and a poem written in July 2025 carry the same weight. Neither exists as an addition to the other. Poetry isn't here to make an engineer look more human. A technical case study isn't here to prove that a poet does serious work.
+A case study about fixing a broken build and a poem written in July 2025 carry the same weight. Neither is an accessory to the other.
 
-Most personal websites pick one role and hide everything that doesn't fit. I'm not doing that. The same person who writes about contracts with explicit thresholds and tests also writes poems about dwarf pikas in the heat of July. There's no contradiction to resolve. It's one person doing different things.
+Poetry isn't here to make an engineer look more human. A technical case study isn't here to prove that a poet does serious work.
 
-I don't see why I should cut away everything that doesn't fit into a single professional identity.
+Most personal websites choose one professional identity and hide everything that doesn't fit. I'm not interested in doing that.
+
+The same person who writes about technical contracts, explicit thresholds, and automated tests also writes poems about dwarf pikas in the heat of July.
+
+There's no contradiction to resolve. No need to invent a narrative that connects everything into a coherent professional identity.
+
+It's one person doing different things.
+
+I don't see why I should cut away everything that doesn't fit into a job title.
 
 ## This isn't a new mask
 
-I know the irony. Refusing to build a personal brand can become a personal brand of its own: "the person who rejected personal branding". Even opting out can turn into another way of playing the same game.
+I know the irony.
 
-I don't have a way to avoid that trap entirely. All I can do is publish results rather than intentions.
+Refusing to build a personal brand can become a personal brand of its own: "the person who rejected personal branding". Even opting out can turn into another way of playing the same game.
 
-I don't promise that I'll never change my mind. I do want to make sure that any change is visible. Changes to my principles require a documented decision: what changed, why, and what it affects. Previous records aren't rewritten retroactively. Git history preserves the positions I've held, even if I later disagree with them.
+I don't have a reliable way to avoid that trap entirely. Declaring myself outside the system doesn't put me outside it.
 
-The site exists as long as it works. Its structure makes sense as long as it reflects what's actually here. If I decide one day that I want to become a brand after all, that change should be visible too.
+All I can do is pay attention to the difference between what I say and what I actually do. Publish results rather than intentions. Keep records. Make changes visible.
 
-**18 December 2026. Status: 64 of 256 stages. Phase IV complete.**
+I don't promise that I'll never change my mind. I do want to make sure that changes to my principles aren't silent.
+
+A change requires a documented decision: what changed, why, and what it affects. Previous records aren't rewritten retroactively. Git history preserves the positions I've held, including the ones I might later disagree with.
+
+The site exists as long as it works. Its structure makes sense only as long as it reflects what's actually here.
+
+And if I decide one day that I want to become a personal brand after all, that change should be visible too. I won't pretend it was always the plan.
+
+**22 December 2026. Transformation status: 80 of 256 stages completed. Phases I–V complete.**
 
 *Prepared with AI assistance. The site structure is real. The decision to refuse is mine.*
-

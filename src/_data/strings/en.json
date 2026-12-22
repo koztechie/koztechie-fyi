@@ -1,11 +1,12 @@
+
 {
   "site": {
     "name": "koztechie",
     "name_en": "koztechie",
     "title": "koztechie — texts, projects, code and decisions.",
     "feed_title": "koztechie — English",
-    "bio_short": "A personal site: texts, projects, code and documented experience.",
-    "og_image_alt": "koztechie — a personal site with texts, projects, code and technical notes.",
+    "bio_short": "An independent site documenting texts, projects, code, decisions and their consequences.",
+    "og_image_alt": "koztechie — an independent site about writing, software, experiments and documented decisions.",
     "date_suffix": ""
   },
   "home": {
@@ -14,18 +15,18 @@
     "sections_title": "What's here",
     "thesis": "Texts, projects, decisions, mistakes and their consequences.",
     "sections_desc": {
-      "manifest": "the rules and principles of this site.",
-      "practice": "tools, experiments, and technical notes.",
-      "cemetery": "projects I've finished or abandoned.",
-      "blog": "my thoughts and observations.",
-      "poetry": "my poems.",
-      "nichlyst": "my mobile game (current main project).",
-      "now": "what I'm focused on right now.",
-      "colophon": "how this site was built.",
-      "contact": "how to get in touch with me."
+      "manifest": "the principles, rules and boundaries of this site.",
+      "practice": "tools, experiments, code and technical notes.",
+      "cemetery": "projects that have been completed, abandoned or left behind.",
+      "blog": "essays, observations and things worth documenting.",
+      "poetry": "poems. No particular explanation needed.",
+      "nichlyst": "my narrative game for Android, currently my main project.",
+      "now": "what I'm working on at the moment.",
+      "colophon": "how this site is made, maintained and constrained.",
+      "contact": "how to get in touch."
     },
     "nichlyst_section_title": "Main project",
-    "nichlyst_text": "In development. It will be released when it’s ready.",
+    "nichlyst_text": "An independent narrative game for Android about memory, testimony and the responsibility of preserving human stories. In development. No release date announced.",
     "nichlyst_link": "Project page"
   },
   "list": {
@@ -34,7 +35,7 @@
       "entry",
       "entries"
     ],
-    "empty": "Nothing here just yet.",
+    "empty": "Nothing here yet.",
     "read_uk": "Read in Ukrainian",
     "prev": "Previous",
     "next": "Next",
@@ -50,17 +51,17 @@
     "project_label": "Project",
     "closed_label": "Closed",
     "archive_blog": "All posts",
-    "archive_project": "Cemetery",
+    "archive_project": "Project cemetery",
     "navigation_label": "Entry navigation",
     "previous_entry": "Previous entry",
     "next_entry": "Next entry",
-    "warning_prefix": "Warning:",
+    "warning_prefix": "Content warning:",
     "warnings": {
-      "війна": "the text contains descriptions of military action",
-      "здоровʼя": "the text contains descriptions of health issues",
-      "травма": "the text contains descriptions of trauma",
-      "смерть": "the text contains descriptions of death",
-      "залежність": "the text contains descriptions of addiction"
+      "війна": "this text contains descriptions of war or military action",
+      "здоровʼя": "this text contains descriptions of health issues",
+      "травма": "this text contains descriptions of trauma",
+      "смерть": "this text contains descriptions of death",
+      "залежність": "this text contains descriptions of addiction"
     },
     "reading_unit": " min read",
     "signoffs": {
@@ -97,8 +98,8 @@
   ],
   "correction_sections": [
     "Previous claim",
-    "What is correct now",
-    "Why it changed",
+    "Corrected information",
+    "What changed",
     "Source"
   ],
   "nav": {
@@ -116,10 +117,10 @@
     "colophon": "Colophon",
     "contact": "Contact",
     "accessibility": "Accessibility",
-    "table_scroll": "Table (scrollable)",
-    "code_scroll": "Code (scrollable)",
+    "table_scroll": "Scrollable table",
+    "code_scroll": "Scrollable code",
     "sections_label": "Sections",
-    "footer_sections_label": "Other pages",
+    "footer_sections_label": "More",
     "lang_label": "Language",
     "lang_current": "ENG",
     "lang_other": "УКР",
@@ -127,7 +128,7 @@
   },
   "footer": {
     "rss": "RSS",
-    "place": "Made in Kyiv. During air-raid alerts.",
+    "place": "Made in Kyiv. Between air-raid alerts.",
     "made_in": "Made in Kyiv",
     "copyright": "© 2026 Eugene Kozlovsky",
     "email": "&#104;ello@koztechie.fyi",
@@ -136,17 +137,17 @@
   "stub": {
     "title": "Not translated",
     "link": "Read in Ukrainian",
-    "summary": "This page has not been translated into English."
+    "summary": "This page is currently available in Ukrainian only."
   },
   "page_404": {
     "text": "Entry not found.",
-    "explanation": "There is no page at this address.",
+    "explanation": "There is no page at this address. It may have moved, been removed or never existed.",
     "home_link": "Home",
-    "sections_link": "What’s here"
+    "sections_link": "What's here"
   },
   "now": {
-    "updated": "Updated",
-    "working_on": "What I'm doing right now",
+    "updated": "Last updated",
+    "working_on": "What I'm working on",
     "reading": "Reading",
     "energy": "Energy"
   },
@@ -154,7 +155,7 @@
     "concept": "Concept",
     "experimental": "Experimental",
     "active": "Active",
-    "maintenance": "In maintenance",
+    "maintenance": "Maintenance",
     "archived": "Archived",
     "abandoned": "Abandoned"
   }

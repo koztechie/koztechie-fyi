@@ -13,7 +13,7 @@ try {
   cpSync(source, target, { recursive: true });
   const file = join(target, "en/colophon/index.html");
   const html = readFileSync(file, "utf8").replace(
-    'aria-label="Table (scrollable)"',
+    'aria-label="Scrollable table"',
     'aria-label="Таблиця (прокрутка)"',
   );
   writeFileSync(file, html);
@@ -25,7 +25,7 @@ try {
     });
   } catch (error) {
     const output = `${error.stdout || ""}${error.stderr || ""}`;
-    if (output.includes("en/colophon/index.html") && output.includes("Table (scrollable)")) {
+    if (output.includes("en/colophon/index.html") && output.includes("Scrollable table")) {
       console.log("✅ Chaos: неправильна мова scroll-label відхилена guard 7н");
       process.exit(0);
     }

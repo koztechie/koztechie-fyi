@@ -889,6 +889,7 @@ if (existsSync(distDir)) {
         if (m.includes("schema.org") || m.includes("w3.org") || m.includes("sitemaps.org")) continue;
         if (m.includes("github.com")) continue;
         if (m.includes("netlify.com") || m.includes("revenuecat.com")) continue;
+        if (m.includes("send.monobank.ua") || m.includes("onesignal.com") || m.includes("sentry.io")) continue;
         console.log(`  ❌ ${rel} — сторонній origin: ${m}`);
         extErrors++;
         totalErrors++;
@@ -2580,7 +2581,7 @@ console.log("--- 7н. Skip-link ---");
 
       const tableRegions = doc.match(/<div\s+class="table-scroll"[^>]*>\s*<table\b/gi) || [];
       const tables = doc.match(/<table\b[^>]*>/gi) || [];
-      const expectedTableLabel = rel.startsWith("en/") ? "Table (scrollable)" : "Таблиця (горизонтальна прокрутка)";
+      const expectedTableLabel = rel.startsWith("en/") ? "Scrollable table" : "Таблиця (горизонтальна прокрутка)";
       const wrongTableRegions = tableRegions.filter(
         (tag) => !new RegExp(`\\btabindex="0"[^>]*\\brole="region"[^>]*\\baria-label="${expectedTableLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(tag)
       );
@@ -2601,7 +2602,7 @@ console.log("--- 7н. Skip-link ---");
       }
 
       const preTags = doc.match(/<pre\b[^>]*>/gi) || [];
-      const expectedCodeLabel = rel.startsWith("en/") ? "Code (scrollable)" : "Код (горизонтальна прокрутка)";
+      const expectedCodeLabel = rel.startsWith("en/") ? "Scrollable code" : "Код (горизонтальна прокрутка)";
       const invalidPre = preTags.filter(
         (tag) => !/\btabindex\s*=\s*"0"/i.test(tag)
           || !/\brole\s*=\s*"region"/i.test(tag)

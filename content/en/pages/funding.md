@@ -2,7 +2,7 @@
 title: "Funding"
 lang: en
 layout: page.njk
-updated: 2026-12-17
+updated: 2026-12-22
 summary: "Support for koztechie.fyi: voluntary principles with no privileges, and the current ways to send money."
 og_description: "Funding for koztechie.fyi: support principles and the current ways to send money."
 translation_status: complete
@@ -19,6 +19,16 @@ This is the single source of information about supporting this site: principles 
 - **Honest about fees.** The cost of each transfer is stated next to each channel.
 
 **Make money. Don't make hostages.**
+
+## Way to send: hryvnia (Monobank)
+
+You can top up from any Ukrainian bank card — the sender does not need the Monobank app.
+
+**[Jar: send.monobank.ua/jar/2FvMcHoQb1](https://send.monobank.ua/jar/2FvMcHoQb1)**
+
+- **Updated:** 22 December 2026.
+- **Against forgery:** only this link, published on this page, is official. Any other link or name is a forgery.
+- **Fees:** paying by card through this link costs **1.8%** (the sender pays it by default; the fee is shown in the form); a transfer from a Monobank card in the app is free; receiving is free.
 
 ## Way to send: cryptocurrency
 

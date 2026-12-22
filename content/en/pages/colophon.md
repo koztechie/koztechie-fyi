@@ -2,44 +2,51 @@
 title: "Colophon"
 lang: en
 layout: page.njk
-updated: 2026-11-16
-summary: "How this site is built: typography, tech stack, hardware, GitHub, and licensing."
-og_description: "A look behind the scenes: typography, tools, hardware, and licensing."
+updated: 2026-12-22
+summary: "How koztechie.fyi is built: typography, technology, color palette, accessibility, performance budgets, hardware, and licensing."
 og_title: "Colophon — koztechie"
+og_description: "The technical details behind koztechie.fyi: system fonts, Eleventy, CSS, color contrast, performance budgets, hardware, and licensing."
 translation_status: complete
 draft: false
 ---
 
-## Font stacks
+## Typography
+
+The site uses system font stacks. No font files are downloaded.
 
 - **Text (`--font-text`)** — `system-ui`, `-apple-system`, `Segoe UI`, sans-serif.
 - **Interface (`--font-ui`)** — `system-ui`, `-apple-system`, `Segoe UI`, sans-serif.
 - **Code and technical labels (`--font-mono`)** — `ui-monospace`, `Cascadia Code`, `Consolas`, monospace.
 
-All fonts are system fonts; no font files are downloaded.
+The browser uses whichever fonts are already available on the system. No external font service, font CDN, or additional network request is involved.
 
-## Tools
+## Technology
 
 - **Eleventy 3.1.8** — static site generator.
-- **Node.js 22** — build environment runtime.
-- **Vanilla CSS** — hand-written styles without frameworks or preprocessors.
-- **Git** — version control.
-- **AI assistants** — their role in preparing this site is not hidden: `AGENTS.md` is open and posts carry AI disclosures. Approval, editing, and responsibility for the texts and decisions remain with the author.
+- **Node.js 22.22.2** — pinned build runtime (`.nvmrc`).
+- **CSS** — hand-written styles, without frameworks or preprocessors.
+- **JavaScript** — no client-side JavaScript in the published site.
+- **Git** — version control and change history.
+- **AI assistants** — used in the preparation of this site. Their involvement is not hidden: `AGENTS.md` is public, and relevant publications carry AI disclosures. The author retains responsibility for reviewing, editing, approving, and publishing the work, as well as for the decisions behind it.
 
-## Palette and contrast
+The result is deliberately boring in the places where boring is useful: no frontend framework, no runtime dependencies in the browser, and no third-party services required to render a page.
 
-The palette rests on an almost-white `--paper` and near-black `--ink`. Its
-single daytime accent, `--accent`, comes from the dark raspberry background in
-the portrait. `--link` and `--focus` are semantic aliases of that accent. In
-the local night world, text and background roles reverse and the accent has a
-lighter counterpart.
+## Color palette and contrast
 
-`src/styles/themes.css` is the source of the tokens. The build synchronizes the
-theme meta tag, manifest, and favicon, and generates the table below.
-`npm run palette` checks text contrast at AAA (7:1), UI text at AA (4.5:1), and
-non-text boundaries and focus at a minimum of 3:1. OG/X alt text lives in
-language dictionaries and front matter; the build checks that both values
-match:
+The palette is built around an almost-white background (`--paper`) and near-black text (`--ink`). The daytime accent (`--accent`) is a dark raspberry sampled from the portrait. Links and focus indicators use semantic aliases of that accent.
+
+Dark surfaces use a separate set of text, background, and accent tokens. The hue remains consistent; the accent becomes lighter to preserve contrast.
+
+`src/styles/themes.css` is the single source of truth for the color tokens. The build synchronizes the theme metadata, web manifest, and favicon, and generates the contrast table below.
+
+The palette check verifies:
+
+- Body text against its background at **AAA — at least 7:1**.
+- Interface text at **AA — at least 4.5:1**.
+- Non-text boundaries and focus indicators at **at least 3:1**.
+- Color usage across source files and the active production stylesheets.
+
+The build also checks that the contrast table in both language versions matches the current tokens. A stale table is a build error, not a documentation problem to fix someday.
 
 <!-- PALETTE-RATIOS:START -->
 
@@ -57,38 +64,64 @@ match:
 
 <!-- PALETTE-RATIOS:END -->
 
+These are measured color-pair ratios, not a blanket claim of WCAG compliance. Contrast is one requirement among several, and a passing palette check does not establish that every page or interaction is accessible.
+
 ## Why these colors
 
-Near-white and near-black create a calm, legible ground for writing and records.
-The raspberry accent is sampled from the portrait: it marks links, focus, and
-important signals rather than filling large areas. In night sections, the same
-hue direction is lightened to preserve contrast. The site does not switch its
-entire palette with system settings; night mode is scoped to NICHLYST and the
-Cemetery. Game images and logos remain unchanged.
+Near-white and near-black provide a quiet, readable ground for writing and records. The raspberry accent comes from the portrait. It marks links, focus, and other important signals instead of covering the interface in decorative color.
 
-## RSS
+Dark surfaces use a lighter version of the same accent direction. The entire site does not follow the operating system's color preference: dark mode is scoped to designated project areas, including NICHLYST and the Cemetery. Their images and logos are not recolored.
 
-The two language feeds include every published entry from the Blog, Practice, Poetry, and Cemetery sections—full text, with drafts and translation stubs excluded.
+## RSS feeds
 
-## Page-weight budget
+The Ukrainian and English RSS feeds include full-text entries from the Blog, Practice, Poetry, and Cemetery sections.
 
-Each page must stay within **50 KiB after Brotli** (quality 11).
-`scripts/size-budget.mjs` compresses each file separately, then adds that page’s
-HTML size to the combined size of CSS and JS files in `dist/`. Images and other
-media are excluded. This is a reproducible estimate, not the exact byte count
-of a specific network request.
+Drafts and translation stubs are excluded. Published entries are not reduced to excerpts just to send readers back to the site.
 
-## Hardware
+## Performance budgets
 
-- **AMD A4-4020**, 8 GB RAM.
-- **Ubuntu 26.04.1 LTS**.
+The site has explicit size limits. They are checked against the generated files in `dist/`, not estimated from source code.
 
-Everything on this site is written, tested, and built on this machine.
+The main page budget is **50 KiB after Brotli compression at quality 11**. For each HTML page, the check adds:
 
-## GitHub
+- The compressed HTML file.
+- The compressed active CSS bundle or bundles.
+- The compressed JavaScript files, if any.
 
-The site code is public: <a href="https://github.com/koztechie/koztechie-fyi" rel="me">koztechie/koztechie-fyi</a>. Profile: <a href="https://github.com/koztechie" rel="me">github.com/koztechie</a>.
+Images and other media are excluded from this particular calculation. They have separate limits.
 
-The code is licensed under the ISC License (`LICENSE`). Texts, poetry, photographs, and other materials are protected by copyright; all rights reserved (`COPYRIGHT`).
+Other enforced budgets include:
+
+- **Client-side JavaScript:** 0 bytes.
+- **Active CSS:** no more than 15 KiB after Brotli compression.
+- **Individual images:** no more than 80 KiB.
+- **Favicon and related application icons:** no more than 10 KiB combined.
+- **CSS and favicon combined:** no more than 25 KiB.
+- **Site output:** no more than 2 MiB, excluding images and `feed.xml`.
+
+The RSS feed has a separate 500 KiB threshold. Exceeding it produces a warning rather than a build failure: an archive is expected to grow.
+
+These are reproducible build-time measurements, not exact byte counts for individual network requests. Actual transfer sizes depend on the server, caching, and content encoding.
+
+## Hardware and operating system
+
+- **CPU:** AMD A4-4020 APU.
+- **Memory:** 8 GB RAM.
+- **Operating system:** Ubuntu 26.04.1 LTS.
+
+The site is developed and built on this machine. Hardware limitations are not an abstract design constraint here. They are part of the environment in which the work has to remain usable.
+
+## Source code and licensing
+
+The site source code is public:
+
+- <a href="https://github.com/koztechie/koztechie-fyi" rel="me">Repository: koztechie/koztechie-fyi</a>
+- <a href="https://github.com/koztechie" rel="me">GitHub profile: koztechie</a>
+
+The code is distributed under the **ISC License** (`LICENSE`).
+
+Texts, poetry, photographs, and other original materials are protected by copyright. All rights reserved (`COPYRIGHT`). Making the source code public does not place every work published on the site in the public domain.
+
+---
 
 Quality control: Ukrop makes sure I don't write too much.
