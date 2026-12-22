@@ -255,11 +255,18 @@ writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
     { size: 512, path: resolve("dist/icon-512.png") },
   ];
   const iconTempDir = mkdtempSync(join(distDir, ".icons-"));
+  // Raster-іконки рендеряться зі спрощеної редакції (диск + втулка): повний знак
+  // із літерним кільцем нечитабельний нижче 32 px і дає невизначену вагу в бюджеті.
+  const iconSourceSvg = join(iconTempDir, "icon-source.svg");
+  writeFileSync(
+    iconSourceSvg,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="${themeColors.ink}"/><circle cx="32" cy="32" r="7" fill="${themeColors["accent-night"]}"/></svg>\n`,
+  );
 try {
   const renderIcon = (size, path) => {
     const rawPath = join(iconTempDir, `raw-${size}.png`);
     const direct = runImageMagick([
-      faviconSvg,
+      iconSourceSvg,
       "-background", "none",
       "-resize", `${size}x${size}`,
       "-dither", "None",
@@ -273,7 +280,7 @@ try {
       "--width", String(size),
       "--height", String(size),
       "--output", rawPath,
-      faviconSvg,
+      iconSourceSvg,
     ])) return false;
     return runImageMagick([
       rawPath,
