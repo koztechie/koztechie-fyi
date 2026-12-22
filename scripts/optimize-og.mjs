@@ -211,10 +211,13 @@ const faviconSvg = resolve("dist/favicon.svg");
 const manifestPath = resolve("dist/site.webmanifest");
 const faviconMarkup = readFileSync(faviconSvg, "utf8");
 if (
-  !faviconMarkup.includes(`.tile { fill: ${themeColors.paper}; }`) ||
-  !faviconMarkup.includes(`.frame, .record { fill: none; stroke: ${themeColors.accent}; }`) ||
-  !faviconMarkup.includes(`.tile { fill: ${themeColors.night}; }`) ||
-  !faviconMarkup.includes(`.signal { fill: ${themeColors["accent-night"]}; }`)
+  !faviconMarkup.includes(`.disc { fill: ${themeColors.ink}; }`) ||
+  !faviconMarkup.includes(`.ltr { fill: ${themeColors.paper}; }`) ||
+  !faviconMarkup.includes(`.hl, .hub { fill: ${themeColors["accent-night"]}; }`) ||
+  !faviconMarkup.includes(`@media (prefers-color-scheme: dark)`) ||
+  !faviconMarkup.includes(`.disc { fill: ${themeColors.paper}; }`) ||
+  !faviconMarkup.includes(`.ltr { fill: ${themeColors.ink}; }`) ||
+  !faviconMarkup.includes(`.hl, .hub { fill: ${themeColors.accent}; }`)
 ) {
   throw new Error("favicon.svg не має світлої та темної схем із токенів themes.css.");
 }

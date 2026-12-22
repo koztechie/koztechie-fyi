@@ -4,7 +4,7 @@ function textOf(markup = "") {
 
 export function auditPageBudgetColophon(html, lang) {
   const errors = [];
-  const expectedHeading = lang === "en" ? "Page-weight budget" : "Бюджет ваги сторінки";
+  const expectedHeading = lang === "en" ? "Page-weight budget" : "Бюджет ваги сторінок";
   const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)];
   const index = headings.findIndex((match) => textOf(match[1]) === expectedHeading);
   if (index < 0) return [`колофон має містити секцію «${expectedHeading}»`];

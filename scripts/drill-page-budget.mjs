@@ -4,7 +4,7 @@ import { auditPageBudgetColophon } from "./page-budget-contract.mjs";
 
 assert.deepEqual(
   auditPageBudgetColophon(
-    "<h2>Бюджет ваги сторінки</h2><p>Ліміт — 50 КіБ. Brotli (якість 11).</p>",
+    "<h2>Бюджет ваги сторінок</h2><p>Ліміт — 50 КіБ. Brotli (якість 11).</p>",
     "uk"
   ),
   []
