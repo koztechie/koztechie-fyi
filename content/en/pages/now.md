@@ -2,7 +2,7 @@
 title: "Now"
 lang: en
 layout: now.njk
-updated: 2026-12-22
+updated: 2026-12-23
 summary: "Current work: Agentic Site Observatory, the cascade hackathon post-mortem, the koztechie.fyi transformation, and narrative architecture in NICHLYST."
 og_description: "A record of what I'm working on now: agentic web diagnostics, e-commerce change-impact analysis, an independent website, and an Android narrative game."
 translation_status: complete
@@ -11,7 +11,7 @@ season: "December 2026"
 working_on:
   - label: "Open Agentic Web Challenge"
     url: "https://github.com/koztechie/agentic-site-observatory"
-    detail: "— Agentic Site Observatory: a tool for inspecting what agentic websites expose, which capabilities they publish, who can call them, and under what conditions. The submission deadline is 11 January 2027. The demo is deployed on GitHub Pages and Netlify, with a separate public partner endpoint. The official checker returns PASS on all three public endpoints. The self-contained test suite passes 9/9 fixtures. The complete demo — site analysis, capability cards, explicit consent and a cross-site call — works without an API key or account. The default model is a deterministic mock; real model inference is not claimed. Next: record the final demonstration and submit the project."
+    detail: "— Agentic Site Observatory: a tool for inspecting what agentic websites expose, which capabilities they publish, who can call them, and under what conditions. The submission deadline is 11 January 2027. The demo is deployed on GitHub Pages and Netlify, with a separate public partner endpoint. The official checker returns PASS on all three public endpoints. The self-contained test suite passes 9/9 fixtures. The complete demo — site analysis, capability cards, explicit consent and a cross-site call — works without an API key or account. The default model is a deterministic mock; real model inference is not claimed. The demonstration video (1:53) is recorded and published, and I wrote an essay about the project for this site. Next: prepare and submit the entry before the internal deadline of 10 January."
   - label: "Relate by Neo4j Hackathon"
     url: "https://github.com/koztechie/cascade"
     detail: "— cascade: a change-impact graph for e-commerce catalogs. It maps dependencies and estimates the potential consequences of a proposed change before it reaches the catalog. The results were announced on 17 December. The project did not place among the three winners, 18 honourable mentions or five Community Choice selections. I wrote a post-mortem covering what worked, what failed and what I would remove if I started again. The repository, submission, article, video and demo remain public. Next: decide by 31 December whether this project deserves another development cycle."
