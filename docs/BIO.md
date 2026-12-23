@@ -1,87 +1,74 @@
 # BIO.md — авторське біо: три затверджені версії
 
-Канонічні тексти біо. Джерело фактів — `docs/facts.md` (7 затверджених
-фактів); правила — `DECISIONS.md` §67: однакові факти в усіх версіях,
-без інтерпретацій, оцінок і героїзування. Каркас ідентичності — §59.
+Канонічні тексти біо для сайту та зовнішніх профілів.
 
-Опційні факти зі списку (Оболонь, III група інвалідності) **не
-включені**: їх вносить автор самостійно при наповненні `/about/`
-(етап 119) — рішення про публікацію таких фактів належить лише йому.
+Єдине джерело біографічних фактів — `docs/facts.md` (7 затверджених фактів). Правила використання — `DECISIONS.md`, §67: усі версії мають містити однакові факти. Без домислів, оцінок, інтерпретацій і героїзації. Каркас ідентичності визначено в §59.
+
+Опційні факти зі списку (`Оболонь`, `III група інвалідності`) до цих версій не включено. Рішення про їх публікацію та використання на сторінці `/about/` (етап 119) залишається виключно за автором. Сам факт наявності інформації в робочих документах не означає згоди на її оприлюднення.
 
 ---
 
-## 1. Коротке (для метаданих)
+## 1. Коротке — для метаданих
 
-**EN** (застосовується як `Person.description` у структурованих даних
-головної):
+**EN** (використовується як `Person.description` у структурованих даних головної сторінки):
 
-> Eugene Kozlovsky (koztechie) — independent developer from Kyiv,
-> building tools since 2013. Open source, privacy, accessibility,
-> reader freedom.
+> Eugene Kozlovsky (koztechie) is an independent software developer based in Kyiv, working in software development since 2013. Open source, privacy, accessibility, and reader freedom.
 
-**UK** (для українських метаданих за потреби):
+**UK** (для українських метаданих):
 
-> Євгеній Козловський (koztechie) — незалежний розробник з Києва,
-> починаючи з 2013 року. Відкритий код, приватність, доступність,
-> свобода читача.
+> Євгеній Козловський (koztechie) — незалежний розробник програмного забезпечення з Києва. Працює у сфері розробки з 2013 року. Відкритий код, приватність, доступність і свобода читача.
 
-## 2. Середнє (для головної)
+## 2. Середнє — для головної сторінки та зовнішніх профілів
 
 **UK:**
 
-> Євгеній Козловський (koztechie) — незалежний розробник з Києва,
-> починаючи з 2013 року. Будую інструменти, а не залежності:
-> відкритий код, приватність, доступність і свобода читача.
+> Євгеній Козловський (koztechie) — незалежний розробник програмного забезпечення з Києва. З 2013 року займаюся розробкою. Будую інструменти, а не залежності. Відкритий код, приватність, доступність і свобода читача.
 
 **EN:**
 
-> Eugene Kozlovsky (koztechie) — an independent developer from Kyiv,
-> working since 2013. I build tools, not dependencies: open source,
-> privacy, accessibility, and reader freedom.
+> Eugene Kozlovsky (koztechie) is an independent software developer based in Kyiv. I've been building software since 2013. I build tools, not dependencies. Open source, privacy, accessibility, and reader freedom.
 
-## 3. Розгорнуте (для `/about/` — етапи 056 і 119)
+## 3. Розгорнуте — для `/about/` (етапи 056 і 119)
 
 **UK:**
 
-> Мене звати Євгеній Козловський, я народився в 1990 році й живу в
-> Києві. З 2013 року я займаюся розробкою — спершу як найманий
-> працівник, тепер як незалежний розробник: **будую інструменти, а не
-> залежності**.
+> Мене звати Євгеній Козловський. Я народився 1990 року й живу в Києві. З 2013 року займаюся розробкою програмного забезпечення: спочатку як найманий працівник, тепер як незалежний розробник.
 >
-> Мій принцип — відкритий код, приватність, доступність і свобода
-> читача. Сайт, на якому ти читаєш це, — моє робоче місце в мережі:
-> статичний, без аналітики, без облікових записів, без трекерів;
-> він працює на старому залізі й повільному інтернеті. Весь код
-> відкритий — можна форкнути, забрати й піти.
+> Мій принцип простий: **будувати інструменти, а не залежності**.
 >
-> Я працюю на Xubuntu, пишу тексти, роблю інструменти, іноді закидаю
-> проєкти — і фіксую це так, як є: з рішеннями, помилками та
-> межами. Приватне життя залишаю за межами цього місця.
+> Відкритий код, приватність, доступність і свобода читача — не декоративні слова для опису проєктів. Це вимоги, якими я керуюся під час їх розробки.
+>
+> Цей сайт — моє місце в мережі. Статичний, без аналітики, облікових записів і трекерів. Розрахований на старе обладнання та повільне з'єднання. Код відкритий: його можна перевірити, форкнути, використати або залишити собі. Нікому нічого не винен.
+>
+> Я працюю на Xubuntu, пишу тексти, створюю інструменти, експериментую, іноді припиняю роботу над проєктами. Фіксую не лише результати, а й рішення, помилки та обмеження. Не намагаюся створити враження, що все завжди виходить.
+>
+> Приватне життя залишається за межами цього сайту.
 
 **EN:**
 
-> My name is Eugene Kozlovsky, I was born in 1990 and live in Kyiv.
-> I have been building software since 2013 — first as an employee,
-> now as an independent developer: **I build tools, not
-> dependencies**.
+> My name is Eugene Kozlovsky. I was born in 1990 and live in Kyiv, Ukraine. I've been developing software since 2013 — first as an employee, now as an independent developer.
 >
-> My principles are open source, privacy, accessibility, and reader
-> freedom. This site is my workspace on the web: static, analytics-
-> free, account-free, tracker-free; it runs on old hardware and slow
-> connections. The code is open — fork it, take it, leave.
+> My principle is simple: **build tools, not dependencies**.
 >
-> I work on Xubuntu, write texts, build tools, sometimes abandon
-> projects — and I record it as it is: with decisions, mistakes, and
-> limits. Private life stays outside this place.
+> Open source, privacy, accessibility, and reader freedom are not decorative words in project descriptions. They are constraints that shape how I build things.
+>
+> This website is my place on the web. It's static, with no analytics, user accounts, or trackers. It's designed to work on old hardware and slow connections. The source code is open: inspect it, fork it, use it, or walk away. No strings attached.
+>
+> I work on Xubuntu, write, build tools, experiment, and sometimes abandon projects. I document not only results, but also decisions, mistakes, and limitations. I'm not interested in pretending that everything works or that every project succeeds.
+>
+> My private life stays outside this site.
 
 ---
 
 ## Правила оновлення
 
-1. Зміна будь-якої версії — звірка з `docs/facts.md`; факт поза
-   списком — окреме рішення автора (§67).
-2. Опційні факти (Оболонь, III група) вносить автор сам при
-   наповненні `/about/`.
-3. Оновлення `updated` у цьому файлі — при будь-якій зміні тексту.
-4. Застосування: коротке — `Person.description` (JSON-LD головної);
-   середнє — головна/зовнішні профілі; розгорнуте — `/about/`.
+1. **Єдине джерело фактів.** Перед зміною будь-якої версії звірятися з `docs/facts.md`. Факт, якого там немає, не можна додавати без окремого рішення автора відповідно до §67 `DECISIONS.md`.
+2. **Однаковість версій.** Коротке, середнє й розгорнуте біо можуть відрізнятися обсягом і формулюваннями, але не фактами.
+3. **Опційні факти.** Інформацію про Оболонь та III групу інвалідності не додавати автоматично. Її публікація можлива лише за окремим рішенням автора під час наповнення `/about/`.
+4. **Приватність.** Не виводити біографічні подробиці з інших документів, дописів або контексту розмов. Відсутність заборони не є дозволом на публікацію.
+5. **Дати оновлення.** Змінювати `updated` у цьому файлі лише після фактичної редакторської зміни текстів або правил.
+6. **Місця використання:**
+   - коротке біо — `Person.description` у JSON-LD головної сторінки;
+   - середнє — головна сторінка та зовнішні профілі;
+   - розгорнуте — `/about/`.
+7. **Переклади.** Англійська й українська версії мають передавати однакові факти та позицію автора. Дослівний переклад не обов'язковий; додавання нових тверджень — ні.

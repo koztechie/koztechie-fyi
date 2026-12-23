@@ -15,6 +15,9 @@ const ALLOWED_EXTERNAL = [
   /^https:\/\/github\.com\/koztechie(?:\/|$)/,
   /^https:\/\/www\.netlify\.com\/privacy\/?$/,
   /^https:\/\/www\.revenuecat\.com\/privacy\/?$/,
+  /^https:\/\/send\.monobank\.ua\/jar\/[A-Za-z0-9]+$/,
+  /^https:\/\/onesignal\.com\/privacy_policy\/?$/,
+  /^https:\/\/sentry\.io\/privacy\/?$/,
 ];
 
 function walk(dir) {

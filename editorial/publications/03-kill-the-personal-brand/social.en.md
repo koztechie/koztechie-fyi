@@ -1,83 +1,92 @@
+
 # Social adaptations (EN) — PUBLICATION 03
 
 **Canonical source:** `https://koztechie.fyi/blog/kill-the-personal-brand/`
-**Platforms:** X / Twitter (5-post thread), LinkedIn
-**Publication:** Published by the author from his own accounts.
-**Restrictions:** No social-network domains and no calls to action (`voice-lint`).
+**Platforms:** X (5-post thread), LinkedIn
+**Publication:** Published by the author through personal accounts.
+**Restrictions:** No social-network links or calls to action (`voice-lint`).
 
-### X / Twitter — thread
+### X — thread
 
-**1/5 — 242 characters**
+**1/5**
 
 I don't want to be a personal brand.
 
-A personal brand doesn't describe a person. It replaces them. Job title, fashionable tools, daily proof of productivity. If you don't make a show of working, you don't exist.
+A personal brand doesn't describe a person. It turns them into a product: job title, fashionable tools, daily proof of productivity. If you don't perform your work in public, you risk becoming invisible.
 
-I don't want any part of it.
+I want no part of that.
 
 ---
 
-**2/5 — 255 characters**
+**2/5**
 
-The performance becomes the work itself.
+Eventually, the performance becomes the work.
 
-People spend more time posting about working than actually working. The audience judges how the work is presented, not what was made.
+The presentation starts competing with the thing being presented. How work looks from the outside matters more than what was actually made.
 
 I want to be a person who sometimes makes things — and sometimes does nothing.
 
 ---
 
-**3/5 — 275 characters**
+**3/5**
 
 Instead of a personal brand, I'm building a place. An archive, not a showcase:
 
 — Projects: status, licence, code, limitations, evidence
-— Laboratory: experiments, case studies, mistakes included
+— Laboratory: experiments, measurements, mistakes
 — Writings and Poetry: essays, poems, dates
-— Cemetery: projects allowed to end
+— Cemetery: projects that ended, and why
+
+Not everything needs to become a success story.
 
 ---
 
-**4/5 — 237 characters**
+**4/5**
 
 Engineering and poetry have equal standing here.
 
-A case study about a broken build and a poem about dwarf pikas in the July heat carry the same weight. Neither is an addition to the other.
+A case study about a broken build and a poem about dwarf pikas in the July heat belong in the same archive. Neither exists to justify the other.
 
 That's not a contradiction. That's one person.
 
 ---
 
-**5/5 — 264 characters**
+**5/5**
 
-I know the catch: refusing a personal brand can become a brand of its own.
+I know the catch: refusing to build a personal brand can become a personal brand of its own.
 
-My only defence is to publish results, not intentions. Old records aren't rewritten after the fact. Git history keeps my previous positions.
+I can't guarantee that won't happen. My only defence is to publish results, not intentions. Old records stay intact. Git history preserves previous positions.
+
+I don't promise never to change my mind. I promise not to change silently.
 
 If I become a brand again, it will be visible.
 
-### LinkedIn (~280 words)
+### LinkedIn
 
 I don't want to be a personal brand. I want to be a person.
 
-A personal brand turns personality into an asset: job title, fashionable tools, daily proof of productivity. If you don't make a show of working, you don't exist.
+A personal brand turns a person into an asset: a job title, fashionable tools, a steady stream of proof that they're productive. If you don't perform your work in public, you risk becoming invisible.
 
-It replaces the person it claims to describe. "I do this" becomes "I'm an expert"; "I don't know" becomes "I'm researching this problem". No room for boredom, exhaustion or failure without a neat takeaway. The performance becomes the work: people post about working more than they actually work.
+Eventually, the performance starts replacing the work. "I do this" becomes "I'm an expert". "I don't know" becomes "I'm researching this problem". There's little room for boredom, exhaustion, uncertainty or failure unless they can be repackaged into a useful lesson.
 
-I'm building a place instead. An archive, not a showcase:
+I'm building a place instead. An archive, not a showcase.
 
-— **Projects:** status, licence, code, limitations and evidence that it works.
-— **Laboratory:** experiments, measurements, decisions and mistakes.
-— **Writings:** essays, one thought at a time.
-— **Poetry:** original text and date.
-— **Cemetery:** projects that ended, and why.
-— **Manifesto:** what this site is and isn't.
-— **Funding:** support without obligations, tiers or progress bars.
-— **Accountability:** promises with a rule, threshold and test. A failed check fails the build.
+- **Projects:** what exists, what's in progress, what has stopped. Status, code, licences, limitations and evidence.
+- **Laboratory:** experiments, measurements, decisions and mistakes.
+- **Writings:** essays and observations.
+- **Poetry:** original texts, with dates.
+- **Cemetery:** projects that ended, and why.
+- **Manifesto:** what this site is and isn't.
+- **Funding:** ways to support the work without tiers, obligations or progress bars.
+- **Accountability:** commitments with explicit rules, thresholds and tests. When a required check fails, the build fails.
 
-Engineering and poetry have equal standing here. A case study of a broken build and a poem I wrote in July 2025 carry the same weight. Neither exists to support the other. It's one person doing different things.
+Engineering and poetry have equal standing here. A case study about a broken build and a poem I wrote in July 2025 belong in the same archive. Neither exists to support, explain or promote the other.
 
-I know the catch: refusing a personal brand can become a brand of its own. I can't guarantee that won't happen. I can publish results, not intentions. I don't promise never to change my mind. I promise not to change silently. Git history keeps my previous positions.
+That's not a contradiction. It's one person doing different things.
+
+I know the catch: refusing to build a personal brand can become a personal brand of its own. I can't guarantee that won't happen.
+
+I can publish results, not intentions. I don't promise never to change my mind. I promise not to rewrite the past or change my position silently. Git history preserves previous versions; the archive preserves the record.
 
 If I become a brand again, it will be visible.
 

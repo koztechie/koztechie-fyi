@@ -5,12 +5,12 @@
     "license": "ISC",
     "repository": "https://github.com/koztechie/koztechie-fyi",
     "release": "",
-    "documentation": "README і docs/ у репозиторії",
-    "limitations": "Статичний сайт без JavaScript, аналітики та облікових записів; працює на старому залізі й повільному інтернеті.",
-    "last_verified": "2026-12-16",
+    "documentation": "README.md і docs/ у репозиторії",
+    "limitations": "Статичний сайт без виконуваного клієнтського JavaScript, облікових записів і поведінкової аналітики. Створений з урахуванням старого обладнання та повільного інтернету. Google Search Console використовується як обмежений виняток для технічної індексації.",
+    "last_verified": "2026-12-22",
     "descriptions": {
-      "uk": "Архівний вузол — свідчення, тексти й мертвий код.",
-      "en": "An archive node — testimony, writings and dead code."
+      "uk": "Незалежний авторський простір і архів текстів, свідчень, експериментів, рішень та мертвого коду. Не портфоліо й не маркетингова вітрина.",
+      "en": "An independent authorial space and archive of writings, testimony, experiments, decisions, and dead code. Not a portfolio or a marketing showcase."
     }
   },
   {
@@ -19,12 +19,12 @@
     "license": "",
     "repository": "",
     "release": "",
-    "documentation": "",
-    "limitations": "Усі локації, країни та персонажі вигадані; є попередження про війну й травму; прогрес зберігається локально на пристрої.",
-    "last_verified": "2026-12-16",
+    "documentation": "https://koztechie.fyi/nichlyst/ і https://koztechie.fyi/nichlyst/privacy/",
+    "limitations": "Гра перебуває в розробці. Усі країни, локації та персонажі вигадані. Є теми війни й травми. Ігровий прогрес зберігається локально на пристрої; доставка сповіщень і передавання технічних звітів про збої залежать від зовнішніх сервісів.",
+    "last_verified": "2026-12-22",
     "descriptions": {
-      "uk": "Сюжетна гра для Android про збирання та збереження людських свідчень.",
-      "en": "A narrative Android game about collecting and preserving human testimony."
+      "uk": "Сюжетна гра для Android про пам'ять, уважне слухання та збереження людських свідчень. Гравець веде архів і вирішує, що записати, приховати або відмовитися зберігати.",
+      "en": "A narrative Android game about memory, listening, and preserving human testimony. The player maintains an archive and decides what to record, conceal, or refuse to preserve."
     }
   },
   {
@@ -34,11 +34,11 @@
     "repository": "https://github.com/koztechie/cascade",
     "release": "",
     "documentation": "",
-    "limitations": "Контрольований синтетичний бенчмарк на 20 сценаріях; без live-інтеграцій і автоматичного оновлення каталогу; демо-сховище окреме.",
-    "last_verified": "2026-12-16",
+    "limitations": "Перевірений на контрольованому синтетичному бенчмарку з 20 сценаріїв. Не має live-інтеграцій і не оновлює каталоги автоматично. Демонстраційне сховище ізольоване від реальних магазинів. Результати бенчмарку не доводять працездатність на довільних production-каталогах.",
+    "last_verified": "2026-12-22",
     "descriptions": {
-      "uk": "Граф впливу змін для e-commerce-каталогів: показує шлях пошкодження до того, як зміна щось зламає.",
-      "en": "A change-impact graph for e-commerce catalogs: it shows the damage path before a change breaks something."
+      "uk": "Граф впливу змін для e-commerce-каталогів. Показує залежності та можливий масштаб наслідків зміни ще до того, як вона потрапить у каталог.",
+      "en": "A change-impact graph for e-commerce catalogs. It maps dependencies and shows the potential blast radius of a change before it reaches the catalog."
     }
   },
   {
@@ -48,11 +48,11 @@
     "repository": "",
     "release": "",
     "documentation": "",
-    "limitations": "Продукту не існує. Функції, описані в дописах, — гіпотези, а не функції; жодна з них не реалізована.",
-    "last_verified": "2026-12-16",
+    "limitations": "Продукту й робочого прототипу не існує. Описані функції — дослідницькі гіпотези, а не реалізовані можливості. Код відсутній.",
+    "last_verified": "2026-12-22",
     "descriptions": {
-      "uk": "Інструмент, що має допомагати людині ухвалювати власні рішення, не формуючи залежності від самого інструмента.",
-      "en": "A tool meant to help people make their own decisions without creating dependence on the tool itself."
+      "uk": "Концепція інструмента для ухвалення рішень в умовах невизначеності. Мета — допомагати людині мислити самостійно, а не створювати залежність від самого інструмента.",
+      "en": "A proposed tool for making decisions under uncertainty. Its purpose is to support independent thinking, not create dependence on the tool itself."
     }
   },
   {
@@ -61,12 +61,12 @@
     "license": "",
     "repository": "https://github.com/koztechie/svitlogics",
     "release": "",
-    "documentation": "",
-    "limitations": "Причина зупинки зафіксована в епітафії; нові функції не додаються.",
-    "last_verified": "2026-12-16",
+    "documentation": "https://koztechie.fyi/en/cemetery/svitlogics/",
+    "limitations": "Розробку припинено. Нові функції, виправлення та підтримка не плануються. Ліцензію в репозиторії не визначено; окремий приватний код розробки не опубліковано.",
+    "last_verified": "2026-12-22",
     "descriptions": {
-      "uk": "Незалежний інструмент аналізу дезінформації та маніпуляцій; створений для хакатону.",
-      "en": "An independent tool for analysing disinformation and manipulation; built for a hackathon."
+      "uk": "Незалежний інструмент для аналізу дезінформації та маніпуляцій, створений у межах хакатону. Проєкт припинено й перенесено до архіву.",
+      "en": "An independent tool for analysing disinformation and manipulation, built for a hackathon. Development has stopped, and the project has been archived."
     }
   }
 ]

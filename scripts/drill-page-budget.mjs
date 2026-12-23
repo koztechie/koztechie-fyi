@@ -11,16 +11,16 @@ assert.deepEqual(
 );
 assert.deepEqual(
   auditPageBudgetColophon(
-    "<h2>Page-weight budget</h2><p>Limit: 50 KiB per page. Brotli (quality 11).</p>",
+    "<h2>Performance budgets</h2><p>Limit: 50 KiB per page. Brotli (quality 11).</p>",
     "en"
   ),
   []
 );
 assert(
-  auditPageBudgetColophon("<h2>Page-weight budget</h2><p>Fast pages.</p>", "en").length > 0
+  auditPageBudgetColophon("<h2>Performance budgets</h2><p>Fast pages.</p>", "en").length > 0
 );
 assert(
-  auditPageBudgetColophon("<h2>Page-weight budget</h2><p>50 KiB.</p>", "en")
+  auditPageBudgetColophon("<h2>Performance budgets</h2><p>50 KiB.</p>", "en")
     .some((error) => error.includes("Brotli"))
 );
 assert(
