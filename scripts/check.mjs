@@ -15,6 +15,7 @@ import { auditHomeContactHierarchy } from "./home-contact-contract.mjs";
 import { auditHomeConcept } from "./home-concept-contract.mjs";
 import { auditPageBudgetColophon } from "./page-budget-contract.mjs";
 import { auditCompositionSignature } from "./composition-signature-contract.mjs";
+import { auditDecorativePunk } from "./decorative-punk-contract.mjs";
 import { auditPageExperience } from "./page-experience-contract.mjs";
 import { auditActiveNav } from "./active-nav-contract.mjs";
 import { auditMobileNav } from "./mobile-nav-contract.mjs";
@@ -3066,6 +3067,29 @@ console.log("--- 7с. Open Graph і X Cards ---");
     if (socialErrors === 0) {
       console.log(`  ✅ Метатеги OG/X повні; усі ${htmlFiles.length} карток мають PNG 1200×630; записи мають article metadata`);
     }
+  }
+}
+console.log("");
+
+// 7т. Декоративний панк (етап 082): glitch, псевдотермінали, шум, символіка, хаотична типографіка.
+console.log("--- 7т. Декоративний панк ---");
+{
+  const root = process.cwd();
+  const targets = [];
+  for (const dir of ["src/styles", "src/templates", "static/og"]) {
+    for (const file of walkDir(resolve(dir))) {
+      if ([".css", ".njk", ".svg"].includes(extname(file))) {
+        targets.push({ path: file.slice(root.length + 1), content: readFileSync(file, "utf-8") });
+      }
+    }
+  }
+  const punkErrors = auditDecorativePunk(targets);
+  for (const error of punkErrors) {
+    console.log(`  ❌ ${error}`);
+    totalErrors++;
+  }
+  if (punkErrors.length === 0) {
+    console.log(`  ✅ Декоративний панк: заборонені прийоми відсутні (${targets.length} файлів src/styles, src/templates, static/og)`);
   }
 }
 console.log("");
