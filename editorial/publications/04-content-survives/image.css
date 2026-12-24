@@ -1,0 +1,211 @@
+/* PUBLICATION 04 — CONTENT SURVIVES., 1200×630 (+1000×420).
+   Прийоми за контент-планом: вкладені рамки, ::before/::after, transform, clip-path.
+   Контраст: змінна оболонка (HOST, GENERATOR, THEME — з розривами, перекресленнями,
+   зміщеними фрагментами) проти незмінного Markdown-файлу в центрі. */
+
+:root {
+  --bg: #101010;
+  --paper: #eff1ee;
+  --ink: #1a211f;
+  --host: #5a5a5a;
+  --generator: #8a8a8a;
+  --theme: #f0a17c;
+  --title: #f0f1eb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1200px;
+  height: 630px;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.canvas {
+  width: 1200px;
+  height: 630px;
+  padding: 30px 44px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.logo { color: var(--paper); font-size: 17px; font-weight: 700; letter-spacing: 0.01em; }
+.series { color: #6a6a6a; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; }
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.titlecol { flex: 1; }
+
+.title {
+  color: var(--title);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+
+.title .dot { color: var(--theme); }
+
+/* --- Сцена: три вкладені контури навколо незмінного файлу --- */
+
+.stage {
+  position: relative;
+  width: 488px;
+  height: 498px;
+  flex: none;
+}
+
+.frame {
+  position: absolute;
+  border: 2px solid;
+}
+
+.frame--host {
+  inset: 0;
+  border-color: var(--host);
+}
+
+.frame--generator {
+  inset: 18px;
+  border-color: var(--generator);
+}
+
+.frame--theme {
+  inset: 36px;
+  border-color: var(--theme);
+}
+
+.label {
+  position: absolute;
+  top: -9px;
+  background: var(--bg);
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.label--host { left: 18px; color: var(--host); }
+.label--generator { left: 84px; color: var(--generator); }
+.label--theme { left: 150px; color: var(--theme); }
+
+/* --- Руйнування оболонок --- */
+
+.frame--host::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 130px;
+  width: 74px;
+  height: 9px;
+  background: var(--bg);
+}
+
+.frame--host::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: -20px;
+  width: 48px;
+  height: 2px;
+  background: var(--host);
+  transform: rotate(26deg);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 10% 100%);
+}
+
+.frame--generator::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 42%;
+  width: 64px;
+  height: 9px;
+  background: var(--bg);
+}
+
+.frame--theme::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 34%;
+  width: 9px;
+  height: 60px;
+  background: var(--bg);
+}
+
+.strike {
+  position: absolute;
+  height: 2px;
+  opacity: 0.75;
+}
+
+.strike--host {
+  width: 132%;
+  left: -16%;
+  top: 62%;
+  background: var(--host);
+  transform: rotate(-17deg);
+}
+
+.strike--generator {
+  width: 126%;
+  left: -13%;
+  top: 24%;
+  background: var(--generator);
+  transform: rotate(13deg);
+}
+
+/* --- Центр: Markdown-файл лишається цілим і контрастним --- */
+
+.file {
+  position: absolute;
+  left: 54px;
+  top: 54px;
+  width: 380px;
+  height: 390px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 44px 26px 26px;
+}
+
+.file__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 9px;
+}
+
+.file__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+/* --- Другий формат контент-плану: 1000×420 */
+
+@media (max-width: 1000px) {
+  html, body { width: 1000px; height: 420px; }
+  .canvas { width: 1000px; height: 420px; padding: 24px 36px 26px; }
+  .title { font-size: 52px; }
+  .main { gap: 30px; }
+  .stage { transform: scale(0.66); transform-origin: left center; }
+}
