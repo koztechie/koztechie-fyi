@@ -262,7 +262,7 @@ if (existsSync(distDir)) {
     scope: "/",
     display: "browser",
     lang: "uk",
-    name: "koztechie",
+    name: "koztechie.",
     short_name: "koztechie",
     description: "Архівний вузол Євгенія Козловського.",
     theme_color: themeColors.paper,
