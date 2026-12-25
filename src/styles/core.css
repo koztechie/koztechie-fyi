@@ -19,6 +19,18 @@
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
 
+  /* Типографічна шкала (етап 088): п'ять ролей + базові кроки.
+     Усі значення в rem / clamp(rem, ..., rem) — масштабування користувача
+     не блокується; мінімум для підписів і машинних даних — 0.875rem (14px). */
+  --type-display: clamp(2.35rem, 1.6rem + 5vw, 5.4rem);
+  --type-h2: clamp(1.5rem, 1.2rem + 1.35vw, 2.2rem);
+  --type-h3: var(--text-xl);
+  --type-h4: var(--text-base);
+  --type-lead: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+  --type-body: var(--text-lg);
+  --type-caption: var(--text-sm);
+  --type-data: var(--text-sm);
+
   /* Ритм читання та межі головної композиції. */
   --leading: 1.65;
   --measure: 44rem;
@@ -52,7 +64,7 @@ body {
   -webkit-text-size-adjust: 100%;
   hyphens: manual;
   font-family: var(--font-text);
-  font-size: var(--text-lg);
+  font-size: var(--type-body);
   line-height: var(--leading);
   color: var(--ink);
   background: var(--paper);
@@ -67,6 +79,7 @@ main:focus {
 /* Заголовки й керування — системний гротеск; довгий текст — антиква. */
 h1 {
   font-family: var(--font-display);
+  font-size: var(--type-display);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.98;
@@ -77,19 +90,19 @@ h2 {
   font-weight: 750;
   letter-spacing: -0.025em;
   line-height: 1.12;
-  font-size: clamp(1.5rem, 1.2rem + 1.35vw, 2.2rem);
+  font-size: var(--type-h2);
 }
 h3 {
   font-family: var(--font-ui);
   font-weight: 700;
   line-height: 1.2;
-  font-size: var(--text-xl);
+  font-size: var(--type-h3);
   letter-spacing: 0;
 }
 h4,
 h5,
 h6 {
-  font-size: var(--text-base);
+  font-size: var(--type-h4);
   font-family: var(--font-ui);
   line-height: 1.4;
 }
