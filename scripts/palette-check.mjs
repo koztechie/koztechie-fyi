@@ -127,6 +127,23 @@ for (const file of auditedFiles.filter((path) => /\.(?:css|njk)$/i.test(path))) 
   }
 }
 
+// Світлий і темний режими (етап 086): одна світла тема + локальні темні зони,
+// без системного перемикання теми й без JS-перемикача.
+if (!/color-scheme:\s*only light\s*;/.test(themeCss)) {
+  fail("src/styles/themes.css: потрібно `color-scheme: only light;`");
+}
+const baseMarkup = readFileSync(resolve("src/templates/base.njk"), "utf8");
+if (!/<meta\s+name="color-scheme"\s+content="light">/i.test(baseMarkup)) {
+  fail('src/templates/base.njk: потрібен <meta name="color-scheme" content="light">');
+}
+for (const file of auditedFiles) {
+  if (!file.startsWith(`${resolve("src/styles")}/`) || !file.endsWith(".css")) continue;
+  const content = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  if (/@media\s*\(prefers-color-scheme/.test(content)) {
+    fail(`${file.slice(process.cwd().length + 1)}: prefers-color-scheme заборонено в стилях сайту (етап 086)`);
+  }
+}
+
 const contrastPairs = [
   { type: "AAA body", name: "--ink on --paper", foreground: baseColors.ink, background: baseColors.paper, minimum: 7 },
   { type: "AAA body", name: "--ink-dim on --paper", foreground: baseColors["ink-dim"], background: baseColors.paper, minimum: 7 },
