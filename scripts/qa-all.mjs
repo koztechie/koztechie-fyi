@@ -40,6 +40,8 @@ console.log("\n=== QA: decorative punk fixture ===");
 execFileSync("npm", ["run", "test:decorative-punk"], { stdio: "inherit" });
 console.log("\n=== QA: system fonts fixture ===");
 execFileSync("npm", ["run", "test:system-fonts"], { stdio: "inherit" });
+console.log("\n=== QA: type scale fixture ===");
+execFileSync("npm", ["run", "test:type-scale"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");

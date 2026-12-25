@@ -15,7 +15,7 @@
 
 .entry-line__label {
   color: var(--ink-dim);
-  font: 600 0.68rem / 1.3 var(--font-mono);
+  font: 600 var(--type-data) / 1.3 var(--font-mono);
   letter-spacing: 0.04em;
 }
 

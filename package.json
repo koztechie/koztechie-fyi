@@ -31,6 +31,7 @@
     "test:composition-signature": "node scripts/drill-composition-signature.mjs",
     "test:decorative-punk": "node scripts/drill-decorative-punk.mjs",
     "test:system-fonts": "node scripts/drill-system-fonts.mjs",
+    "test:type-scale": "node scripts/drill-type-scale.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",
