@@ -19,6 +19,8 @@
     --accent: var(--accent-day);
     --link: var(--accent-day);
     --focus: var(--accent-day);
+    --error: var(--error-day);
+    --success: var(--success-day);
     color: var(--ink);
     background: var(--paper);
   }

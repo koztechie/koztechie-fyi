@@ -71,15 +71,30 @@ const auditedFiles = colorFiles
   // Старі fingerprints лишаються для N-1 кешованого HTML, але не є активною темою.
   .filter((file) => !retainedCss.includes(file) || activeCss.has(file));
 const allowedHex = new Set(Object.values(baseColors));
+// Компоненти (CSS і шаблони) пов'язані лише з токенами; hex живе в джерелі теми,
+// генераторах ассетів і зібраному бандлі (етап 084).
+const themeSource = resolve("src/styles/themes.css");
+const assetGenerators = new Set([resolve("src/favicon.svg.njk"), resolve("src/site.webmanifest.njk")]);
+const tokenBound = (file) =>
+  /\.(?:css|njk)$/i.test(file)
+  && file !== themeSource
+  && !assetGenerators.has(file)
+  && !file.startsWith(`${distDir}/`)
+  && !file.startsWith(`${resolve("static")}/`);
 for (const file of auditedFiles) {
   const content = readFileSync(file, "utf8");
   for (const match of content.matchAll(/#[0-9a-f]{3,8}\b/gi)) {
-    if (allowedHex.has(match[0].toLowerCase())) continue;
     const line = content.slice(0, match.index).split("\n").length;
-    fail(`${file.slice(process.cwd().length + 1)}:${line} — недозволений колір ${match[0]}`);
+    const relative = file.slice(process.cwd().length + 1);
+    if (tokenBound(file)) {
+      fail(`${relative}:${line} — hex поза themes.css; компонент має використовувати токен var(--…)`);
+      continue;
+    }
+    if (allowedHex.has(match[0].toLowerCase())) continue;
+    fail(`${relative}:${line} — недозволений колір ${match[0]}`);
   }
 }
-console.log(`✅ HEX перевірено у ${auditedFiles.length} вихідних файлах.`);
+console.log(`✅ HEX перевірено у ${auditedFiles.length} вихідних файлах; компоненти — лише токени.`);
 
 const legacyTokens = /var\(--(?:canvas|plum|navy|green|ash|charcoal|bone|amber|seal|record|living|rule)(?![a-z-])/;
 for (const file of auditedFiles.filter((path) => /\.(?:css|njk)$/i.test(path))) {
@@ -116,6 +131,10 @@ const contrastPairs = [
   { type: "Non-text", name: "--rule-strong-night on --night", foreground: baseColors["rule-strong-night"], background: baseColors.night, minimum: 3 },
   { type: "Non-text", name: "--focus on --paper", foreground: baseColors.accent, background: baseColors.paper, minimum: 3 },
   { type: "Non-text", name: "--focus-night on --night", foreground: baseColors["accent-night"], background: baseColors.night, minimum: 3 },
+  { type: "AAA body", name: "--error on --paper", foreground: baseColors.error, background: baseColors.paper, minimum: 7 },
+  { type: "AAA body", name: "--success on --paper", foreground: baseColors.success, background: baseColors.paper, minimum: 7 },
+  { type: "AAA body", name: "--error-night on --night", foreground: baseColors["error-night"], background: baseColors.night, minimum: 7 },
+  { type: "AAA body", name: "--success-night on --night", foreground: baseColors["success-night"], background: baseColors.night, minimum: 7 },
 ];
 
 for (const type of ["AAA body", "AA UI", "AA UI (selection)", "Non-text"]) {
