@@ -34,6 +34,22 @@ export function auditTypeScale(coreCss) {
   return errors;
 }
 
+export function auditMeasure(coreCss) {
+  const errors = [];
+  const source = coreCss.replace(/\/\*[\s\S]*?\*\//g, "");
+  const baseValue = source.match(/:root\s*\{[^}]*?--measure\s*:\s*(\d+(?:\.\d+)?)rem/)?.[1];
+  const enValue = source.match(/:root\[lang="en"\]\s*\{[^}]*?--measure\s*:\s*(\d+(?:\.\d+)?)rem/)?.[1];
+  const base = Number.parseFloat(baseValue ?? "NaN");
+  const en = Number.parseFloat(enValue ?? "NaN");
+  if (!(base >= 40 && base <= 46)) {
+    errors.push(`--measure: ${baseValue ?? "відсутній"} поза виміряним діапазоном 40–46rem (60–75 символів)`);
+  }
+  if (!(en >= 40 && en <= base)) {
+    errors.push(`:root[lang="en"] --measure: ${enValue ?? "відсутній"} має бути 40–${baseValue ?? "base"}rem (коригування за мовою)`);
+  }
+  return errors;
+}
+
 export function auditTypeUsage(files, baseMarkup) {
   const errors = [];
   for (const { path, content } of files) {
