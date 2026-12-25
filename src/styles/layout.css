@@ -841,7 +841,7 @@ a:hover {
 }
 
 .page--manifest .page-body ul {
-  padding-left: 1.25rem;
+  padding-left: var(--s6);
 }
 
 .page--manifest .page-body li::marker {
@@ -849,7 +849,7 @@ a:hover {
 }
 
 .page--colophon .page-body ul {
-  padding-left: 1.25rem;
+  padding-left: var(--s6);
 }
 
 .page--colophon .page-body li::marker {
