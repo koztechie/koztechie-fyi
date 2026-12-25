@@ -1,10 +1,10 @@
 
 {
   "site": {
-    "name": "koztechie",
+    "name": "koztechie.",
     "name_en": "koztechie",
     "title": "koztechie — texts, projects, code and decisions.",
-    "feed_title": "koztechie — English",
+    "feed_title": "koztechie. — English",
     "bio_short": "An independent site documenting texts, projects, code, decisions and their consequences.",
     "og_image_alt": "koztechie — an independent site about writing, software, experiments and documented decisions.",
     "date_suffix": ""
