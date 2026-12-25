@@ -50,6 +50,8 @@ console.log("\n=== QA: favicon fixture ===");
 execFileSync("npm", ["run", "test:favicon"], { stdio: "inherit" });
 console.log("\n=== QA: OG template fixture ===");
 execFileSync("npm", ["run", "test:og-template"], { stdio: "inherit" });
+console.log("\n=== QA: layouts fixture ===");
+execFileSync("npm", ["run", "test:layouts"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
