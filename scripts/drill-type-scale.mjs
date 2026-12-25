@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { auditTypeScale, auditTypeUsage } from "./type-scale-contract.mjs";
+import { auditTypeScale, auditTypeUsage, auditMeasure } from "./type-scale-contract.mjs";
 
 const stylesDir = resolve("src/styles");
 const coreCss = readFileSync(resolve("src/styles/core.css"), "utf8");
@@ -12,6 +12,7 @@ const styleFiles = readdirSync(stylesDir)
 const baseMarkup = readFileSync(resolve("src/templates/base.njk"), "utf8");
 
 assert.deepEqual(auditTypeScale(coreCss), [], "поточна шкала має пройти контракт");
+assert.deepEqual(auditMeasure(coreCss), [], "поточне читальне поле має пройти контракт");
 assert.deepEqual(auditTypeUsage(styleFiles, baseMarkup), [], "поточні вживання мають пройти контракт");
 
 const badScale = [
@@ -34,5 +35,8 @@ assert(
   auditTypeUsage(styleFiles, '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">').length > 0,
   "має відхилити блокування масштабування у viewport",
 );
+assert(auditMeasure(":root { --measure: 56rem; }").length > 0, "має відхилити занадто широке поле");
+assert(auditMeasure(":root { --measure: 36rem; }").length > 0, "має відхилити занадто вузьке поле");
+assert(auditMeasure(':root { --measure: 44rem; }').length > 0, "має вимагати коригування для en");
 
-console.log("✅ type-scale drill: 8 ролевих токенів, адаптивні clamp-и, мінімум 14px і вільний zoom перевірені.");
+console.log("✅ type-scale drill: 8 ролевих токенів, читальне поле 44/42rem, адаптивні clamp-и, мінімум 14px і вільний zoom перевірені.");
