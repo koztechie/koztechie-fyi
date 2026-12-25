@@ -36,6 +36,7 @@
     "test:wordmark": "node scripts/drill-wordmark.mjs",
     "test:favicon": "node scripts/drill-favicon.mjs",
     "test:og-template": "node scripts/drill-og-template.mjs",
+    "test:layouts": "node scripts/drill-layouts.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",
