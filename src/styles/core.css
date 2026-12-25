@@ -5,11 +5,14 @@
 
 /* Системні шрифтові стеки: без завантажень шрифтових файлів. */
 :root {
-  /* Display та читання спираються лише на локальні системні гарнітури. */
-  --font-display: ui-serif, Georgia, "Times New Roman", serif;
-  --font-text: Georgia, "Times New Roman", serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Чотири ролі: display і довгий текст — антиква, інтерфейс — гротеск,
+     номери/дати/код — моно. Кожен стек містить гарнітуру з кирилицею для
+     Linux, Windows, macOS та Android; ui-serif/ui-monospace не використовуються
+     (на частині Linux резолвляться в неserif/немоно). */
+  --font-display: "Palatino Linotype", "Noto Serif", "Liberation Serif", "DejaVu Serif", serif;
+  --font-text: "Noto Serif", "Liberation Serif", "DejaVu Serif", "Palatino Linotype", serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Roboto", "Liberation Sans", "DejaVu Sans", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "Noto Sans Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
 
   --text-sm: 0.875rem;
   --text-base: 1rem;

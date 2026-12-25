@@ -270,10 +270,29 @@ Software is a tool. Freedom is the point.
 
 Використовуй системні шрифтові стеки. Вебшрифти, self-hosted font-файли, Google Fonts та інші зовнішні шрифтові сервіси не є частиною чинної системи.
 
-| Призначення | Стек |
-|---|---|
-| Основний текст, заголовки й інтерфейс | `system-ui, -apple-system, "Segoe UI", sans-serif` |
-| Службові мітки, номери, дати й код | `ui-monospace, "Cascadia Code", Consolas, monospace` |
+### Чотири системні стеки (етап 087)
+
+Кожен токен у `src/styles/core.css` — роль, а не конкретна гарнітура. Останній токен стека завжди загальний клас (`serif`, `sans-serif`, `monospace`); попередні добрані так, щоб на кожній із чотирьох платформ перша наявна гарнітура мала і кирилицю, і латиницю.
+
+| Роль | Токен | Стек | Де застосовується |
+|---|---|---|---|
+| Display | `--font-display` | `"Palatino Linotype", "Noto Serif", "Liberation Serif", "DejaVu Serif", serif` | H1 |
+| Основний текст | `--font-text` | `"Noto Serif", "Liberation Serif", "DejaVu Serif", "Palatino Linotype", serif` | `body`, довгі тексти |
+| Інтерфейс / навігація | `--font-ui` | `system-ui, -apple-system, "Segoe UI", "Noto Sans", "Roboto", "Liberation Sans", "DejaVu Sans", sans-serif` | h2–h6, навігація, керування |
+| Код і машинні дані | `--font-mono` | `"Cascadia Mono", "Consolas", "Noto Sans Mono", "Liberation Mono", "DejaVu Sans Mono", monospace` | серійні номери, дати, мітки, код |
+
+Покриття кирилиці й латиниці за платформами:
+
+| Платформа | Display / текст | Інтерфейс | Код / моно |
+|---|---|---|---|
+| Windows | Palatino Linotype (кирилиця ✓) | system-ui → Segoe UI ✓ | Cascadia Mono / Consolas ✓ |
+| macOS | generic `serif` → системна антиква ✓ | system-ui / -apple-system → SF Pro ✓ | generic `monospace` → Menlo/Courier ✓ |
+| Linux | Noto Serif / Liberation Serif / DejaVu Serif ✓ | system-ui → Noto Sans / Liberation Sans ✓ | Noto Sans Mono / Liberation Mono / DejaVu Sans Mono ✓ |
+| Android | Noto Serif / generic `serif` ✓ | system-ui → Roboto ✓ | generic `monospace` → Droid Sans Mono / Noto Sans Mono ✓ |
+
+`ui-serif` і `ui-monospace` **не використовуються**: на частині Linux-конфігурацій вони резолвляться в неserif/немоно сімейство (на цій машині — `Noto Sans`) і ламають рольову відмінність. `Georgia`, `Times New Roman` та експериментальні гарнітури з попередніх рішень прибрано повністю, а не лише знято з першого місця.
+
+**Перевірка:** гейт `system-fonts` (`scripts/system-fonts-contract.mjs`, дрил `test:system-fonts` у `qa:all`) вимагає чотири ролі з належним generic, забороняє `@font-face`, вебшрифтові URL/файли, `ui-serif`, `ui-monospace` і застарілі гарнітури; дрил додатково перевіряє через `fontconfig` (`fc-match :lang=ru`), що для кожної ролі перша наявна на цій Linux-машині гарнітура справді має кириличне покриття. Фактичний результат Linux: display/text → `Noto Serif`, ui → `Noto Sans`, mono → `Noto Sans Mono` (усі з кирилицею). Покриття Windows, macOS і Android зафіксоване за системними гарнітурами, **не** перевірене на живих пристроях цих ОС.
 
 Системні гарнітури можуть відрізнятися між Linux, Windows, macOS і мобільними платформами. Це прийнята властивість системного стека, а не причина підключати додаткові файли шрифтів.
 
@@ -523,7 +542,8 @@ Pixel diff — сигнал для огляду, а не автоматични�
 1. напрям — Editorial Punk, DISOBEDIENCE BY DESIGN; відмова від декоративного панку: беззмістовний glitch, псевдотермінали, штучний шум, анархічна символіка заради символіки, хаотична типографіка;
 2. попередня палітра INK / BONE / REVOLT / ASH із контрастною таблицею в розділі «R4: Editorial Punk»; остаточні семантичні ролі — етапи 084–085;
 3. композиційна сигнатура — відкритий індекс із серійними номерами `entry`: визначена етапом 083 (§6.2), зберігається й розвивається;
-4. світлий режим документа + локальні темні зони `[data-world="night"]`, без `prefers-color-scheme` у стилях і без JS-перемикача: визначено етапом 086 (§4).
+4. світлий режим документа + локальні темні зони `[data-world="night"]`, без `prefers-color-scheme` у стилях і без JS-перемикача: визначено етапом 086 (§4);
+5. чотири системні шрифтові стеки (display, текст, інтерфейс, код) із кирилицею на Linux/Windows/macOS/Android, без вебшрифтів: визначено етапом 087 (§5).
 
 ### Залишається відкритим до Брами VI
 
