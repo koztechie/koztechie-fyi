@@ -115,6 +115,15 @@ for (const file of auditedFiles.filter((path) => /\.(?:css|njk)$/i.test(path))) 
       const line = content.slice(0, match.index).split("\n").length;
       fail(`${file.slice(process.cwd().length + 1)}:${line} — тьмяний текст не може бути меншим за 14px.`);
     }
+    // --rule-soft(-night) — декоративні роздільники: лише border-властивості,
+    // ніколи текст або тло (етап 085).
+    if (
+      file !== themeSource
+      && /(?:^|;)\s*(?:color|background(?:-color)?|fill|stroke)\s*:[^;]*var\(--rule-soft(?:-night)?\)/.test(declarations)
+    ) {
+      const line = content.slice(0, match.index).split("\n").length;
+      fail(`${file.slice(process.cwd().length + 1)}:${line} — --rule-soft декоративна: заборонено як колір тексту або тла; дозволено лише в межах (border)`);
+    }
   }
 }
 
@@ -123,9 +132,12 @@ const contrastPairs = [
   { type: "AAA body", name: "--ink-dim on --paper", foreground: baseColors["ink-dim"], background: baseColors.paper, minimum: 7 },
   { type: "AAA body", name: "--text-night on --night", foreground: baseColors["text-night"], background: baseColors.night, minimum: 7 },
   { type: "AAA body", name: "--text-dim on --night", foreground: baseColors["text-dim"], background: baseColors.night, minimum: 7 },
-  { type: "AA UI", name: "--accent on --paper", foreground: baseColors.accent, background: baseColors.paper, minimum: 4.5 },
-  { type: "AA UI", name: "--accent-night on --night", foreground: baseColors["accent-night"], background: baseColors.night, minimum: 4.5 },
-  { type: "AA UI", name: "--paper on --accent", foreground: baseColors.paper, background: baseColors.accent, minimum: 4.5 },
+  // Акцент використовується дрібним текстом (посилання, виноски, службові мітки),
+  // тому його пари — AAA body, а не AA UI (етап 085).
+  { type: "AAA body", name: "--accent on --paper", foreground: baseColors.accent, background: baseColors.paper, minimum: 7 },
+  { type: "AAA body", name: "--accent-night on --night", foreground: baseColors["accent-night"], background: baseColors.night, minimum: 7 },
+  { type: "AAA body", name: "--paper on --accent", foreground: baseColors.paper, background: baseColors.accent, minimum: 7 },
+  { type: "AAA body", name: "--night on --accent-night", foreground: baseColors.night, background: baseColors["accent-night"], minimum: 7 },
   { type: "AA UI (selection)", name: "--world-accent on --world-bg", foreground: baseColors["accent-night"], background: baseColors.night, minimum: 4.5 },
   { type: "Non-text", name: "--rule-strong on --paper", foreground: baseColors["rule-strong"], background: baseColors.paper, minimum: 3 },
   { type: "Non-text", name: "--rule-strong-night on --night", foreground: baseColors["rule-strong-night"], background: baseColors.night, minimum: 3 },
@@ -137,7 +149,7 @@ const contrastPairs = [
   { type: "AAA body", name: "--success-night on --night", foreground: baseColors["success-night"], background: baseColors.night, minimum: 7 },
 ];
 
-for (const type of ["AAA body", "AA UI", "AA UI (selection)", "Non-text"]) {
+for (const type of ["AAA body", "AA UI (selection)", "Non-text"]) {
   const minimum = type === "AAA body" ? 7 : type === "Non-text" ? 3 : 4.5;
   console.log(`--- ${type} (мінімум ${minimum}:1) ---`);
   for (const pair of contrastPairs.filter((candidate) => candidate.type === type)) {
