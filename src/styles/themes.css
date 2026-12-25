@@ -15,6 +15,11 @@
   --link: var(--accent);
   --focus: var(--accent);
 
+  --error: #9b1c1c;
+  --error-night: #ff8a80;
+  --success: #14532d;
+  --success-night: #81c784;
+
   --night: #171e1c;
   --text-night: #f0f1eb;
   --text-dim: #afb8b2;
@@ -27,6 +32,8 @@
   --rule-soft-day: var(--rule-soft);
   --rule-strong-day: var(--rule-strong);
   --accent-day: var(--accent);
+  --error-day: var(--error);
+  --success-day: var(--success);
 }
 
 /* Темна зона однаково працює на проєктних сторінках і в навігаційному хромі. */
@@ -40,6 +47,8 @@
   --accent: var(--accent-night);
   --link: var(--accent);
   --focus: var(--accent);
+  --error: var(--error-night);
+  --success: var(--success-night);
 
   --world-bg: var(--night);
   --world-text: var(--text-night);

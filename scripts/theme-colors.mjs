@@ -8,13 +8,14 @@ export function readThemeColors() {
     throw new Error("themes.css: потрібні блоки :root і [data-world=\"night\"].");
   }
   const colors = Object.fromEntries(
-    [...root.matchAll(/--(paper|ink|ink-dim|rule-soft|rule-strong|rule-soft-night|rule-strong-night|accent|night|text-night|text-dim|accent-night)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)]
+    [...root.matchAll(/--(paper|ink|ink-dim|rule-soft|rule-strong|rule-soft-night|rule-strong-night|accent|error|error-night|success|success-night|night|text-night|text-dim|accent-night)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)]
       .map(([, name, value]) => [name, value.toLowerCase()]),
   );
   const required = [
     "paper", "ink", "ink-dim", "rule-soft", "rule-strong",
     "rule-soft-night", "rule-strong-night", "accent", "night",
     "text-night", "text-dim", "accent-night",
+    "error", "error-night", "success", "success-night",
   ];
   const missing = required.filter((name) => !colors[name]);
   if (missing.length) {
