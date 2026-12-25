@@ -82,10 +82,13 @@ const pngFiles = readdirSync(imageDir)
   .map((file) => join(imageDir, file));
 if (!pngFiles.length) throw new Error("У dist/og/ немає PNG-файлів для оптимізації.");
 
+// Палітра квантування — лише кольори, реально підставлені в картки: нові токени
+// теми без маркерів {{THEME_*}} у SVG не мають змінювати рендер OG (етап 084).
+const svgMarkup = svgFiles.map((file) => readFileSync(file, "utf8")).join("\n");
 const paletteColors = [...new Set(
   Object.values(themeColors),
-)];
-if (!paletteColors.length) throw new Error("У themes.css немає кольорів для палітри.");
+)].filter((color) => svgMarkup.includes(color));
+if (!paletteColors.length) throw new Error("У SVG карток немає кольорів із themes.css для палітри.");
 
   for (const file of pngFiles) {
     const pngName = file.split("/").pop();
