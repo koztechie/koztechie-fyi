@@ -46,6 +46,8 @@ console.log("\n=== QA: space system fixture ===");
 execFileSync("npm", ["run", "test:space-system"], { stdio: "inherit" });
 console.log("\n=== QA: wordmark fixture ===");
 execFileSync("npm", ["run", "test:wordmark"], { stdio: "inherit" });
+console.log("\n=== QA: favicon fixture ===");
+execFileSync("npm", ["run", "test:favicon"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");

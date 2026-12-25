@@ -34,6 +34,7 @@
     "test:type-scale": "node scripts/drill-type-scale.mjs",
     "test:space-system": "node scripts/drill-space-system.mjs",
     "test:wordmark": "node scripts/drill-wordmark.mjs",
+    "test:favicon": "node scripts/drill-favicon.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",
