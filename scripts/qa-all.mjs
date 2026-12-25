@@ -52,6 +52,8 @@ console.log("\n=== QA: OG template fixture ===");
 execFileSync("npm", ["run", "test:og-template"], { stdio: "inherit" });
 console.log("\n=== QA: layouts fixture ===");
 execFileSync("npm", ["run", "test:layouts"], { stdio: "inherit" });
+console.log("\n=== QA: degradation fixture ===");
+execFileSync("npm", ["run", "test:degradation"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
