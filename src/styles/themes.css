@@ -1,4 +1,14 @@
-/* Єдине джерело кольорів для читального поля й темних робочих зон. */
+/* Єдине джерело кольорів для читального поля й темних робочих зон (етап 099).
+   Контракт синхронізації контрастності:
+   - 16 базових hex у :root читає scripts/theme-colors.mjs (обов'язковий набір):
+     paper, ink, ink-dim, rule-soft, rule-strong, rule-soft-night,
+     rule-strong-night, accent, error, error-night, success, success-night,
+     night, text-night, text-dim, accent-night;
+   - --surface / --link / --focus лишаються алиасами (вимагає scripts/palette-check.mjs);
+   - -day алиаси живлять print.css, блок :where([data-world="night"]) — нічні зони;
+   - 9 рядків таблиці в content/{uk,en}/pages/colophon.md генерує
+     scripts/sync-palette-ratios.mjs, 17 пар перевіряє npm run palette.
+   Зміна будь-якого hex вимагає перевірки всіх пар і перегенерації таблиць. */
 :root {
   color-scheme: only light;
 
