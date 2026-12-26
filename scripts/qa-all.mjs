@@ -56,6 +56,8 @@ console.log("\n=== QA: degradation fixture ===");
 execFileSync("npm", ["run", "test:degradation"], { stdio: "inherit" });
 console.log("\n=== QA: base layout fixture ===");
 execFileSync("npm", ["run", "test:base-layout"], { stdio: "inherit" });
+console.log("\n=== QA: base styles fixture ===");
+execFileSync("npm", ["run", "test:base-styles"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
