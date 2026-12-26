@@ -503,7 +503,7 @@ ASH
 
 96\. **БРАМА VI — панк без костюма.** Дизайн впізнаваний, але не заважає читанню; не потребує сторонніх шрифтів або JavaScript; усі макети мають адаптивні та доступні варіанти. ✅ 2026-12-26
 
-> **Примітка (контент-план):** після проходження Брами VI опублікуй PUBLICATION 05 — DISOBEDIENCE BY DESIGN. Платформи: koztechie.fyi, Facebook, X, LinkedIn, DEV. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 05.
+> **Примітка (контент-план):** після проходження Брами VI опублікуй PUBLICATION 05 — DISOBEDIENCE BY DESIGN. Платформи: koztechie.fyi, Facebook, X, LinkedIn, DEV. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 05. ✅ 2026-12-26 — опубліковано на koztechie.fyi (uk/en, entry 16, комплект 05A–05D і DEV-обкладинка); тексти для Facebook, X, LinkedIn та DEV підготовлено в `editorial/publications/05-disobedience-by-design/`, публікує автор.
 
 # **ФАЗА VII. IMPLEMENTATION**
 

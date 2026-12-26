@@ -1,0 +1,92 @@
+/* PUBLICATION 05 — VISUAL REBELLION. Кольори з чинної теми R4 (themes.css). */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  --paper: #eff1ee;
+  --ink: #1a211f;
+  --ink-dim: #424a46;
+  --accent: #843814;
+  --night: #171e1c;
+  --text-night: #f0f1eb;
+  --accent-night: #f0a17c;
+  --rule-soft: #d9ded9;
+  --rule-strong: #68736d;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans", sans-serif;
+  overflow: hidden;
+}
+.mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; }
+.grid {
+  background-image:
+    linear-gradient(to right, var(--rule-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-soft) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30px 64px; border-bottom: 2px solid var(--rule-strong);
+  font-size: 18px; letter-spacing: 2px;
+}
+.logo { font-weight: 700; font-size: 24px; letter-spacing: 0; }
+.foot {
+  position: absolute; left: 64px; right: 64px; bottom: 34px;
+  display: flex; justify-content: space-between;
+  border-top: 2px solid var(--rule-strong); padding-top: 16px;
+  font-size: 18px; letter-spacing: 1px; color: var(--ink-dim);
+}
+
+/* 05A — 1200×630 */
+.card-05a { position: relative; width: 1200px; height: 630px; }
+.card-05a .band { height: 8px; background: var(--accent); }
+.card-05a .head { padding: 22px 64px; border-bottom: 0; color: var(--text-night); background: var(--night); }
+.card-05a .title {
+  position: absolute; left: 64px; top: 178px; margin: 0;
+  font-size: 90px; font-weight: 800; line-height: 0.98; letter-spacing: -3px; max-width: 880px;
+}
+.card-05a .bar { position: absolute; left: 64px; top: 470px; width: 132px; height: 5px; background: var(--accent); }
+.card-05a .slab {
+  position: absolute; right: 90px; top: 175px; width: 210px; height: 210px;
+  background: var(--night); transform: rotate(-12deg);
+  border-left: 12px solid var(--accent);
+}
+.card-05a .slab::after {
+  content: "R4"; position: absolute; right: 18px; bottom: 12px;
+  color: var(--text-night); font-size: 44px; font-weight: 800;
+}
+.card-05a .foot { color: var(--ink-dim); }
+
+/* 05B / 05C — 1080×1350 */
+.card-poster { position: relative; width: 1080px; height: 1350px; display: flex; flex-direction: column; }
+.card-poster .head { flex: 0 0 auto; }
+.card-poster .body { flex: 1; padding: 44px 64px; }
+.card-poster .foot { position: static; margin: 0 64px 40px; }
+.swatches { display: grid; grid-template-columns: repeat(2, 420px); gap: 36px; }
+.swatch { width: 420px; height: 220px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; font-size: 18px; }
+.swatch .hex { font-size: 30px; font-weight: 700; }
+.swatch .role { font-size: 17px; letter-spacing: 1px; }
+.poster-title { margin: 0 0 12px; font-size: 56px; font-weight: 800; letter-spacing: -2px; }
+.poster-sub { margin: 0 0 40px; font-size: 20px; color: var(--ink-dim); }
+.specimen { margin: 0 0 34px; }
+.specimen .tag { font-size: 16px; letter-spacing: 2px; color: var(--accent); margin-bottom: 6px; }
+.specimen .sample { font-size: 44px; font-weight: 700; line-height: 1.1; }
+.specimen .prose { font-size: 22px; line-height: 1.65; max-width: 880px; }
+.specimen .code { font-size: 20px; color: var(--ink-dim); }
+
+/* 05D — 1600×900 */
+.card-05d { position: relative; width: 1600px; height: 900px; }
+.card-05d .head { padding: 24px 64px; background: var(--night); color: var(--text-night); border-bottom: 0; }
+.card-05d .pair { display: flex; gap: 40px; padding: 34px 64px 0; }
+.card-05d .shot { width: 720px; }
+.card-05d .label { font-size: 20px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; border-bottom: 4px solid var(--accent); padding-bottom: 8px; display: inline-block; }
+.card-05d .frame { width: 720px; height: 700px; overflow: hidden; border: 2px solid var(--rule-strong); background: #fff; }
+.card-05d .frame img { width: 720px; display: block; }
+.card-05d .foot { left: 64px; right: 64px; bottom: 26px; }
+
+/* DEV — 1000×420 */
+.card-dev { position: relative; width: 1000px; height: 420px; }
+.card-dev .band { height: 8px; background: var(--accent); }
+.card-dev .title { position: absolute; left: 56px; top: 90px; margin: 0; font-size: 62px; font-weight: 800; line-height: 1.02; letter-spacing: -2px; max-width: 760px; }
+.card-dev .bar { position: absolute; left: 56px; top: 290px; width: 110px; height: 5px; background: var(--accent); }
+.card-dev .slab { position: absolute; right: 56px; top: 95px; width: 120px; height: 120px; background: var(--night); transform: rotate(-12deg); border-left: 8px solid var(--accent); }
+.card-dev .foot { left: 56px; right: 56px; bottom: 26px; font-size: 16px; }
