@@ -3,18 +3,27 @@ import { auditActiveNav } from "./active-nav-contract.mjs";
 
 const template = '<a aria-current="page"><span class="site-nav__label">Blog</span></a>';
 const css = `
-.site-nav a[aria-current="page"] .site-nav__label {
-  color: var(--night);
-  background: var(--accent-night);
-  font: 700 0.82em / 1.35 var(--font-mono);
+.site-nav a[aria-current="page"] {
+  color: var(--text-night);
+  border-left: 3px solid var(--accent-night);
+  font: 750 var(--text-sm) / 1.35 var(--font-ui);
 }
-.site-nav a[aria-current="page"] .site-nav__label::before { content: "[ "; }
-.site-nav a[aria-current="page"] .site-nav__label::after { content: " ]"; }
+.site-nav a[aria-current="page"] .site-nav__label { font-weight: 750; }
+@media (forced-colors: active) {
+  .site-nav a[aria-current="page"] { border-color: Highlight; text-decoration: underline; }
+}
 `;
 const html = '<nav class="site-nav"><a aria-current="page"><span class="site-nav__label">Blog</span></a></nav>';
 
 assert.deepEqual(auditActiveNav({ template, css, html }), []);
-assert.ok(auditActiveNav({ template, css: css.replace("background: var(--accent-night);", "background: transparent;"), html }).length);
-assert.ok(auditActiveNav({ template, css: css.replace("var(--font-mono)", "var(--font-ui)"), html }).length);
+assert.ok(auditActiveNav({
+  template, html,
+  css: css + '.site-nav a[aria-current="page"] .site-nav__label { background: var(--accent-night); }',
+}).some((error) => error.includes("підсвітка")), "має відхилити помаранчеву підсвітку");
+assert.ok(auditActiveNav({
+  template, html,
+  css: css + '.site-nav a[aria-current="page"] .site-nav__label::before { content: "[ "; }',
+}).some((error) => error.includes("дужки")), "має відхилити квадратні дужки");
+assert.ok(auditActiveNav({ template, css: css.replace("border-left: 3px solid var(--accent-night);", ""), html }).length);
 assert.ok(auditActiveNav({ template, css, html: '<nav class="site-nav"><a>Blog</a></nav>' }).length);
-console.log("✅ active-nav drill: контрастна моно-мітка прийнята; прозоре тло, гротеск і відсутній стан відхилено.");
+console.log("✅ active-nav drill: риска + вага прийняті; підсвітка, дужки, втрата риски й відсутній стан відхилені.");
