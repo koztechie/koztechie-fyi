@@ -931,6 +931,14 @@
 
 **Докази:** **БРАМА VI ЗАКРИТО — R4 ГОТОВА.** Три умови перевірено на одній ревізії (етапи 082–096): (1) впізнаваність без шкоди читанню — композиційна сигнатура `entry` (`test:composition-signature`), `koztechie.` + знак `11-letter-ring-disc` (`test:wordmark`, `test:favicon`), 8 семантичних ролей і 17 контрастних пар `palette` (текст ≥7:1), 0 `box-shadow`/`border-radius`/декоративного панку (`test:decorative-punk`), поле 44/42rem (60–75 симв), 9 кроків і 5 пауз; (2) без сторонніх шрифтів і JS — 4 системні стеки з кирилицею (`test:system-fonts`), 0 `@font-face`/CDN, 0 виконуваного JS (26 `<script>` у dist — усі `application/ld+json`), світлий режим + `[data-world="night"]` без `prefers-color-scheme`; (3) адаптивні й доступні варіанти всіх 8 макетів (`docs/layouts-r4.md`, `test:layouts`), `a11y-matrix` **448/448**, `degradation-audit` **15/15**, гейти `type-scale`/`space-system`/`degradation`. `docs/baseline/gate-6.md` фіксує метод, результати й межі доказу (локальний `reflow-check` не запускався через відсутній headless-shell; ручний AT-аудит не проводився). Статус R4 у дизайн-системі змінено на «готова», §12 «Залишається відкритим» → «Брама VI — закрито». Гейти: `build` ✓, `qa:all` ✓, `palette` ✓. Знімок (103✅, 96/256).
 
+### P05 — PUBLICATION 05: DISOBEDIENCE BY DESIGN (після Брами VI)
+
+**Дата:** 2026-12-26.  **Статус:** ✅ опубліковано на сайті; зовнішні платформи — за автором.
+
+**Артефакти:** `content/uk/blog/disobedience-by-design.md`, `content/en/blog/disobedience-by-design.md` (entry 16), `static/img/disobedience-by-design-{05a,05b,05c,05d,dev}.png`, `editorial/publications/05-disobedience-by-design/` (visuals.css, 05a–05d.html, dev.html, dev.en.md, social.uk.md, social.en.md), `docs/TRANSFORMATION-256.md`, `docs/TRANSFORMATION-STATE.md`, `docs/STATE.md`.
+
+**Докази:** **PUBLICATION 05 ОПУБЛІКОВАНО НА KOZTECHIE.FYI.** Пара uk/en (entry 16, slug `disobedience-by-design`, 26 грудня 2026): дизайн-система R4, композиційна сигнатура, 8 семантичних ролей, системні шрифти, простір без карток, ідентифікація, деградація й відкинуті варіанти (REVOLT 3.44:1, ui-serif/ui-monospace → Noto Sans, 4 дефекти reflow-320), із розкриттям участі ШІ та меж доказу Брами VI. Комплект №05 (HTML/CSS → headless Chrome, PNG8): 05A 1200×630 (OG), 05B 1080×1350 (палітра), 05C 1080×1350 (типографіка), 05D 1600×900 (справжні BEFORE з базового знімка 2026-11-27 і R4 PREVIEW), DEV 1000×420; вага 9.4–49.8 КБ. Для Facebook, X, LinkedIn і DEV підготовлено тексти з канонічним посиланням — публікує автор. Гейти: `validate` 0/0, `voice-lint` 0/0 (90 файлів), `build` ✓, `qa:all` ✓.
+
 ---
 
 
