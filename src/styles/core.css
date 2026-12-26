@@ -147,6 +147,56 @@ h6 {
   hyphens: auto;
 }
 
+/* Базові елементи тексту (етап 100): нативна семантика зберігається —
+   маркери списків, таблична модель і фокус не знімаються універсальним
+   скиданням. Компонентні правила в components.css перевизначають ці значення
+   всередині .page-body / .entry-body. */
+ul,
+ol {
+  padding-inline-start: var(--s6);
+}
+
+blockquote {
+  padding-inline-start: var(--s4);
+  border-inline-start: 2px solid var(--rule-strong);
+}
+
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+  font-size: var(--text-sm);
+}
+
+th,
+td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: start;
+  vertical-align: top;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--type-data);
+  line-height: 1.6;
+}
+
+mark {
+  padding: 0 0.15em;
+  color: var(--night);
+  background: var(--accent-night);
+}
+
+:where([data-world="night"]) mark {
+  color: var(--paper);
+  background: var(--accent);
+}
+
 /* Наддовгі URL у потоці не розширюють документ на вузькому екрані (етап 095).
    break-word ламає лише те, що не вміщується цілком у рядок, не змінюючи
    переноси звичайних українських слів. */
