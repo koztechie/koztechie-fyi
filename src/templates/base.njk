@@ -1,19 +1,21 @@
-{#- base.njk: базовий шаблон усіх сторінок.
-    Крок 105. docs/design-system.md §4.
+{#- base.njk: єдиний базовий HTML-layout усіх сторінок (етап 098, Фаза VII).
+    doctype, lang, viewport, canonical/hreflang, метадані, навігація,
+    <main id="main"> і підвал визначаються тут і ніде більше.
     Мовна схема: DECISIONS.md §19. uk — корінь, en — /en/.
-    Вибір словника (крок 117): {% set strings = strings[lang] | default(strings.uk) %}
+    Вибір словника: {% set strings = strings[lang] | default(strings.uk) %}
     — КОЖЕН дочірній шаблон робить цей set після extends (set у батька
     не видимий у блоці дитини в Eleventy).
-    Блоки для розширення: head, title, description, header, footer.
-    Шапка: паршал header.njk (крок 108). Підвал: паршал footer.njk (крок 109). -#}
+    Блоки для розширення: title, description, hreflang, social_meta,
+    og_type, article_meta, head, header, content, footer.
+    Шапка: паршал header.njk. Підвал: паршал footer.njk.
+    Контракт дублювання: scripts/base-layout-contract.mjs. -#}
 <!doctype html>
 <html lang="{{ lang | default("uk") }}">
 <head>
   <meta charset="utf-8">
   <meta name="x-commit" content="{{ buildSha }}">
   <meta name="color-scheme" content="light">
-  {#- Крок 106. viewport без maximum-scale/user-scalable=no
-      (доступність, TECH_STANDARDS §9). -#}
+  {#- viewport без maximum-scale/user-scalable=no (доступність, TECH_STANDARDS §9). -#}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% block title %}<title>{{ (strings[lang] | default(strings.uk) | default(strings)).site.name }}</title>{% endblock %}
   {#- Опис за замовчуванням: коротка версія біо (DECISIONS.md §10, ~85 символів).
@@ -41,7 +43,7 @@
       Назва фіда — з самого каналу (<title>), не з атрибута лінка. -#}
   <link rel="alternate" type="application/rss+xml" title="{{ feedTitles.uk }}" href="https://koztechie.fyi/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="{{ feedTitles.en }}" href="https://koztechie.fyi/en/feed.xml">
-  {#- Крок 112. hreflang + canonical (TECH_STANDARDS §9): взаємні, абсолютні,
+  {#- hreflang + canonical (TECH_STANDARDS §9): взаємні, абсолютні,
       з self-reference. x-default — українська (коренева) версія, для головної
       це https://koztechie.fyi/ (DECISIONS.md §19.0).
       hreflang="en" НЕ вказує на noindex-заглушку «Not translated»:
