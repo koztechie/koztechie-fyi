@@ -39,6 +39,7 @@
     "test:layouts": "node scripts/drill-layouts.mjs",
     "test:degradation": "node scripts/drill-degradation.mjs",
     "test:degradation-browser": "node scripts/degradation-audit.mjs",
+    "test:base-layout": "node scripts/drill-base-layout.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",
