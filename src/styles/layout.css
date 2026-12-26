@@ -38,7 +38,10 @@ body {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
   min-width: 0;
+  height: 100vh;
   min-height: 100vh;
   padding: clamp(1.25rem, 2.5vw, 2.25rem);
   color: var(--text-night);
@@ -1087,6 +1090,8 @@ a:hover {
   }
 
   .site-header {
+    position: static;
+    height: auto;
     min-height: 0;
     padding: var(--s4) clamp(1rem, 4vw, 2rem);
     border-right: 0;
