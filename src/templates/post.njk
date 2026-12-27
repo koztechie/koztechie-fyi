@@ -66,11 +66,7 @@
     {%- endif %}
     <h1>{{ title }}</h1>
     {#- Попередження стоїть після назви й до метаданих та основного тексту. -#}
-    {%- if content_warning %}
-    <aside class="content-warning" role="note">
-      <p>{{ strings.post.warning_prefix }} {{ strings.post.warnings[content_warning] or content_warning }}.</p>
-    </aside>
-    {%- endif %}
+    {% include "limitations.njk" %}
     <p class="entry-meta">
       {%- if date %}
       <time datetime="{{ date.toISOString().slice(0, 10) }}">{% if (lang | default("uk")) === "en" %}{{ date | enDate }}{% else %}{{ date | ukDate }}{{ strings.site.date_suffix }}{% endif %}</time>

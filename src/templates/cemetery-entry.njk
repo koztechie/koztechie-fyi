@@ -33,11 +33,7 @@
   <header class="closed-record-header">
     <p class="entry-line entry-line--project">{{ strings.post.project_label }} <span class="closed-status status-tag" data-status="archived"><span class="sep" aria-hidden="true"> · </span>{{ strings.post.closed_label }}</span></p>
     <h1>{{ title }}</h1>
-    {%- if content_warning %}
-    <aside class="content-warning" role="note">
-      <p>{{ strings.post.warning_prefix }} {{ strings.post.warnings[content_warning] or content_warning }}.</p>
-    </aside>
-    {%- endif %}
+    {% include "limitations.njk" %}
     <dl class="closed-record-facts">
       <div><dt>{{ strings.post.period_label }}</dt><dd>{{ period }}</dd></div>
       <div><dt>{{ strings.post.cause_label }}</dt><dd>{{ cause }}</dd></div>

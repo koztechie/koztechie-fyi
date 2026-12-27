@@ -35,11 +35,7 @@
     <p class="entry-line"><span class="entry-line__label">{{ strings.post.entry_prefix }}</span><span class="entry-line__number">{{ entry }}</span></p>
     {%- endif %}
     <h1>{{ title }}</h1>
-    {%- if content_warning %}
-    <aside class="content-warning" role="note">
-      <p>{{ strings.post.warning_prefix }} {{ strings.post.warnings[content_warning] or content_warning }}.</p>
-    </aside>
-    {%- endif %}
+    {% include "limitations.njk" %}
     <p class="entry-meta">
       <time datetime="{{ date.toISOString().slice(0, 10) }}">{% if pageLang === "en" %}{{ date | enDate }}{% else %}{{ date | ukDate }}{{ strings.site.date_suffix }}{% endif %}</time>
       {%- if content %}<span class="sep" aria-hidden="true"> · </span>{% set mins = content | readingTime %}{{ mins }}{{ strings.post.reading_unit }}{% endif %}

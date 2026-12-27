@@ -1,0 +1,22 @@
+{#- limitations.njk: спільний блок обмежень (етап 107, Фаза VII).
+    Чотири категорії: відомі недоліки (known), непідтверджені твердження
+    (unverified), експериментальна функціональність (experimental) і
+    застереження (content_warning / warning). Кожен пункт — окремий <p>
+    всередині <aside role="note">; текст і підписи — зі словників. -#}
+{%- if content_warning or limitations %}
+{%- set limStrings = (strings[lang] | default(strings.uk) | default(strings)).limitations -%}
+{%- set warningList = [] -%}
+{%- if content_warning %}
+  {%- set warningList = [content_warning] if content_warning is string else content_warning -%}
+{%- endif %}
+<aside class="content-warning" role="note">
+  {%- for warning in warningList %}
+  <p>{{ strings.post.warning_prefix }} {{ strings.post.warnings[warning] or warning }}.</p>
+  {%- endfor %}
+  {%- if limitations %}
+    {%- for item in limitations %}
+    <p>{{ limStrings[item.kind] or item.kind }}: {{ item.text }}</p>
+    {%- endfor %}
+  {%- endif %}
+</aside>
+{%- endif %}
