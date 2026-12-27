@@ -1,11 +1,11 @@
-{#- footer.njk: паршал підвалу.
-    Крок 109. docs/design-system.md §4–5.
-    Порядок (§9.7.3): навігація → копірайт · RSS · email → місце.
+{#- footer.njk: функціональний підвал (етап 103, Фаза VII).
+    Порядок: навігація → копірайт · RSS · email → місце → приватність · вихідний код.
     Навігація перша: підвал починається з корисного, не з копірайту.
      9 лінків: розділи поза шапкою (NICHLYST, Кладовище, Поезія) +
-     орієнтаційні (Про автора, Зараз, Колофон, Контакт, Фінансування,
-     Доступність). Практика й Маніфест — у шапці (§77), дублі заборонені.
-    Тексти — зі словників (кроки 117, 118). Хардкод заборонено. -#}
+     орієнтаційні й технічні (Про автора, Зараз, Колофон, Контакт,
+     Фінансування, Доступність). Практика й Маніфест — у шапці, дублі
+     заборонені (check.mjs). Контакти, RSS, приватність і вихідний код
+     розташовані поза .footer-nav. Тексти — зі словників. -#}
 {%- set strings = strings[lang] | default(strings.uk) -%}
 {#- Мовна навігація (крок 131): en-дерево з fallback на uk. -#}
 {%- set isEnPage = (lang | default("uk")) === "en" -%}
@@ -43,5 +43,5 @@
   </div>
   {#- Посилання на приватність: поза головним меню, у футері (DECISIONS §17.2).
       Шлях: uk у корені, en з префіксом (§19.0). -#}
-  <p class="footer-legal"><a href="{% if (lang | default('uk')) === 'en' %}/en/privacy/{% else %}/privacy/{% endif %}">{{ strings.footer.privacy }}</a></p>
+  <p class="footer-legal"><a href="{% if (lang | default('uk')) === 'en' %}/en/privacy/{% else %}/privacy/{% endif %}">{{ strings.footer.privacy }}</a><span class="sep" aria-hidden="true"> · </span><a href="https://github.com/koztechie/koztechie-fyi" rel="me">{{ strings.footer.source }}</a></p>
 </div>
