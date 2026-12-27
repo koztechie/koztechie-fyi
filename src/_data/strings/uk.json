@@ -159,5 +159,11 @@
     "maintenance": "підтримується",
     "archived": "архівований",
     "abandoned": "покинутий"
+  },
+  "status": {
+    "active": "активний",
+    "experimental": "експериментальний",
+    "concept": "концепція",
+    "archived": "архівний"
   }
 }

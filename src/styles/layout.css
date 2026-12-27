@@ -1062,7 +1062,8 @@ a:hover {
   }
 
   .site-nav a[aria-current="page"],
-  .pagination .current {
+  .pagination .current,
+  .status-tag {
     border-color: Highlight;
     text-decoration: underline;
   }

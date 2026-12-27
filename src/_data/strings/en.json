@@ -1,4 +1,3 @@
-
 {
   "site": {
     "name": "koztechie.",
@@ -159,5 +158,11 @@
     "maintenance": "Maintenance",
     "archived": "Archived",
     "abandoned": "Abandoned"
+  },
+  "status": {
+    "active": "active",
+    "experimental": "experimental",
+    "concept": "concept",
+    "archived": "archived"
   }
 }
