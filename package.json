@@ -49,6 +49,8 @@
     "test:status-component": "node scripts/drill-status-component.mjs",
     "test:limitations": "node scripts/drill-limitations.mjs",
     "test:code-examples": "node scripts/drill-code-examples.mjs",
+    "test:adaptive-tables": "node scripts/drill-adaptive-tables.mjs",
+    "test:print-styles": "node scripts/drill-print-styles.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",

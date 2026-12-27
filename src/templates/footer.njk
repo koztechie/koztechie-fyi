@@ -40,6 +40,7 @@
   <div class="site-footer__notes">
     <p>{{ strings.footer.copyright }} <span class="sep" aria-hidden="true"> · </span>{{ strings.site.name }}<span class="sep" aria-hidden="true"> · </span><a href="{% if isEnPage %}/en/feed.xml{% else %}/feed.xml{% endif %}">{{ strings.footer.rss }}</a><span class="sep" aria-hidden="true"> · </span><a href="mailto:{{ strings.footer.email | safe }}">{{ strings.footer.email | safe }}</a></p>
     <p class="footer-place">{{ strings.footer.place }}</p>
+    <p class="footer-license">{{ strings.footer.license }}</p>
   </div>
   {#- Посилання на приватність: поза головним меню, у футері (DECISIONS §17.2).
       Шлях: uk у корені, en з префіксом (§19.0). -#}

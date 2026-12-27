@@ -38,10 +38,12 @@
     margin: 0;
   }
 
-  /* Приховати навігацію та перемикачі */
+  /* Приховати навігаційний шум (skip-link, меню, пагінація, перемикачі) */
+  .skip-link,
   .site-header nav,
   .site-footer nav,
   .site-footer .footer-label,
+  .pagination,
   .lang-switch {
     display: none;
   }
@@ -181,5 +183,28 @@
   main {
     max-width: none;
     padding: 0;
+  }
+
+  /* Зберегти автора, дату, ліцензію й посилання; нові компоненти — без тла. */
+  .site-logo,
+  .footer-legal,
+  .footer-license,
+  .footer-place,
+  .entry-meta,
+  .page-updated,
+  time,
+  .proof,
+  .status-tag,
+  .limitations {
+    color: var(--ink);
+    background: transparent;
+    border-left-color: var(--ink);
+  }
+
+  .footer-license,
+  .footer-legal,
+  .site-logo,
+  a {
+    text-decoration: underline;
   }
 }
