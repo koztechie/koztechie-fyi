@@ -78,6 +78,8 @@ console.log("\n=== QA: adaptive tables fixture ===");
 execFileSync("npm", ["run", "test:adaptive-tables"], { stdio: "inherit" });
 console.log("\n=== QA: print styles fixture ===");
 execFileSync("npm", ["run", "test:print-styles"], { stdio: "inherit" });
+console.log("\n=== QA: build integration fixture ===");
+execFileSync("npm", ["run", "test:build-integration"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
