@@ -48,6 +48,7 @@
     "test:proof": "node scripts/drill-proof.mjs",
     "test:status-component": "node scripts/drill-status-component.mjs",
     "test:limitations": "node scripts/drill-limitations.mjs",
+    "test:code-examples": "node scripts/drill-code-examples.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",

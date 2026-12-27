@@ -72,6 +72,8 @@ console.log("\n=== QA: status component fixture ===");
 execFileSync("npm", ["run", "test:status-component"], { stdio: "inherit" });
 console.log("\n=== QA: limitations fixture ===");
 execFileSync("npm", ["run", "test:limitations"], { stdio: "inherit" });
+console.log("\n=== QA: code examples fixture ===");
+execFileSync("npm", ["run", "test:code-examples"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
