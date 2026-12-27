@@ -1,0 +1,25 @@
+{#- proof.njk: компонент доказу (етап 105, Фаза VII).
+    Для технічних тверджень: джерело, дата перевірки, методика й посилання
+    на артефакт. Без фактичного результату (proof.result) блок не рендериться —
+    жодної зеленої позначки без результату тесту. -#}
+{%- if proof and proof.result %}
+{%- set proofStrings = (strings[lang] | default(strings.uk) | default(strings)).proof -%}
+<aside class="proof" role="note" aria-label="{{ proofStrings.label }}">
+  <p class="proof__heading">{{ proofStrings.label }}</p>
+  <dl class="proof__facts">
+    {%- if proof.source %}
+    <div><dt>{{ proofStrings.source }}</dt><dd>{{ proof.source }}</dd></div>
+    {%- endif %}
+    {%- if proof.checked %}
+    <div><dt>{{ proofStrings.checked }}</dt><dd><time datetime="{{ proof.checked }}">{{ proof.checked }}</time></dd></div>
+    {%- endif %}
+    {%- if proof.method %}
+    <div><dt>{{ proofStrings.method }}</dt><dd>{{ proof.method }}</dd></div>
+    {%- endif %}
+    {%- if proof.artifact %}
+    <div><dt>{{ proofStrings.artifact }}</dt><dd><a href="{{ proof.artifact }}">{{ proof.artifact }}</a></dd></div>
+    {%- endif %}
+  </dl>
+  <p class="proof__result">{{ proofStrings.result }}: {{ proof.result }}</p>
+</aside>
+{%- endif %}
