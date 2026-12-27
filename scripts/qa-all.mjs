@@ -68,6 +68,8 @@ console.log("\n=== QA: open index fixture ===");
 execFileSync("npm", ["run", "test:open-index"], { stdio: "inherit" });
 console.log("\n=== QA: proof fixture ===");
 execFileSync("npm", ["run", "test:proof"], { stdio: "inherit" });
+console.log("\n=== QA: status component fixture ===");
+execFileSync("npm", ["run", "test:status-component"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
