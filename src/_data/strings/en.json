@@ -166,5 +166,11 @@
     "method": "Method",
     "artifact": "Artifact",
     "result": "Result"
+  },
+  "status": {
+    "active": "active",
+    "experimental": "experimental",
+    "concept": "concept",
+    "archived": "archived"
   }
 }

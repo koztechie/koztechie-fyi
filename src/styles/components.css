@@ -347,6 +347,21 @@
   font-weight: 650;
 }
 
+/* Компонент статусу (етап 106): текстова назва обов'язкова, колір — допоміжний
+   сигнал (ліва риска), не єдиний носій стану. */
+.status-tag {
+  display: inline;
+  color: var(--ink);
+  background: transparent;
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--s2);
+  font: 600 var(--text-sm) / 1.4 var(--font-mono);
+}
+
+.status-tag[data-status="active"] {
+  border-left-color: var(--accent);
+}
+
 @media (max-width: 36rem) {
   .proof__facts > div {
     grid-template-columns: minmax(0, 1fr);
