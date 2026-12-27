@@ -172,5 +172,11 @@
     "experimental": "experimental",
     "concept": "concept",
     "archived": "archived"
+  },
+  "limitations": {
+    "known": "Known limitation",
+    "unverified": "Unverified claim",
+    "experimental": "Experimental feature",
+    "warning": "Warning"
   }
 }

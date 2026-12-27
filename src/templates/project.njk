@@ -47,12 +47,7 @@
     {%- if updated %}
     <p class="page-updated"><span>{{ strings.now.updated }}</span> <time datetime="{{ updated | isoDate }}">{{ updated | isoDate }}</time></p>
     {%- endif %}
-    {%- if content_warning %}
-    {%- set contentWarnings = [content_warning] if content_warning is string else content_warning %}
-    <aside class="content-warning" role="note">
-      <p>{{ strings.post.warning_prefix }} {% for warning in contentWarnings %}{{ strings.post.warnings[warning] or warning }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
-    </aside>
-    {%- endif %}
+    {% include "limitations.njk" %}
   </header>
   <div class="project-body page-body">
     {{ content | safe }}

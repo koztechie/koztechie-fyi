@@ -37,7 +37,7 @@ export function auditBaseLayout(templates, htmlPages) {
   if (!/{% include "header.njk" %}/.test(base)) errors.push("base.njk: шапка має йти через паршал header.njk");
   if (!/{% include "footer.njk" %}/.test(base)) errors.push("base.njk: підвал має йти через паршал footer.njk");
 
-  const shared = new Set(["base.njk", "header.njk", "footer.njk", "proof.njk"]);
+  const shared = new Set(["base.njk", "header.njk", "footer.njk", "proof.njk", "limitations.njk"]);
   for (const [name, content] of Object.entries(templates)) {
     if (shared.has(name)) continue;
     if (!/\{%\s*extends\s+"base\.njk"\s*%\}/.test(content)) {
