@@ -1068,6 +1068,14 @@
 
 **Докази:** **БРАМА VII ЗАКРИТО НА РЕВІЗІЇ `c4bd507`.** Чотири умови перевірено фактами: (1) `npm run build` 0 і `npm run qa:all` 0, CI Build/Measured quality — SUCCESS (включно з усіма контрактами етапів 097–111); (2) у 66 HTML `dist` — 28 `<script>`, усі `type="application/ld+json"`, **0 виконуваного JS**; (3) браузерний аудіт без CSS (блокування запитів і видалення `<style>`/`<link rel="stylesheet">`) на 5 архетипах — **5/5** з `<h1>`, `<main>`, 3–4 `<nav>`, 905–8620 символами й 21–33 посиланнями (попередній `degradation-audit` 15/15); (4) `dependencies` від початку Фази VII (`1c68666^`) не змінилися: `{"@11ty/eleventy": "3.1.8"}`, `devDependencies` немає — нових npm-пакетів не додано. Протокол: `docs/baseline/gate-7.md`. Знімок (118✅, 112/256).
 
+### P06 — PUBLICATION 06: ZERO BYTES OF JAVASCRIPT (після Брами VII)
+
+**Дата:** 2026-12-27.  **Статус:** ✅ опубліковано на сайті; зовнішні платформи — за автором.
+
+**Артефакти:** `content/uk/blog/zero-bytes-of-javascript.md`, `content/en/blog/zero-bytes-of-javascript.md` (entry 17), `static/img/zero-bytes-{1200x630,1000x420,1080x1080}.png`, `editorial/publications/06-zero-bytes-of-javascript/` (visuals.css, zero-*.html, dev.en.md, social.uk.md, social.en.md, IMAGES.md, копії PNG), `docs/TRANSFORMATION-256.md`, `docs/TRANSFORMATION-STATE.md`, `docs/STATE.md`.
+
+**Докази:** **PUBLICATION 06 ОПУБЛІКОВАНО НА KOZTECHIE.FYI ПІСЛЯ БРАМИ VII.** Пара uk/en (entry 17, slug `zero-bytes-of-javascript`, 27 грудня 2026): 28 `<script>` у dist — усі `application/ld+json`, 0 виконуваного JS; чесне уточнення, що нуль JS був принципом і попередньої версії, а трансформація зберегла контракт; таблиця нативних механізмів (skip-link, aria-current, hreflang, горизонтальна прокрутка, `.table-scroll`, print.css), факти Брами VII з `docs/baseline/gate-7.md`. Комплект №06 (HTML/CSS → headless Chrome → PNG8): 1200×630 (OG, 10589 Б), 1000×420 (DEV, 7531 Б), 1080×1080 (квадрат, 12193 Б); фон #101010 за специфікацією, діагональна лінія 16px із затвердженого `--error` #9b1c1c (REVOLT відхилено). Для DEV, X, Mastodon і LinkedIn підготовлено тексти — публікує автор. Гейти: `validate` 0/0, `voice-lint` 0/0 (94 файли), `build` ✓, `qa:all` ✓.
+
 ---
 
 ## Поточний підсумок

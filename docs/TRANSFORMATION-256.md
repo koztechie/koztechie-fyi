@@ -543,7 +543,7 @@ ASH
 
 112\. **БРАМА VII — фронтенд без залежності.** `npm run build && npm run qa:all` проходить; у публічних сторінках немає виконуваного JavaScript; структура працює без CSS; нових npm-пакетів не додано без окремого рішення. ✅ 2026-12-27
 
-> **Примітка (контент-план):** після проходження Брами VII опублікуй PUBLICATION 06 — ZERO BYTES OF JAVASCRIPT. Платформи: koztechie.fyi, DEV, X, Mastodon, LinkedIn. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 06.
+> **Примітка (контент-план):** після проходження Брами VII опублікуй PUBLICATION 06 — ZERO BYTES OF JAVASCRIPT. Платформи: koztechie.fyi, DEV, X, Mastodon, LinkedIn. Деталі: `koztechie-fyi-content-plan.md` → PUBLICATION 06. ✅ 2026-12-27 — опубліковано на koztechie.fyi (uk/en, entry 17, комплект №06: 1200×630 / 1000×420 / 1080×1080, після підтвердження нуля виконуваного JS у Брамі VII); тексти для DEV, X, Mastodon і LinkedIn підготовлено в `editorial/publications/06-zero-bytes-of-javascript/`, публікує автор.
 
 # **ФАЗА VIII. THE TERRITORY**
 

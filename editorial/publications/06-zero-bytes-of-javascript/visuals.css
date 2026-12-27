@@ -1,0 +1,93 @@
+/* PUBLICATION 06 — ZERO BYTES OF JAVASCRIPT.
+   Фон із специфікації контент-плану (#101010), червона лінія — затверджений
+   токен --error (#9b1c1c), решта — моноширинні рядки. Без ШІ-генерації. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #101010;
+  color: #f0f1eb;
+  font-family: Arial, "Noto Sans", sans-serif;
+  overflow: hidden;
+}
+.mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; }
+.canvas { position: relative; width: 100%; height: 100%; }
+.zero {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 480px;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: #f0f1eb;
+}
+.slash {
+  position: absolute;
+  left: 330px;
+  top: 60px;
+  width: 16px;
+  height: 620px;
+  background: #9b1c1c;
+  transform: rotate(28deg);
+  transform-origin: center;
+}
+.copy {
+  position: absolute;
+  left: 590px;
+  top: 210px;
+  width: 560px;
+}
+.copy .headline {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+.copy .detail {
+  margin: 26px 0 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #afb8b2;
+}
+.foot {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 40px;
+  padding-top: 18px;
+  border-top: 2px solid #68736d;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #afb8b2;
+}
+.foot strong { color: #f0f1eb; font-weight: 700; }
+.kicker {
+  position: absolute;
+  left: 64px;
+  top: 38px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #afb8b2;
+}
+
+/* 1000×420 */
+.card-1000 .zero { left: 24px; font-size: 380px; }
+.card-1000 .slash { left: 250px; top: -20px; height: 480px; }
+.card-1000 .copy { left: 450px; top: 120px; width: 510px; }
+.card-1000 .copy .headline { font-size: 52px; }
+.card-1000 .copy .detail { font-size: 18px; margin-top: 18px; }
+.card-1000 .foot { left: 48px; right: 48px; bottom: 24px; font-size: 16px; }
+.card-1000 .kicker { left: 48px; top: 22px; font-size: 14px; }
+
+/* 1080×1080 */
+.card-square .zero { left: 48px; top: 470px; font-size: 500px; }
+.card-square .slash { left: 300px; top: 100px; height: 760px; }
+.card-square .copy { left: 590px; top: 330px; width: 440px; }
+.card-square .copy .headline { font-size: 56px; }
+.card-square .copy .detail { font-size: 20px; margin-top: 22px; }
+.card-square .foot { left: 64px; right: 64px; bottom: 52px; font-size: 19px; }
+.card-square .kicker { left: 64px; top: 52px; font-size: 18px; }
