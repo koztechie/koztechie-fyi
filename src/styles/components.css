@@ -306,7 +306,52 @@
   color: var(--accent);
 }
 
+/* Компонент доказу (етап 105): джерело, дата, методика, артефакт і результат.
+   Без карток, тіней і заокруглень; у forced-colors працює нативний контраст. */
+.proof {
+  max-width: var(--measure);
+  margin: var(--s8) 0;
+  padding: var(--s4) 0 var(--s4) var(--s6);
+  border-left: 2px solid var(--rule-strong);
+  font: 400 var(--text-sm) / 1.5 var(--font-ui);
+}
+
+.proof__heading {
+  margin: 0 0 var(--s3);
+  font-weight: 750;
+}
+
+.proof__facts {
+  margin: 0 0 var(--s3);
+}
+
+.proof__facts > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--s3);
+  padding-block: var(--s1);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.proof__facts dt {
+  color: var(--ink-dim);
+}
+
+.proof__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.proof__result {
+  margin: 0;
+  font-weight: 650;
+}
+
 @media (max-width: 36rem) {
+  .proof__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .entry-line {
     margin-bottom: var(--s4);
   }
