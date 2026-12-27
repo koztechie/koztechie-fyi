@@ -44,6 +44,8 @@
     "test:layout-geometry": "node scripts/drill-layout-geometry.mjs",
     "test:semantic-header": "node scripts/drill-semantic-header.mjs",
     "test:functional-footer": "node scripts/drill-functional-footer.mjs",
+    "test:open-index": "node scripts/drill-open-index.mjs",
+    "test:proof": "node scripts/drill-proof.mjs",
     "test:page-experience": "node scripts/drill-page-experience.mjs",
     "test:active-nav": "node scripts/drill-active-nav.mjs",
     "test:mobile-nav": "node scripts/drill-mobile-nav.mjs",

@@ -159,6 +159,14 @@
     "archived": "Archived",
     "abandoned": "Abandoned"
   },
+  "proof": {
+    "label": "Proof",
+    "source": "Source",
+    "checked": "Checked",
+    "method": "Method",
+    "artifact": "Artifact",
+    "result": "Result"
+  },
   "status": {
     "active": "active",
     "experimental": "experimental",

@@ -160,6 +160,14 @@
     "archived": "архівований",
     "abandoned": "покинутий"
   },
+  "proof": {
+    "label": "Доказ",
+    "source": "Джерело",
+    "checked": "Дата перевірки",
+    "method": "Методика",
+    "artifact": "Артефакт",
+    "result": "Результат"
+  },
   "status": {
     "active": "активний",
     "experimental": "експериментальний",
