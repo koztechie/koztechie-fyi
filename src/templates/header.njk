@@ -1,10 +1,9 @@
-{#- header.njk: паршал шапки.
-    Крок 108. docs/design-system.md §4–5.
-    Логотип — текст, не картинка (§9.6.4).
-    Активний розділ — aria-current="page" (крок 110, §9.6.3).
-    Активний розділ — акцентна риска й вага (без підсвітки й дужок); стиль визначає CSS.
-    Перемикач мови — §8.1 (крок 111).
-    Тексти — зі словників (кроки 117, 118). Хардкод заборонено. -#}
+{#- header.njk: семантична шапка (етап 102, Фаза VII).
+    Текстовий логотип koztechie. + декоративний знак (alt=""), навігація з
+    aria-current="page", перемикач мови з hreflang/lang. Без JavaScript,
+    гамбургерів і нестандартної клавіатурної поведінки на мобільних:
+    горизонтальна прокрутка .site-nav (contract: mobile-nav-contract.mjs).
+    Тексти — зі словників, хардкод заборонено. -#}
 {%- set strings = strings[lang] | default(strings.uk) -%}
 {#- Нормалізація URL: /en/blog/ → /blog/ (мовна гілка не змінює розділ). -#}
 {%- set raw = page.url if page.url else "/" -%}
@@ -46,9 +45,9 @@
     {%- if isEn %}
      <a href="{{ otherHref }}" hreflang="uk" lang="uk">{{ strings.nav.lang_other }}</a>
     <span aria-hidden="true">/</span>
-    <span class="current" aria-current="true">{{ strings.nav.lang_current }}</span>
+    <span class="current" aria-current="true" lang="en">{{ strings.nav.lang_current }}</span>
     {%- else %}
-    <span class="current" aria-current="true">{{ strings.nav.lang_current }}</span>
+    <span class="current" aria-current="true" lang="uk">{{ strings.nav.lang_current }}</span>
     <span aria-hidden="true">/</span>
      <a href="{{ otherHref }}" hreflang="en" lang="en">{{ strings.nav.lang_other }}</a>
     {%- endif %}
