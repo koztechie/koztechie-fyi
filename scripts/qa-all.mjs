@@ -60,6 +60,8 @@ console.log("\n=== QA: base styles fixture ===");
 execFileSync("npm", ["run", "test:base-styles"], { stdio: "inherit" });
 console.log("\n=== QA: layout geometry fixture ===");
 execFileSync("npm", ["run", "test:layout-geometry"], { stdio: "inherit" });
+console.log("\n=== QA: semantic header fixture ===");
+execFileSync("npm", ["run", "test:semantic-header"], { stdio: "inherit" });
 console.log("\n=== QA: page experience fixture ===");
 execFileSync("npm", ["run", "test:page-experience"], { stdio: "inherit" });
 console.log("\n=== QA: facts-sync seeded mismatch fixture ===");
