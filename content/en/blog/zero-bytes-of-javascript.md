@@ -4,7 +4,7 @@ lang: en
 slug: zero-bytes-of-javascript
 entry: 17
 date: 2026-12-27
-summary: "The rebuilt koztechie.fyi kept the zero-executable-JS contract: 28 JSON-LD blocks, JS-free navigation and tables, readable structure without CSS."
+summary: "The rebuilt koztechie.fyi kept zero executable JavaScript: 28 JSON-LD blocks, JS-free navigation and tables, structure works without CSS."
 og_image: "/img/zero-bytes-1200x630.png"
 og_image_alt: "ZERO BYTES OF JAVASCRIPT.: a large 0 on a dark background, a diagonal red line, and the line HTML. CSS. THAT'S ENOUGH."
 translation_status: complete
@@ -16,51 +16,85 @@ layout: post.njk
 
 *27 December 2026 — koztechie.*
 
-Gate VII is closed. The built site contains **28 `<script>` tags**, and every one of them is `type="application/ld+json"` — structured data, not executable code. Executable client-side JavaScript: **0 bytes**.
+Gate VII has been passed. The built site contains **28 `<script>` tags**, but every one of them has type `application/ld+json`. That means structured data, not executable JavaScript.
 
-Let me be precise about what this achievement is, because the distinction matters: zero JavaScript was already a principle of the previous version of this site. The transformation did not "finally remove scripts." Its result is that **the new architecture preserved that contract** while nearly every design decision, template and component changed.
+Executable client-side JavaScript — **0 bytes**.
 
-## What had to work without JS
+One point needs clarifying right away: zero JavaScript was already a principle of this site before the transformation. I cannot call it a new achievement or claim that scripts were removed for the first time now. The result is different: **the new architecture preserved that principle**, even though the design, templates and components changed almost completely.
 
-I listed everything that normally tempts a developer to add a script and found a native mechanism for each case.
+What mattered to me was not just keeping the number 0, but checking that the site still works properly without client-side scripts.
 
-| Task | Mechanism without JS |
+## What has to work without JavaScript
+
+I listed the functions for which JavaScript is normally added, then checked whether native HTML and CSS are enough.
+
+| Task | Implementation without JavaScript |
 |---|---|
-| Skip to content | `.skip-link` with `:focus`, first element in `body`, target `<main id="main" tabindex="-1">` |
-| Current section | `aria-current="page"` in header and footer, styled via CSS |
-| Language switch | plain `<a>` with `hreflang`/`lang`; current language is a `<span aria-current="true">` |
-| Mobile navigation | horizontal scroll on `.site-nav` (`overflow-x: auto`), standard Tab order |
-| Wide tables and code | `.table-scroll` and `<pre tabindex="0" role="region" aria-label="…">` with localized labels |
-| Light and dark modes | one light document plus local `[data-world="night"]` zones, no switch |
-| Pagination, RSS, search | links and native browser behavior; no client-side computation |
-| Printing | separate `print.css`: hides navigation and pagination, keeps author, date, content, links and license |
+| Skip to main content | `.skip-link` with `:focus` at the start of `body`, target `<main id="main" tabindex="-1">`. |
+| Marking the current section | `aria-current="page"` in header and footer, styled through CSS. |
+| Switching languages | Plain `<a>` with `hreflang` and `lang`; the current language is marked with `<span aria-current="true">`. |
+| Mobile navigation | Horizontal scrolling on `.site-nav` via `overflow-x: auto`, standard Tab order. |
+| Wide tables and code blocks | `.table-scroll` and `<pre tabindex="0" role="region" aria-label="…">` with localized labels. |
+| Light and dark modes | One light document plus local `[data-world="night"]` zones. No theme switch. |
+| Pagination, RSS and search | Plain links and native browser forms. No client-side computation. |
+| Printing | A separate `print.css` that hides navigation and pagination while keeping the author, date, text, links and license. |
 
-None of these requires `addEventListener`, state in `localStorage`, or hydration. A page is ready to read the moment it arrives.
+All of this works without `addEventListener`, state in `localStorage`, or hydration. The browser receives a finished page that can be read as soon as it loads.
 
-## What the build actually produces
+I see no reason to add JavaScript just to reimplement what the browser can already do on its own.
 
-The pipeline is seven sequential steps with no competing parallel mechanisms:
+## How the build works
+
+The pipeline consists of seven sequential steps. There are no parallel mechanisms doing the same job in different ways.
 
 ```text
-validate-strings; sync-palette-ratios; eleventy
-; typography --fix; optimize-og; bundle-styles; postbuild
+validate-strings
+sync-palette-ratios
+eleventy
+typography --fix
+optimize-og
+bundle-styles
+postbuild
 ```
 
-Eleventy processes Markdown and Nunjucks, checks collections and localization, and localizes scroll-region labels; then PNGs are quantized to PNG8, CSS gets fingerprints, and `postbuild` removes `.gitkeep` and writes `version.json`. Two consecutive builds produce identical output — the pipeline is idempotent.
+Eleventy processes Markdown and Nunjucks, checks collections and localization, and localizes scroll-region labels.
 
-No dependencies were added: `package.json` still has only `@11ty/eleventy 3.1.8`, the same version present at the start of Phase VII. Every new check is a plain Node script with no external packages.
+After that, images are quantized to PNG8, CSS gets fingerprints, and `postbuild` removes `.gitkeep` and generates `version.json`.
 
-## Verification, not a slogan
+I also checked reproducibility separately: two consecutive builds produce identical output. The pipeline is idempotent.
 
-Facts from the Gate VII protocol (`docs/baseline/gate-7.md`):
+No new dependency was added. `package.json` still has `@11ty/eleventy` version `3.1.8` — the same version present at the start of Phase VII.
 
-- `npm run build` and `npm run qa:all` — 0 errors;
-- **28 `<script>` tags**, all `application/ld+json`; 0 executable JS, 0 `on*`-handlers, 0 external scripts;
-- without CSS across five archetypes: **5/5** pages have `<h1>`, `<main>`, 3–4 `<nav>` landmarks, full text and links;
-- `a11y-matrix` (stage 095): **448/448** combinations, `degradation-audit` **15/15**;
-- no new npm package.
+All the new checks are written in plain Node.js. No extra npm packages were needed for them.
 
-This does not mean the site cannot break in the future: the `qa:all` contracts check structure and semantics, not every browser's behavior. But on this revision, "zero bytes of JavaScript" is backed by a count of tags in the built `dist`, not by a slogan.
+## Verified, not merely claimed
+
+Results from the Gate VII protocol (`docs/baseline/gate-7.md`):
+
+- `npm run build` — 0 errors.
+- `npm run qa:all` — 0 errors.
+- The built site contains **28 `<script>` tags**, all `application/ld+json`.
+- Executable JavaScript — **0 bytes**.
+- `on*` event handlers — 0.
+- External executable JavaScript — 0.
+- Without CSS, five page archetypes were checked: **5/5** keep `<h1>`, `<main>`, 3–4 `<nav>` landmarks, full text and links.
+- `a11y-matrix` — **448/448** combinations.
+- `degradation-audit` — **15/15** checks.
+- New npm packages — 0.
+
+I want to draw separate attention to the check without CSS. It shows that the page structure does not depend on styling. Even without styles, headings, main content, navigation and links remain.
+
+## What these results do not prove
+
+I am not turning zero JavaScript into a universal guarantee of site quality.
+
+The `qa:all` checks control specific contracts, structure and semantics. They do not prove that the site cannot break in some browser or under a particular usage scenario.
+
+Likewise, a successful automated accessibility scan does not replace a full manual audit with assistive technologies.
+
+On this revision, the claim of zero executable JavaScript is backed by a count of tags in the built `dist`, not by a line in a README.
+
+This is a concrete result of a concrete build. Not a promise that errors will never occur again.
 
 **HTML. CSS. THAT'S ENOUGH.**
 
